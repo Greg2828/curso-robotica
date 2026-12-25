@@ -45,13 +45,15 @@ python herramientas/comprobar_taller.py            # ¿funciona todo?
 jupyter lab                                        # abrir los cuadernos
 python herramientas/ejecutar_cuaderno.py RUTA.ipynb   # ejecutar uno entero, sin tocar el original
 python herramientas/entregar_cuaderno.py RUTA.ipynb   # después: guardar sus resultados en el original, menos la celda 1
+python herramientas/buscar_huecos.py RUTA.ipynb       # qué piezas de Python usa que no se explican en Py0.1
 ```
 
 ## Estado
 
 - Taller montado en la Raspberry el 24-12-2026: `TALLER LISTO`, EGL normal (datos en `docs/MI_RASPBERRY.md`).
 - Temas 0.1 y 0.2 rehechos el 24-12-2026 con el eje cámara-mano (pegatinas de color, buscador de yemas, reconocer la postura viéndose) y más didácticos. Hitos 0.1 y 0.2 superados. Pendientes de que gregori los recorra.
-- Py0.1 hecho el 24-12-2026 (`etapa-0/0.1/generar_python.py`): Python desde cero y el taller de P0.1 ejecutado trozo a trozo, con cada línea explicada y cinco ejercicios. Ampliado el 25-12-2026: cada apartado abre con un recuadro «Para qué te servirá» (idea de fondo y temas del índice donde vuelve), hay tres adelantos ejecutables (5.1, 3.3, curva de 3.11) y un mapa final (apartado 29). El código del taller se toma de `generar_cuadernos.py`; si cambia el taller de P0.1, regenera también Py0.1.
+- Py0.1 rehecho y muy ampliado el 25-12-2026. Partes 1 a 4: Python desde cero, herramientas, el taller de P0.1 trozo a trozo, proyecto y pruebas. Parte 5: las mismas herramientas con los usos más complejos de los temas futuros (textos XML, memorias, clases, archivos, tablas, visión, azar, una red en NumPy, entornos, PyTorch para leer…), que se lee por apartados según avanza el curso. Ejercicios con corrector y cámara lenta (`%%camara_lenta`). Lo monta `etapa-0/0.1/generar_python.py` con los textos de `etapa-0/0.1/textos_python/`; cómo funciona, en `docs/COMO_HACER_CUADERNOS.md`, «Cuaderno Py». Si cambia el taller de P0.1, regenera también Py0.1. Pendiente de que gregori lo recorra.
+- **Antes de entregar cualquier cuaderno, pasa `herramientas/buscar_huecos.py`** y explica las piezas de Python que no estén en Py0.1.
 - Tema 0.3 hecho el 24-12-2026: P0.3 (bucles, condiciones, funciones; coreografía grabada; buscador de yemas escrito por el alumno, píxel a píxel) y C0.3 (ecuaciones y despejar; velocidad desde el sensor y desde dos fotos; ángulo deducido de la fila donde se ve la yema, con su error fuera de 15-60 grados). Hito 0.3 superado; probado que suspende con fila y columna cambiadas y con 4 posturas.
 - El siguiente es el 0.4: leer errores y arreglar programas rotos, uno de visión; ciencia: potencias, raíces, proporciones y porcentajes.
 - Actualiza estas líneas al terminar cada tema.

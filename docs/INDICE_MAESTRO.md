@@ -1,0 +1,570 @@
+> Esta es la versión del índice que se mantiene al día, desde el 24-12-2026. Se cambia cuando surgen criterios o enfoques nuevos, y cada cambio se anota en el «Registro de cambios» del final. El documento original de claude.ai ya no se actualiza.
+
+# Índice maestro: robótica del desarrollo
+
+2026-12-24 · gregori
+
+Diecisiete etapas y 118 temas llevan desde no haber programado nunca hasta implantar en una fábrica dos brazos con manos LEAP, cámara y tacto. Las 14 primeras etapas (93 temas) son solo simulación en MuJoCo; las tres últimas pasan al robot real y a los clientes.
+
+La idea que lo une todo: no se programa cada gesto línea a línea. El robot prueba, mide lo que ocurre, y esa experiencia cambia su **política**, la regla con la que decide qué hacer.
+
+Lo que te distinguirá de otros expertos es comprender esa mente por dentro. No basta con que la red funcione: sabrás qué percibe, qué ha aprendido, por qué se atasca y cómo ayudarla.
+
+**El eje de todo es la vista.** La mano tiene una cámara que la mira, y aprende sobre sí misma viéndose: qué orden produce qué imagen, qué dedo es cuál y dónde está cada yema. Con ese conocimiento de su propio cuerpo sale después a tocar, empujar y coger cosas del mundo. La cámara aparece en el primer cuaderno y ya no se va.
+
+## El recorrido de un vistazo
+
+*(Figura en el documento original: Mapa del curso: 5 bloques, 17 etapas)*
+
+Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice por dónde vamos y guardará los enlaces a los cuadernos.
+
+| Etapa | Temas | Estado | Cuadernos |
+|---|---|---|---|
+| 0. El taller | 5 | En curso: 0.1, 0.2 y 0.3 hechos | [P0.1](https://colab.research.google.com/drive/1hST8Fp78BARzNwQ0W93L8oyqxA_Vy4z9) · [C0.1](https://colab.research.google.com/drive/1IWCl16oN9tcIYzuq8BZs4r0YOj8tZZX4) |
+| 1. Un mundo con física | 5 | Sin empezar |  |
+| 2. Se mueve y se ve | 5 | Sin empezar |  |
+| 3. Se reconoce | 11 | Sin empezar |  |
+| 4. Se toca | 6 | Sin empezar |  |
+| 5. Mueve cosas | 11 | Sin empezar |  |
+| 6. Sujeta | 8 | Sin empezar |  |
+| 7. Coge y deja | 8 | Sin empezar |  |
+| 8. Tiene brazo | 6 | Sin empezar |  |
+| 9. Usa mecanismos | 5 | Sin empezar |  |
+| 10. Aprende mirando | 9 | Sin empezar |  |
+| 11. Desmonta y monta | 5 | Sin empezar |  |
+| 12. Tiene dos manos | 4 | Sin empezar |  |
+| 13. Proyecto en simulación | 5 | Sin empezar |  |
+| 14. Del simulador al robot | 8 | Sin empezar |  |
+| 15. Aprende en el mundo real | 7 | Sin empezar |  |
+| 16. Implantar en la industria | 10 | Sin empezar |  |
+
+## El eje del curso: la mano que se ve a sí misma
+
+Un bebé de tres meses se queda mirando sus propias manos. Las mueve, las ve moverse y, a fuerza de repetirlo, descubre que son suyas y qué orden produce qué movimiento. Este curso copia esa idea: **la relación entre la cámara y la mano es el hilo que une todos los temas**.
+
+```text
+            orden a los motores
+  la mano ──────────────────────► el cuerpo se mueve
+     ▲                                   │
+     │                                   ▼
+  aprende ◄──── compara lo que ──── la cámara hace
+  de ello       quería con lo que   una foto
+                ve y siente
+```
+
+La mano puede saber cómo está de tres maneras, y el curso las compara siempre:
+
+| Manera | Qué da | Ventaja | Problema |
+|---|---|---|---|
+| La **orden** | Lo que se pidió a cada motor | Se sabe al instante | No dice lo que ha pasado de verdad |
+| El **sensor** del motor | El ángulo real de cada articulación | Exacto y barato | No dice dónde está nada fuera del cuerpo |
+| La **cámara** | Una foto: cientos de miles de números de color | Ve el cuerpo y el mundo a la vez | Ningún número de la foto es un ángulo: hay que aprender a leerla |
+
+Aprender a leer esa foto, primero para entender el propio cuerpo y después para actuar sobre los objetos, es lo que hace de este curso un curso de robótica que aprende.
+
+### Cómo crece la vista a lo largo del curso
+
+| Etapas | Qué ve la mano | Qué aprende de lo que ve |
+|---|---|---|
+| 0 | Fotos de sí misma, con una pegatina de color en cada yema | Que una foto son números; dónde aparece cada yema; reconocer su postura comparando fotos |
+| 1 | Cubos, péndulos y muelles | Que la cámara también mide el movimiento del mundo |
+| 2 | Su cuerpo, desde un ojo montado en el modelo | Cómo un punto del espacio acaba en un píxel; un diario de órdenes con su foto |
+| 3 | Su mano entre otras | Cuál es la suya, porque es la que obedece (3.1); dónde están sus yemas, primero con geometría y luego con una red (3.8) |
+| 4 | Lo que ve y lo que toca a la vez | Predecir qué sentirá al tocar lo que ve (4.6) |
+| 5 a 7 | Objetos que se mueven cuando los empuja o los coge | Qué cambia en la imagen por su culpa; dónde está y cómo está girado un objeto (7.5, 7.6) |
+| 8 a 13 | La escena entera, desde lejos y con dos manos | Planificar con la vista; imitar lo que ve hacer a una persona (10) |
+| 14 a 16 | Una cámara real, con ruido, sombras y reflejos | Que lo aprendido con fotos simuladas sirva con fotos reales |
+
+Las pegatinas de color son una ayuda, como los marcadores que se pegan a los actores para grabar sus movimientos. Se quitarán cuando la mano tenga una red capaz de encontrar sus dedos sin ellas. Es un objetivo del tema 3.8 que todavía no está comprobado.
+
+### Una sección fija desde el primer cuaderno
+
+Desde el tema 0.1, todo cuaderno P incluye la sección **Lo que ve la mano**. En ella se compara lo que se ordenó, lo que mide el sensor y lo que ve la cámara, con cifras medidas. Desde el tema 2.5 se le suma la sección «La mente del robot».
+
+## De bebé a adulto: cómo se desarrolla la mente del robot
+
+Este es el hilo del curso. En cada fase el robot gana una manera de percibir y otra de aprender, y tú aprendes a mirar dentro de su red para entender qué ha cambiado.
+
+| Fase | Etapas | Qué percibe | De qué experiencia aprende | Qué comprenderás de su mente |
+|---|---|---|---|---|
+| Descubre su cuerpo | 2 y 3 | Sus articulaciones y la cámara | Sus propios movimientos al azar | Qué guarda la red de su cuerpo (3.10) y por qué se atasca (3.11) |
+| Une los sentidos | 4 | También el tacto | Tocarse y comparar lo que ve con lo que siente | Cómo resume varios sentidos en un mapa interior (4.6) |
+| Descubre causa y efecto | 5 | Qué cambia en el mundo cuando actúa | Una nota por intento, todos sus intentos pasados y su curiosidad | Por qué hace trampas (5.10) y cómo imagina (5.11) |
+| Agarra y explora | 6 y 7 | Lo que no se ve: peso, roce, forma | Miles de mundos ligeramente distintos | En qué sentido se apoya (6.8) y cómo busca información (7.8) |
+| Encadena habilidades | 8 y 9 | La escena entera y una meta | Lo que ya domina | Qué reutiliza y qué olvida (9.4 y 9.5) |
+| Imita y perfecciona | 10 | Lo que hace otra persona | Demostraciones, correcciones y mucha práctica | Cómo pasa de acertar a tener soltura (10.9) |
+| Aprende un oficio | 11 a 13 | Piezas, holguras y dos manos a la vez | Todo lo anterior, combinado | Qué método conviene a cada tarea (13.3) |
+| Trabaja en el mundo real | 14 a 16 | Sensores reales, con ruido y sombras | Su trabajo diario, dentro de límites seguros | Su informe de desarrollo completo (15.7) |
+
+El bebé es una guía para ordenar el aprendizaje, no una descripción exacta. Una red no siente ni comprende como una persona, y cada cuaderno dirá dónde se rompe la comparación.
+
+Desde el tema 2.5, cada cuaderno P incluye una sección fija, **La mente del robot**, con cinco preguntas:
+
+1. ¿Qué percibe y qué se le escapa?
+2. ¿Qué cree sobre su cuerpo y su entorno?
+3. ¿Cómo decide?
+4. ¿Qué ha cambiado dentro de la red al aprender?
+5. ¿Qué ayuda necesita ahora: mejores sentidos, otra experiencia, otra recompensa o más práctica?
+
+Las respuestas salen de pruebas hechas a la red, no de impresiones.
+
+La programación línea a línea no desaparece. Se usa para lo que no debe improvisarse, como la seguridad, y como referencia contra la que medir a la red (8.5).
+
+## Qué podrás enseñar al acabar cada bloque
+
+Hablar de tú a tú con un ingeniero exige trabajos que se puedan examinar. Cada bloque deja uno.
+
+| Bloque | Qué sabrás hacer | Trabajo que lo demuestra |
+|---|---|---|
+| I. Conocerse | Simular, calibrar y controlar una mano, y entrenar una red sencilla | La mano que descubre un cambio en su cuerpo y se corrige (3.9), con su red abierta y explicada (3.10) |
+| II. Aprender de la experiencia | Entrenar y evaluar políticas por refuerzo | Una política que coge mirando y tocando (7.7), y la prueba de en qué sentido se apoya (6.8) |
+| III. Trabajar | Elegir entre reglas, refuerzo e imitación con datos | Una red que supera al experto que la enseñó (10.7) y pule su gesto (10.9) |
+| IV. Fabricar | Diseñar un puesto con dos brazos en simulación | Cilindros en tarros, con su tasa de fallos medida (13.3 y 13.4) |
+| V. El mundo real | Llevar una solución a un cliente, con seguridad y números | El informe de desarrollo de tu robot (15.7) y un piloto entregado según un protocolo (16.10) |
+
+## Cómo usar este índice
+
+Cada tema tiene un número fijo, dos cuadernos y un hito. El número no cambia nunca: si dentro de un año hablamos del 5.1, seguirá siendo pulsar un botón.
+
+- **Cuaderno P, práctica.** Se ve el resultado, se entrena la mano y se mide. Es el que se ejecuta en Colab. Ejemplo: P5.1.
+- **Cuaderno C, ciencia.** Explica qué ha pasado al nivel de un ingeniero, bajando hasta el álgebra o el cálculo más elemental. Ejemplo: C5.1.
+- **Cuaderno Py, Python.** Solo en el tema 0.1, por ahora: Py0.1 enseña Python desde cero y recorre línea a línea todo el código del taller de P0.1. Se estudia entre una lectura de P0.1 y la siguiente.
+- **Hito.** Una cifra que el propio cuaderno P calcula e imprime al final, siempre con casos que la mano no ha visto al entrenar. No es un ejercicio para ti: es la prueba de que la mano ha aprendido.
+
+El recorrido de un tema es siempre el mismo:
+
+1. Ver el resultado en P.
+2. Leer la intuición y las matemáticas en C.
+3. Volver a P y recorrer el código línea a línea.
+4. Comprobar el hito y pasar al siguiente tema.
+
+No se pasa de etapa con algún hito obligatorio sin cumplir, porque la siguiente reutiliza lo aprendido. Los temas marcados como «opcional» se pueden saltar sin romper nada.
+
+La columna «Se apoya en» dice qué temas necesitas antes. Ningún tema usa una idea que no se haya enseñado en uno anterior, y ninguno presenta más de dos ideas grandes a la vez. Si algo no se entiende, esa columna indica a dónde volver.
+
+## Bloque I. Conocerse
+
+Aquí se levantan los cimientos: programación, matemáticas y física desde cero, siempre con la mano delante. Al terminar, la mano sabe cuál es su cuerpo y siente lo que toca.
+
+### Etapa 0. El taller
+
+Para quien no ha programado nunca. La mano ya se mueve en el primer cuaderno; después se explica cómo.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 0.1 | Abrir el cuaderno, ver a la mano mover los dedos y mirarla con su ojo: dónde aparece cada yema en la foto | Qué es un simulador: el tiempo cortado en pasos de 2 milésimas; la cámara observa sin cambiar nada, y una foto tiene muchísimos más números que el estado | Un dedo se mueve al ángulo que tú escribes, y la cámara encuentra su yema | Nada |
+| 0.2 | Variables y listas: guardar una postura, mandarla a los 16 motores y reconocerla en la foto | Números, negativos, decimales, orden de las operaciones y unidades; el color como tres números | La mano adopta tres posturas guardadas con nombre, y se reconoce en ellas viéndose en 9 de cada 10 fotos con los motores algo cambiados | 0.1 |
+| 0.3 | Bucles, condiciones y funciones: una coreografía de dedos, y un buscador de yemas escrito por ti que recorre la foto píxel a píxel | Letras que guardan números: qué es una ecuación y cómo se despeja | Secuencia de 5 posturas escrita por ti; tu buscador encuentra las yemas visibles a menos de 2 píxeles del que trae el curso | 0.2 |
+| 0.4 | Leer un mensaje de error, encontrar el fallo y guardar el trabajo, también las fotos | Potencias, raíces, proporciones y porcentajes | Se arreglan tres programas rotos a propósito, uno de ellos de visión, explicados paso a paso | 0.2, 0.3 |
+| 0.5 | Tablas de números con NumPy: la foto como tabla, y primeras gráficas del ángulo de un dedo frente al sitio donde lo ve la cámara | Funciones, gráficas y la pendiente de una recta | Gráfica del recorrido de los 16 motores y de dónde ve la cámara cada yema | 0.3, 0.4 |
+
+**Técnica profesional:** cuadernos reproducibles, que dan el mismo resultado a cualquiera.
+
+### Etapa 1. Un mundo con física
+
+Antes de entender una mano hay que entender un cubo que cae. Cada idea de cálculo aparece como algo que se ve moverse.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 1.1 | Crear un mundo propio y dejar caer un cubo | Posición y velocidad; la derivada como «rapidez con que algo cambia» | La velocidad calculada coincide con la del simulador (1 % de margen) | 0.1, 0.5 |
+| 1.2 | Programar tu propia caída, paso a paso, sin MuJoCo | La integral como suma de trocitos; aceleración | Tu caída coincide con la de MuJoCo (1 % de margen) | 0.3, 1.1 |
+| 1.3 | Empujar cubos de distinto peso | Fuerza, masa, peso y las leyes de Newton | Se predice la aceleración antes de empujar (2 % de margen) | 0.3, 1.1 |
+| 1.4 | Un péndulo | Ángulos, grados y radianes, seno y coseno | Se predice dónde está la punta del péndulo para cualquier ángulo | 0.3, 1.1, 1.3 |
+| 1.5 | Un muelle con freno | Oscilar, frenar y quedarse quieto; el amortiguador | Se elige el freno justo para que no rebote | 1.2, 1.3 |
+
+**Técnica profesional:** construir y comprobar un modelo de simulación.
+
+### Etapa 2. Se mueve y se ve
+
+La mano prueba posturas delante de una cámara y guarda lo que ve junto a lo que ordenó. Ese diario es su primera experiencia.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 2.1 | Recorrer el cuerpo de la mano: piezas, articulaciones y motores | Grados de libertad y sistemas de referencia | Se mueve y se nombra cada una de las 16 articulaciones | 1.1, 1.4 |
+| 2.2 | Pedir una postura y ver cómo llega: rápida, lenta o temblando | Control PD: un muelle hacia la meta y un freno contra el rebote | Error menor de 0,05 radianes (unos 3 grados), sin oscilar | 1.5, 2.1 |
+| 2.3 | Hacer los motores más realistas: con límite de fuerza, retraso y ruido | Qué separa un motor real de uno ideal | Se mide cuánto empeora 2.2 y se vuelve a ajustar | 1.3, 2.2 |
+| 2.4 | Montar el ojo dentro del modelo de la mano y grabarla | Cómo un punto del espacio acaba en un píxel: la cámara oscura y la proyección | Se predice el píxel de una yema con menos de 2 píxeles de error | 0.5, 1.4 |
+| 2.5 | Balbuceo motor: 2.000 posturas al azar, guardadas con su imagen | Azar, probabilidad, media, desviación y qué es un buen conjunto de datos | Datos completos y repartidos por todo el recorrido de los dedos | 0.4, 0.5, 2.2, 2.4 |
+
+**Técnica profesional:** control de motores y registro ordenado de datos.
+
+### Etapa 3. Se reconoce
+
+La mano descubre cuál es la suya y construye un modelo de su cuerpo. La primera red neuronal se monta pieza a pieza, en cuatro temas: medir el error, bajarlo, enlazar neuronas y usar PyTorch.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 3.1 | Hay dos manos en la imagen: descubrir cuál obedece | Correlación, y por qué actuar distingue causa de casualidad | Acierta en al menos 48 de 50 pruebas | 2.4, 2.5 |
+| 3.2 | Predecir un movimiento con una recta | Un modelo tiene números ajustables; cómo se mide su error | La recta predice mejor que la media, en casos nuevos | 0.4, 0.5, 2.5 |
+| 3.3 | Que la recta se ajuste sola, paso a paso | Descenso de gradiente: bajar la cuesta del error con derivadas | Llega al mismo error que la mejor recta posible | 1.1, 3.2 |
+| 3.4 | Construir una neurona y una red pequeña a mano | Neurona, pesos y regla de la cadena: repartir la culpa del error | La red aprende una curva que la recta no puede | 3.3 |
+| 3.5 | La misma red con PyTorch: de la orden a la posición de la yema | Entrenar y probar con datos distintos; sobreajuste | Menos de 3 mm de error en posturas nuevas, con 500 balbuceos | 2.5, 3.4 |
+| 3.6 | Calcular lo mismo con geometría y compararlo con la red | Vectores, matrices y rotaciones: la cinemática directa | Coincide con MuJoCo (0,1 mm de margen) | 0.5, 1.4, 2.1 |
+| 3.7 | Llevar la yema a un punto elegido | Jacobiano, mínimos cuadrados y cinemática inversa | Error medio menor de 5 mm en 100 puntos | 1.1, 3.2, 3.6 |
+| 3.8 | Verse de verdad: de la imagen a la posición de las yemas | Redes convolucionales: buscar formas por zonas | Menos de 10 mm con un dedo; después, menos de 20 mm con la mano entera | 2.4, 3.5 |
+| 3.9 | Cambiar un dedo en secreto y que la mano lo note y se corrija | Identificación de parámetros: ajustar un modelo a lo medido | Recupera el valor cambiado con menos de un 5 % de error | 2.3, 3.6, 3.7 |
+| 3.10 | Abrir la red del dedo: apagar neuronas una a una y ver qué deja de saber | Lesiones y sondas: qué información guarda cada capa, aunque nadie se la enseñara | Se localiza dentro de la red la articulación anterior a la yema, con menos de 5 mm de error | 3.1, 3.4, 3.5, 3.6 |
+| 3.11 | Estropear un entrenamiento a propósito y curarlo | Por qué una red aprende, se atasca o se descontrola: tamaño del paso, arranque y escala de los datos | Se identifica la avería de 5 entrenamientos mirando solo sus gráficas | 3.3, 3.5 |
+
+**Técnica profesional:** calibración e identificación de un robot, lo primero que se hace con uno nuevo.
+
+### Etapa 4. Se toca
+
+El modelo de la mano no trae tacto: se lo ponemos en las yemas.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 4.1 | Añadir sensores de presión a las cuatro yemas | Contacto y fuerza normal, la que empuja en perpendicular | Mide el peso de un objeto con menos de un 5 % de error | 1.1, 1.3, 3.6 |
+| 4.2 | Ensuciar los sensores con ruido y recuperar la señal | Filtros: de la media móvil al filtro de Kalman | Reduce el ruido a la mitad sin añadir más de 50 milisegundos de retraso | 1.2, 2.5, 4.1 |
+| 4.3 | Autotoque: el pulgar busca la yema de cada dedo | Unir dos sentidos que no siempre coinciden | Toca las tres yemas, 9 de cada 10 veces | 3.7, 4.1, 4.2 |
+| 4.4 | Deslizar una yema y descubrir cuándo resbala | Fricción y su cono | El ángulo de resbalón coincide con la teoría (1 grado de margen) | 1.4, 3.6, 4.1 |
+| 4.5 | Apretar con una fuerza elegida, ni más ni menos | Control de fuerza e impedancia: ser un muelle blando o duro | Mantiene 1 newton, con un margen de 0,2, durante 5 segundos | 2.2, 3.7, 4.1, 4.2 |
+| 4.6 | Un mapa interior del cuerpo: predecir qué sentirá al tocar lo que ve | Representación interna: resumir vista, tacto y postura en pocos números | Predice el contacto antes de que ocurra, en 9 de cada 10 casos nuevos | 3.8, 3.10, 4.1, 4.3 |
+
+**Técnica profesional:** control de fuerza, que evita romper piezas.
+
+## Bloque II. Aprender de la experiencia
+
+Es el corazón del curso. A partir de aquí nadie le dice a la mano cómo hacer las cosas: se le dice qué se busca, y ella cambia su comportamiento según lo que le pasa.
+
+### Etapa 5. Mueve cosas
+
+El aprendizaje por refuerzo se construye en siete peldaños, de probar al azar a reutilizar cada intento del pasado. Cuatro temas más enseñan a medirlo bien, a despertar su curiosidad, a descubrir por qué falla y a dejar que imagine.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 5.1 | Pulsar un botón probando al azar y quedándose con lo mejor | Recompensa: la nota de cada intento; valor esperado | Lo pulsa 95 de cada 100 veces | 2.2, 2.5, 4.1 |
+| 5.2 | Girar un mando hasta un ángulo pedido | Explorar lo nuevo o aprovechar lo que ya funciona | Error medio menor de 5 grados | 5.1 |
+| 5.3 | Empujar un cubo y decidir a cada paso, no de una vez | Estado, acción y recompensa (proceso de decisión de Markov) | Entorno propio, en el formato que usan todas las herramientas | 0.3, 4.4, 5.1 |
+| 5.4 | El mismo cubo en una mesa de casillas: aprender cuánto vale cada una | Valor, descuento y ecuación de Bellman | Encuentra el camino más corto desde cualquier casilla | 5.1, 5.2, 5.3 |
+| 5.5 | Una red que decide y se corrige con su propia experiencia | Política y gradiente de política | Mejora de forma visible en cinco entrenamientos distintos | 3.3, 3.5, 5.1, 5.3 |
+| 5.6 | Unir 5.4 y 5.5: el algoritmo PPO, pieza a pieza | Ventaja: hacerlo mejor de lo esperado; cambios pequeños y seguros | Deja el cubo a menos de 1 cm, 8 de cada 10 veces | 5.4, 5.5 |
+| 5.7 | No tirar nada: aprender también de los intentos antiguos | Memoria de experiencia y el algoritmo SAC | Iguala a PPO con menos intentos | 2.5, 5.4, 5.6 |
+| 5.8 | Comparar dos entrenamientos sin engañarse y guardar versiones con Git | Suerte o mejora: intervalos de confianza y pruebas quitando piezas | Informe que otra persona puede repetir | 0.4, 2.5, 5.6 |
+| 5.9 | Curiosidad: la mano elige sola qué probar | Recompensa interna: premiar lo que aún no sabe predecir | Descubre más efectos distintos que el azar con los mismos intentos | 3.2, 5.6, 5.8 |
+| 5.10 | La mano hace trampas: consigue la nota sin hacer la tarea | Diseñar recompensas y diagnosticar: ¿falla lo que percibe, lo que explora o lo que se le premia? | Se encuentra y corrige la causa en 4 entrenamientos fallidos | 3.11, 5.1, 5.6, 5.8 |
+| 5.11 | Imaginar antes de actuar: la mano ensaya en su cabeza | Modelo del mundo: aprender qué pasará si hago esto, y cuándo no fiarse | Empuja el cubo hasta la marca con la mitad de intentos reales que 5.7 | 3.4, 4.6, 5.3, 5.7, 5.9 |
+
+**Técnica profesional:** aprendizaje por refuerzo con PPO y SAC, bien medido.
+
+### Etapa 6. Sujeta
+
+Ahora el objeto se puede caer, y la mano tiene que notar lo que la cámara no ve: el peso y el roce.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 6.1 | Sujetar un cubo y poner la mano boca abajo | Par y equilibrio: fuerzas y giros suman cero | Lo sujeta 9 de cada 10 veces | 3.6, 4.4, 5.2 |
+| 6.2 | Comparar agarres buenos y malos | Cierre de fuerza: aguantar empujones desde cualquier lado | La nota teórica del agarre predice cuáles se caen | 4.4, 6.1 |
+| 6.3 | Entrenar con pesos y roces que cambian en cada intento | Aleatorización de dominio: variar el simulador a propósito | Aguanta empujones con pesos y roces que no ha visto | 4.4, 4.5, 5.6, 5.8 |
+| 6.4 | Una red con memoria que adivina el peso por cómo se mueve | Lo que no se ve se deduce del pasado: redes recurrentes | Supera a la red sin memoria en 6.3 | 3.5, 4.2, 6.3 |
+| 6.5 | Repetir 6.1 con miles de manos a la vez | Cómo reparte el trabajo una tarjeta gráfica (GPU) | Mismo acierto que en procesador, en menos tiempo | 0.5, 5.6 |
+| 6.6 | Girar un cubo sobre la palma, sin soltarlo | Orientación en 3D, cuaterniones y dificultad creciente | Una vuelta completa, 8 de cada 10 veces | 3.6, 6.3, 6.5 |
+| 6.7 (opcional) | Llevar el cubo a una orientación pedida | Entrenamientos largos y recompensas compuestas | Supera con claridad a la red de 6.6 en la misma prueba | 6.4, 6.6 |
+| 6.8 | Taparle un sentido o borrarle la memoria mientras sujeta | Abrir una política: en qué sentido se apoya en cada instante | Se predice qué lesión la hará fallar, y se acierta en 8 de cada 10 | 3.10, 4.1, 5.8, 6.4 |
+
+**Técnica profesional:** aleatorización de dominio y entrenamiento en paralelo.
+
+### Etapa 7. Coge y deja
+
+Una muñeca libre lleva la mano hasta los objetos. Aquí llega el vaso de agua.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 7.1 | Mover la muñeca y acercar la mano sin chocar | Transformaciones en el espacio y trayectorias suaves | Llega sin tocar nada, 95 de cada 100 veces | 1.1, 3.6, 6.6 |
+| 7.2 | Coger de la mesa cilindros de 30, 50 y 70 mm | Las fases de una cogida | 9 de cada 10 con cada tamaño, en 200 pruebas | 5.6, 5.8, 6.2, 7.1 |
+| 7.3 | Dejar el objeto en su sitio, de pie y sin golpe | Energía, impacto y amortiguación | De pie a menos de 1 cm de la marca, 9 de cada 10 veces | 1.2, 1.3, 4.5, 7.2 |
+| 7.4 | El vaso: vacío, lleno y con un contenido que se mueve | Centro de masas y fuerza mínima para que no resbale | Lo levanta sin inclinarlo más de 10 grados, 9 de cada 10 veces | 6.1, 6.4, 7.2 |
+| 7.5 | Averiguar dónde está la cámara respecto a la mano | Calibración de cámara y calibración mano-ojo | Error menor de 2 mm sobre la mesa | 2.4, 3.7, 7.1 |
+| 7.6 | Encontrar un objeto en la imagen y saber cómo está girado | Separar objeto y fondo, profundidad y estimación de la postura | Error menor de 5 mm y 5 grados | 3.8, 6.6, 7.5 |
+| 7.7 | Coger mirando: una red que lo sabe todo enseña a otra que solo ve y toca | Maestro y alumno: destilar una política | Pierde menos de 10 puntos de acierto respecto al maestro | 5.6, 6.4, 7.2, 7.6 |
+| 7.8 | Palpar para saber: tocar, girar y levantar un objeto para averiguar cómo es | Percepción activa: moverse para reducir la duda | Reconoce peso y forma con menos toques que una exploración al azar | 5.9, 5.11, 6.4, 7.7 |
+
+**Técnica profesional:** calibrar cámaras y localizar piezas con visión.
+
+## Bloque III. Trabajar
+
+La mano se monta en un brazo industrial y aprende tareas con varios pasos. También aprende el método clásico, para saber cuándo una red merece la pena.
+
+### Etapa 8. Tiene brazo
+
+Usamos el modelo del UR5e, un brazo de seis articulaciones de Universal Robots, también en MuJoCo Menagerie.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 8.1 | Montar la mano en el brazo y explorar hasta dónde llega | Espacio de trabajo; varias posturas para un mismo punto | Mapa de los puntos de la mesa que alcanza | 3.6, 7.1 |
+| 8.2 | Llevar la mano a cualquier postura sin sacudidas | Singularidades y cinemática inversa estable | Error menor de 2 mm y sin saltos en 100 recorridos | 3.7, 8.1 |
+| 8.3 | Ir de un punto a otro esquivando obstáculos | Planificación de caminos por muestreo | 95 de 100 recorridos sin choques | 2.5, 7.1, 8.2 |
+| 8.4 | Mover el brazo con carga sin perder precisión | Dinámica: inercia y compensación de la gravedad | Error menor de 5 mm con y sin carga | 1.3, 3.7, 6.1, 7.3 |
+| 8.5 | Coger y colocar piezas en cadena, con reglas y sin red | Máquinas de estados, tiempo de ciclo y tasa de fallos | 20 piezas seguidas; se anotan tiempo y fallos | 7.2, 7.5, 7.6, 8.3, 8.4 |
+| 8.6 | Una red que aprende a corregir el programa de reglas | Política residual: aprender solo lo que falta | Supera a 8.5 en piezas mal colocadas | 5.7, 8.5 |
+
+**Técnica profesional:** coger y colocar con planificación clásica, la referencia que toda red debe superar.
+
+### Etapa 9. Usa mecanismos
+
+Cada mecanismo obliga a moverse por un camino concreto, y forzarlo lo rompe.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 9.1 | Abrir y cerrar un cajón | Restricciones: qué movimientos permite un mecanismo | 9 de cada 10, sin pasar de la fuerza límite | 4.5, 8.4, 8.5 |
+| 9.2 | Accionar una palanca y abrir una puerta con manilla | Brazo de palanca, trabajo y energía | 9 de cada 10 con posiciones nuevas | 6.1, 7.3, 8.6, 9.1 |
+| 9.3 | Desenroscar y enroscar la tapa de un tarro | La hélice; soltar y volver a agarrar | Quita la tapa y la vuelve a poner, 8 de cada 10 veces | 4.4, 5.6, 7.2, 9.1 |
+| 9.4 | Una sola red para todos los mecanismos | Aprender con metas y varias tareas; por qué se olvida lo anterior | Iguala a las redes separadas, con 5 puntos de margen | 5.7, 5.8, 9.1, 9.3 |
+| 9.5 | Aprender un mecanismo nuevo a partir de los que ya domina | Transferencia: qué parte de lo aprendido sirve y cuál estorba | Lo aprende con la mitad de intentos que empezando de cero | 4.6, 5.8, 9.4 |
+
+**Técnica profesional:** redes que reciben la meta como dato, y pruebas para que lo nuevo no estropee lo anterior.
+
+### Etapa 10. Aprende mirando
+
+Probar a ciegas no basta en tareas largas. Ahora la experiencia también llega de fuera: demostraciones y correcciones de una persona.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 10.1 | Crear y guardar 50 demostraciones, con programas y con tu propia mano | Teleoperación: pasar el gesto de una mano humana a la del robot | Un conjunto que cualquiera puede cargar y reproducir | 2.5, 3.7, 7.1, 8.5 |
+| 10.2 | Copiar lo que hizo el experto, sin más | Clonación de conducta y por qué los errores se acumulan | Se mide cuánto cae el acierto al alargar la tarea | 2.5, 3.5, 10.1 |
+| 10.3 | Corregir al robot justo cuando se equivoca | Datos donde hacen falta: el método DAgger | Supera a 10.2 con las mismas horas de demostración | 5.3, 10.2 |
+| 10.4 | Una red que decide a qué instantes hacer caso | Atención y transformadores, desde el producto escalar | Supera a la red con memoria de 6.4 en una tarea larga | 3.6, 6.4, 10.2 |
+| 10.5 | Predecir varios movimientos de golpe: la red ACT | Bloques de acciones | Supera a 10.2 con los mismos datos | 3.8, 10.2, 10.4 |
+| 10.6 | Generar el movimiento quitando ruido: política de difusión | Ruido, distribuciones y tareas con varias soluciones | Resuelve una tarea con dos caminos válidos sin quedarse a medias | 2.5, 10.2, 10.5 |
+| 10.7 | Empezar copiando y mejorar por experiencia propia | Unir demostraciones, correcciones y refuerzo | Supera al experto que lo enseñó en acierto o en tiempo | 5.7, 10.3 |
+| 10.8 (opcional) | Dar la orden con una frase | Ajustar un modelo de visión, lenguaje y acción ya entrenado | Cumple dos órdenes distintas en la misma escena | 9.4, 10.4, 10.5 |
+| 10.9 | De hacerlo bien a hacerlo con soltura: practicar hasta pulir el gesto | Medir la destreza: rapidez, suavidad, esfuerzo y constancia | Un 30 % más rápido y con menos sacudidas, sin perder acierto | 5.10, 7.3, 9.5, 10.7 |
+
+**Técnica profesional:** aprendizaje por imitación, de los datos a la evaluación.
+
+## Bloque IV. Fabricar
+
+Piezas que encajan, dos manos y un trabajo completo. Aquí termina la parte de solo simulación.
+
+### Etapa 11. Desmonta y monta
+
+Primero se desmonta, porque es más fácil: el camino para sacar una pieza, recorrido al revés, enseña a meterla.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 11.1 | Sacar un cilindro de su alojamiento | El paso estrecho entre dos piezas | 95 de cada 100 | 7.2, 8.3, 9.1 |
+| 11.2 | Meterlo, con 5 mm de holgura y después con 1 mm | Tolerancias; por qué una pieza se atasca | 9 de cada 10 con 5 mm; 7 de cada 10 con 1 mm | 4.4, 10.7, 11.1 |
+| 11.3 | Encajar a tientas, cuando la cámara no basta | Búsqueda guiada por fuerza; unir vista y tacto | Mejora a 11.2 con la posición mal medida a propósito | 4.3, 4.5, 7.7, 11.2 |
+| 11.4 | Poner y quitar una tuerca | Par de apriete y rozamiento en la rosca | Enrosca tres vueltas, 7 de cada 10 veces | 9.3, 10.7, 11.3 |
+| 11.5 | Montar y desmontar un conjunto de cuatro piezas | Grafos: decidir el orden de montaje | Lo monta entero 6 de cada 10 veces y sabe en qué paso falla | 8.5, 11.2, 11.3 |
+
+**Técnica profesional:** montaje con contacto, guiado por fuerza y tacto.
+
+### Etapa 12. Tiene dos manos
+
+Menagerie incluye la mano LEAP derecha y la izquierda. Una sujeta mientras la otra trabaja.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 12.1 | Dos brazos en la misma mesa sin estorbarse | Coordinación, simetría y choques entre brazos | 100 movimientos a la vez sin un choque | 8.1, 8.3 |
+| 12.2 | Pasar un objeto de una mano a la otra | El instante en que las dos sujetan | 8 de cada 10 veces | 4.5, 6.2, 12.1 |
+| 12.3 | Una sujeta el tarro y la otra lo destapa | Reparto de papeles y fuerzas internas | 7 de cada 10 veces | 9.3, 12.2 |
+| 12.4 | Montar con dos manos el conjunto de 11.5 | Una política para las dos manos o una para cada una | Iguala o mejora el acierto o el tiempo de una sola mano | 10.5, 10.7, 11.5, 12.2 |
+
+**Técnica profesional:** manipulación con dos brazos.
+
+### Etapa 13. Proyecto en simulación: cilindros en tarros
+
+Se trabaja como en un encargo real: primero el acuerdo sobre qué es «bien hecho», después el robot.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 13.1 | Definir el trabajo: piezas, tarros, ritmo y fallos admitidos | De una necesidad a requisitos que se pueden medir | Hoja de requisitos cerrada antes de entrenar | 5.8, 8.5, 11.2 |
+| 13.2 | Construir el puesto: dos brazos, dos manos, tacto y cámara | Presupuesto de errores: cuánto puede fallar cada parte | El puesto funciona con los programas de reglas de 8.5 | 7.5, 8.5, 12.1, 13.1 |
+| 13.3 | Entrenar y comparar: reglas, imitación y refuerzo | Elegir método con datos y no por moda | Al menos un 95 % de cilindros bien metidos | 8.6, 10.5, 10.7, 12.4, 13.2 |
+| 13.4 | Provocar fallos y enseñarle a recuperarse | Fiabilidad: tiempo entre fallos y modos de fallo | Trabaja una hora simulada sin ayuda | 2.5, 8.5, 13.1 |
+| 13.5 | Ensayar el salto al robot real con un simulador «equivocado» | Qué cambia entre la simulación y la realidad | Mantiene el 80 % de aciertos con otra física que no ha visto | 2.3, 3.9, 6.3, 13.4 |
+
+**Técnica profesional:** integración de un puesto robotizado en simulación.
+
+## Bloque V. El mundo real
+
+Se compra lo mínimo, y solo cuando toca: primero un motor, luego una mano, después un brazo. Los modelos y precios se deciden al llegar, porque cambian deprisa.
+
+### Etapa 14. Del simulador al robot
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 14.1 | Dejar Colab: un ordenador propio con Linux y su terminal | Archivos, permisos y programas que funcionan igual en otro equipo | El cuaderno 3.5 funciona en tu ordenador | 0.4, 5.8 |
+| 14.2 | Voltaje, corriente y potencia con una fuente y un motor | Electricidad y cómo se hablan los motores por un cable | Se predice el consumo de un motor parado y con carga | 0.3, 0.4, 2.3 |
+| 14.3 | Preparar un banco de trabajo seguro antes de encender nada | Límites de fuerza y velocidad; parada de emergencia | La parada corta el movimiento en todas las pruebas | 7.3, 13.5, 14.2 |
+| 14.4 | ROS 2: programas distintos que se pasan mensajes | Nodos, mensajes y relojes | La mano simulada obedece desde ROS 2 | 5.3, 14.1 |
+| 14.5 | Leer y cambiar un controlador en C++ | Tiempo real: por qué un retraso puede hacer temblar al robot | Control estable a 1.000 veces por segundo en simulación | 2.2, 14.4 |
+| 14.6 | Un solo motor real: mover, medir y comparar con su gemelo simulado | Ajustar el simulador a un motor de verdad | El simulado y el real se separan menos de 2 grados | 3.9, 14.2, 14.3, 14.4 |
+| 14.7 | Montar la mano y repetir la etapa 3 con tu mano real | Holguras, desgaste y calor | Alcanza un punto con menos de 10 mm de error | 3.4, 3.7, 3.9, 14.3, 14.4 |
+| 14.8 | Poner la cámara y el tacto reales, y calibrarlos | Sensores táctiles reales y sincronización | Cámara, tacto y motores comparten reloj, con 20 milisegundos de margen | 4.1, 4.2, 7.5, 14.4 |
+
+**Técnica profesional:** Linux, ROS 2, C++ y puesta a punto de hardware.
+
+### Etapa 15. Aprende en el mundo real
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 15.1 | Entrenar en simulación una red que gira un mando y pasarla a la mano real sin reentrenar | Transferencia directa: qué resiste y qué se rompe | Se mide la caída respecto a la simulación | 5.6, 6.3, 13.5, 14.5 |
+| 15.2 | Encontrar la causa de esa caída y corregirla | Cerrar la brecha con mediciones, no a ojo | Recupera al menos la mitad de lo perdido | 3.9, 5.8, 6.4, 13.5 |
+| 15.3 | Coger objetos reales con cámara y tacto | Reflejos, sombras y objetos que no estaban en el entrenamiento | 8 de cada 10 con objetos nuevos | 7.2, 7.6, 15.2 |
+| 15.4 | Que el robot mejore con su propia experiencia, y tú corriges | Refuerzo con una persona en el circuito, dentro de límites seguros | Mejora clara tras unas horas de práctica real | 10.7, 14.3, 15.2 |
+| 15.5 | Añadir el brazo y después el segundo | Cargas, alcance y zonas compartidas | 100 recorridos sin contacto no deseado | 8.3, 12.1, 14.3, 15.2 |
+| 15.6 | Cilindros en tarros, con el robot real | Comparar lo real con los requisitos de 13.1 | 100 cilindros seguidos, con la tasa de fallos medida | 12.4, 13.1, 13.4, 15.4 |
+| 15.7 | Informe de desarrollo de tu robot: qué percibe, qué sabe, qué le falta y cómo ayudarle | Diagnóstico completo de una red en el mundo real | La ayuda que propone el informe mejora el acierto más que entrenar a ciegas las mismas horas | 5.10, 6.8, 7.8, 10.9, 15.2, 15.4 |
+
+**Técnica profesional:** pasar de simulación a realidad (sim-to-real), que piden las ofertas de este nicho.
+
+### Etapa 16. Implantar en la industria
+
+La red es solo una parte de lo que compra un cliente. Paga por piezas bien hechas, con seguridad y sin parones.
+
+| Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
+|---|---|---|---|---|
+| 16.1 | Visitar un puesto manual y decidir si se puede automatizar | Estudio de viabilidad: variedad, ritmo, tolerancias | Informe de una página: sí, no o todavía no | 8.5, 13.1, 13.2 |
+| 16.2 | Calcular lo que cuesta y lo que ahorra | Coste por pieza, amortización y sensibilidad | Hoja de cálculo que aguanta preguntas incómodas | 0.4, 13.4, 16.1 |
+| 16.3 | Buscar los peligros del puesto y reducirlos | Evaluación de riesgos y funciones de seguridad | Tabla de riesgos revisada por un especialista | 7.3, 13.4, 14.3 |
+| 16.4 | Reunir la documentación legal de un puesto | Reglamento de máquinas, marcado CE y normas ISO 10218 | Lista completa de documentos y de quién firma cada uno | 16.3 |
+| 16.5 | Conectar el robot con la fábrica | Autómatas (PLC), señales y redes industriales | El robot arranca, para y avisa desde un autómata simulado | 8.5, 14.2, 14.4 |
+| 16.6 | Diseñar la célula: mesa, alimentación de piezas y protecciones | Elegir herramienta: a veces una pinza gana a una mano | Diseño justificado frente a dos alternativas | 11.2, 16.1, 16.3, 16.5 |
+| 16.7 | Poner en marcha y entregar | Pruebas de aceptación en taller y en casa del cliente | Protocolo de pruebas que se aprueba o se suspende | 13.1, 16.4, 16.6 |
+| 16.8 | Mantenerlo: vigilar, detectar que empeora y reentrenar | Cambiar una red en producción sin riesgo y poder volver atrás | Una versión peor se detecta y se retira en un ensayo | 5.8, 15.4, 16.7 |
+| 16.9 | Escribir una propuesta para un cliente | Alcance, plazos, garantía y qué no se promete | Propuesta completa para un caso real | 16.2, 16.4, 16.8 |
+| 16.10 | Primer piloto con un cliente | Gestionar un proyecto con incertidumbre | Piloto entregado según el protocolo de 16.7 | 16.7, 16.9 |
+
+**Técnica profesional:** la del integrador de robots, de la visita al mantenimiento.
+
+## Mapa de la ciencia
+
+Ninguna materia se da por sabida. Cada una se repasa desde cero cuando la mano la necesita y vuelve más adelante con más profundidad.
+
+| Materia | Empieza en | Vuelve en |
+|---|---|---|
+| Aritmética, ecuaciones y porcentajes | 0.2 a 0.4 | en todas las etapas |
+| Funciones y gráficas | 0.5 | 3.2, 3.3 |
+| Derivadas e integrales | 1.1 y 1.2 | 3.3, 3.4, 3.7, 7.1, 7.3 |
+| Ángulos, seno y coseno | 1.4 | 2.1, 2.4, 3.6, 4.4 |
+| Vectores y matrices | 3.6 | 4.1, 6.1, 6.6, 7.1, 10.4 |
+| Probabilidad y estadística | 2.5 | 3.1, 4.2, 5.1, 5.8, 10.6, 13.4 |
+| Movimiento, control y dinámica | 1.5 y 2.2 | 4.5, 7.1, 8.2 a 8.4, 14.5 |
+| Fuerzas, contacto y fricción | 1.3 | 4.1, 4.4, 6.1, 6.2, 11.2 |
+| Energía y mecanismos | 7.3 | 9.1 a 9.3, 14.3, 16.3 |
+| Visión: imagen y cámara | 0.1 | 0.2, 0.3, 0.5, 2.4, 2.5, 3.1, 3.8, 4.6, 7.5, 7.6, 10, 14.8 |
+| Redes neuronales | 3.2 a 3.5 | 3.8, 6.4, 10.4, 10.6 |
+| Aprendizaje por refuerzo | 5.1 a 5.7 | 6.3, 6.6, 8.6, 10.7, 15.4 |
+| Aprendizaje por imitación | 10.1 y 10.2 | 10.3 a 10.7, 12.4, 13.3 |
+| Electricidad y motores | 2.3 | 14.2, 14.6 |
+| Programación e ingeniería de software | 0.2 a 0.5 | 5.3, 5.8, 14.1, 14.4, 14.5, 16.8 |
+| Fiabilidad, seguridad y negocio | 5.8 | 13.1, 13.4, 14.3, 16.1 a 16.10 |
+| Qué ocurre dentro de la red al aprender | 3.10 y 3.11 | 4.6, 5.10, 5.11, 6.8, 7.8, 9.4, 9.5, 10.9, 15.7 |
+
+## Por qué este orden
+
+El orden sale de dos sitios: cómo se desarrolla un bebé y lo que he medido con la mano LEAP en el simulador.
+
+Un bebé se mira las manos y alarga el brazo sin acertar a los 3 meses. Agarra con toda la palma a los 5, alcanza y coge a los 6, y hace la pinza a los 8 ([Law y otros, 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3902213)). El curso cambia una cosa: la vista va antes que el tacto. En el robot infantil simulado [Baby Sophia](https://arxiv.org/pdf/2511.09727) fue al revés. Aquí la cámara va primero porque es lo más fácil de añadir y de entender.
+
+Estas pruebas rápidas, del 24 de diciembre de 2026, fijan varias decisiones. No son todavía los cuadernos del curso.
+
+| Prueba con la mano LEAP | Resultado | Qué decide |
+|---|---|---|
+| Distinguir su mano de otra que se mueve por su cuenta, con 40 movimientos | Acierta 12 de 12 | Reconocerse (3.1) puede ir antes que cualquier red neuronal |
+| Llevar una yema a un punto con lo aprendido de 100 y de 500 balbuceos | 3,1 mm y 1,8 mm de error medio | La primera red (3.5) se entrena en segundos |
+| Localizar una yema en la imagen con una red sencilla | 12 mm con un dedo; entre 35 y 53 mm con la mano entera | Verse entera (3.8) necesita una red convolucional |
+| Mandar posturas al azar, sin aprender | Girar un mando 30 grados: 53 %. Pulsar un botón: 49 %. Tocar otra yema con el pulgar: 22 %. Empujar un cubo 3 cm: 15 %. Sujetarlo boca abajo: 4 % | Primero mover cosas (etapa 5), después sujetarlas (etapa 6) |
+| Aprender a sujetar el cubo por prueba y error, con 1.600 intentos | Pasa del 4 % a entre el 91 y el 97 %, en unos 23 segundos | La etapa 6 empieza sin red neuronal ni GPU |
+| Coger un cilindro de la mesa con agarres al azar | 20 mm: 2 %. 30 mm: 7 %. 50 mm: 14 %. 70 mm: 6 % | Se empieza por 50 mm; 20 mm queda fuera por ahora |
+| Dejar caer un cilindro de 30 mm en un tarro, sin mano | Entra incluso con 0,5 mm de holgura por lado | El simulador sirve para encajar; falta probarlo con la mano |
+| Abrir una red que solo aprendió a predecir la yema y buscar en ella la articulación anterior | Aparece con 3,6 mm de error. En una red sin entrenar, 19,7 mm | Mirar dentro de la red (3.10) funciona desde la primera que se entrena |
+
+El porcentaje de coger de la mesa no se compara con los demás: ahí el azar elegía entre agarres ya colocados junto al objeto.
+
+Abrir las redes también es útil en la práctica. Un estudio con robots movió el objeto 10 a 15 cm y repitió dentro de la red la actividad grabada antes: el brazo fue al sitio antiguo en 50 de 50 intentos ([Grant y otros, 2026](https://arxiv.org/html/2603.19233)). La red había aprendido lugares, no objetos, y el porcentaje de acierto por sí solo no lo muestra. Imaginar antes de actuar (5.11) también tiene precedente: un robot de cuatro patas aprendió a andar en una hora de práctica real ([DayDreamer](https://arxiv.org/abs/2206.14176)).
+
+## Qué cabe en Colab
+
+Las etapas 0 a 5 están pensadas para Colab gratuito, sin tarjeta gráfica (GPU). Desde la 6.5, varios entrenamientos la necesitan. La etapa 14 pide ya un ordenador propio.
+
+| Etapas | Qué piden | Qué se sabe |
+|---|---|---|
+| 0 a 4 | Procesador normal | Un solo núcleo simula unos 40.000 pasos por segundo con la mano. Es mi medida, no la de Colab |
+| 5.1 a 6.4 | Procesador normal | Comprobado solo en 6.1, con búsqueda por prueba y error. Falta medir cuánto tardan las redes, desde 5.5 |
+| 6.5 a 6.7 | GPU de NVIDIA | Reorientar un cubo con la mano LEAP costó unos 35 minutos en una RTX 4090 ([MuJoCo Playground](https://arxiv.org/html/2502.08844v1)). En Colab gratuito tardará bastante más |
+| 7 a 9 | Procesador; GPU para las redes con cámara | Dos brazos con dos manos: 24.000 pasos por segundo, sin tocar objetos |
+| 10 | GPU | ACT pide de 2 a 6 GB de memoria gráfica; la difusión, de 8 a 14; un modelo pequeño con lenguaje, de 10 a 16 ([guía de LeRobot](https://huggingface.co/docs/lerobot/main/hardware_guide.md)) |
+| 11 a 13 | GPU, quizá de pago | Es la parte simulada con más incertidumbre |
+| 14 a 16 | Ordenador propio con Linux y hardware real | Aprender en el robot real con correcciones humanas se ha hecho con una sola RTX 4090 ([HIL-SERL](https://arxiv.org/html/2410.21845)) |
+
+Tres límites condicionan los cuadernos:
+
+- **Colab gratuito no garantiza nada.** Las sesiones duran como mucho 12 horas, se cortan si no hay actividad y la GPU disponible cambia ([preguntas frecuentes de Colab](https://research.google.com/colaboratory/faq.html)). Por eso todo entrenamiento largo guardará su progreso y podrá reanudarse.
+- **Dibujar la mano es lento sin GPU.** Con las piezas detalladas salieron 9 imágenes pequeñas por segundo; con la forma simplificada, 144. Las prácticas con cámara usarán la simplificada.
+- **Los cilindros complican la GPU.** Una de las versiones de MuJoCo para GPU, MJX-JAX, no calcula choques de cilindros con cajas ni mallas ([documentación](https://mujoco.readthedocs.io/en/stable/mjx.html)). Usaremos la otra, MuJoCo Warp, que pide GPU de NVIDIA.
+
+## Qué es seguro y qué es suposición
+
+- **El orden sin saltos está comprobado, con un límite.** Un programa ha revisado los 118 temas y ninguno usa una idea sin enseñar. La lista de ideas que necesita cada tema la he hecho yo, así que puede faltar alguna. Si aparece un hueco al preparar un cuaderno, se añade el tema.
+- **Los hitos son una propuesta.** Solo están apoyados en pruebas propias los de 3.1, 3.5, 3.7, 3.10, 4.1 y 6.1. Los demás se ajustarán al preparar cada cuaderno, y el cambio se anotará aquí.
+- **La duración es una estimación mía, sin datos detrás.** Con 6 a 10 horas por tema, la parte simulada pide entre 560 y 930 horas: de 13 a 21 meses a 10 horas por semana. La parte real suma al menos 150 a 250 horas, más compras y averías.
+- **El curso cubre el conocimiento, no sustituye un título.** Algunos clientes o trámites pueden pedir un técnico titulado. Ser experto exige además muchas horas con robots reales y varios proyectos entregados, que ningún cuaderno da.
+- **La mano LEAP sirve para aprender, no para vender tal cual.** El programa que la mueve tiene licencia MIT, pero los planos son CC BY-NC-SA, que no permite uso comercial ([repositorio de LEAP Hand](https://raw.githubusercontent.com/leap-hand/LEAP_Hand_API/main/readme.md)). Para un cliente hará falta permiso de sus autores u otra mano. Los métodos se conservan; las redes habrá que reentrenarlas.
+- **Quien integra un robot asume obligaciones legales.** El Reglamento (UE) 2023/1230 de máquinas se aplica desde el 20 de enero de 2027. Quien modifica de forma sustancial una máquina pasa a tener las obligaciones del fabricante ([resumen de TÜV SÜD](https://www.tuvsud.com/es-es/centro-recursos/articulos-de-opinion/explicacion-nueva-regulacion-maquinas)). La norma ISO 10218 de robots industriales se renovó en 2025 y su parte 2 se dirige a los integradores ([resumen](https://www.mmh.com/article/iso-updates-industrial-robot-safety-standards-2025/Robotics)). En un caso real hará falta un especialista.
+- **Aprender en el robot real es posible, pero no está probado aquí.** Un trabajo llegó a casi el 100 % de acierto en la mayoría de sus tareas con 1 a 2,5 horas de práctica real, partiendo de demostraciones y correcciones humanas ([HIL-SERL](https://arxiv.org/html/2410.21845)). No era con la mano LEAP.
+- **La etapa 11 es la más arriesgada de la simulación.** Un trabajo reciente de montaje con mano robótica necesitó 7 días de entrenamiento previo en una GPU profesional, más un día por tarea ([Play2Perfect](https://arxiv.org/pdf/2606.26428)). Haremos una versión reducida: más holgura, menos piezas y demostraciones sacadas de desmontar, como en [AutoMate](https://arxiv.org/html/2407.08028v2).
+- **Las roscas se simplifican.** La rosca será una articulación que avanza al girar, sin dientes. Lo he probado: 2,99 mm por vuelta cuando se pedían 3. Otros investigadores también la simplifican ([Hsieh y otros, 2025](https://arxiv.org/html/2512.02011v1)).
+- **El agua no se simula como líquido.** En 7.4 se sustituye por un contenido que se mueve dentro del vaso, y el cuaderno C explica qué se pierde.
+- **El tacto simulado es simple.** Cada yema mide cuánta presión recibe, no la forma de lo que toca. La mano LEAP original tampoco lleva sensores de tacto ([artículo original](https://ar5iv.arxiv.org/html/2309.06440)): en 14.8 habrá que elegirlos y añadirlos.
+- **El contenido se ha contrastado con pocas ofertas de empleo.** Tres de aprendizaje de robots piden refuerzo, imitación, simulación y experiencia con robots reales ([Apptronik](https://jobs.b.capital/companies/apptronik/jobs/88962139-software-engineer-dexterous-manipulation), [Under Control Robotics](https://job-boards.greenhouse.io/undercontrolroboticsinc/jobs/4286827009), [Dexmate](https://www.builtinsf.com/job/robot-learning-engineer/7986915)). Una de integración pide Linux, C++, redes industriales y normas de seguridad ([NEURA Robotics](https://jobs.neura-robotics.com/offer/robotics-control-system-integration/3875aa17-1c90-44cd-88fe-40270df134ad)).
+
+## Palabras que aparecen en este índice
+
+| Palabra | Qué significa |
+|---|---|
+| ACT | Red que aprende de demostraciones y predice varios movimientos seguidos, no uno a uno |
+| Aprendizaje por refuerzo | Aprender probando: cada intento recibe una nota y se repite lo que puntúa mejor |
+| Balbuceo motor | Moverse al azar para descubrir qué hace cada orden, como un bebé que agita los brazos |
+| Cinemática directa | Calcular dónde acaba la yema si conoces los ángulos de los dedos |
+| Cinemática inversa | Lo contrario: qué ángulos hacen falta para que la yema llegue a un punto |
+| Cono de fricción | El límite de empuje lateral antes de resbalar, como un zapato en una rampa |
+| Control PD | Mover un motor como si un muelle tirase de él hacia la meta y un amortiguador lo frenase |
+| Cuaternión | Cuatro números que describen hacia dónde está girado un objeto |
+| Descenso de gradiente | Mejorar a pasitos cuesta abajo, siguiendo la pendiente del error |
+| GPU | Tarjeta gráfica: hace miles de cuentas sencillas a la vez |
+| Holgura | El espacio libre entre dos piezas que encajan |
+| Impedancia | Lo blanda o dura que se muestra la mano cuando algo la empuja |
+| Jacobiano | Tabla que dice cuánto se mueve la yema si giras un poco cada articulación |
+| MuJoCo | El simulador de física donde vive la mano |
+| Par | Fuerza de giro, como la que haces con una llave inglesa |
+| Política | La regla que decide qué hacer según lo que se percibe; en el curso suele ser una red |
+| PPO | Método de refuerzo muy usado, que mejora la política con cambios pequeños y seguros |
+| Red convolucional | Red neuronal para imágenes, que busca bordes y formas por zonas |
+| Red neuronal | Una función con miles de números ajustables que aprende de ejemplos |
+| Sobreajuste | Memorizar los ejemplos en lugar de aprender la regla |
+
+| Más palabras, de las etapas nuevas | Qué significa |
+|---|---|
+| Aleatorización de dominio | Cambiar a propósito pesos, roces y luces al entrenar, para que la red no se confíe |
+| Autómata (PLC) | El ordenador robusto que coordina las máquinas de una fábrica |
+| Calibración mano-ojo | Averiguar dónde está la cámara respecto a la mano, para que coincidan lo que ve y lo que toca |
+| DAgger | Aprender de correcciones hechas justo donde el robot falla |
+| Filtro de Kalman | Mezclar lo que esperas con lo que mides, según cuánto te fíes de cada cosa |
+| Git | Un historial de versiones del trabajo, para poder volver atrás |
+| Marcado CE | La declaración de que una máquina cumple las normas europeas |
+| Política residual | Red que solo aprende a corregir lo que hace mal un programa de reglas |
+| PyTorch | La herramienta con la que se construyen y entrenan las redes |
+| ROS 2 | Sistema para que las partes de un robot se pasen mensajes |
+| SAC | Método de refuerzo que aprovecha también los intentos antiguos |
+| Sim-to-real | Llevar al robot real lo aprendido en el simulador |
+| Lesión | Apagar una parte de la red, o un sentido, para ver qué deja de saber hacer |
+| Modelo del mundo | Red que predice qué pasará si el robot hace algo; le permite ensayar sin moverse |
+| Representación interna | El resumen en números que la red se hace de lo que percibe |
+| Sonda | Prueba sencilla que comprueba si cierta información está guardada dentro de la red |
+
+## Cómo se mantiene
+
+Este documento es la referencia única del curso. Al entregar un tema se añade el enlace a sus cuadernos y se corrige el hito si la prueba real lo pide. El estado de una etapa cambia al superar todos sus hitos obligatorios. Los temas nuevos se añaden al final de su etapa, para no mover los números.
+
+## Registro de cambios
+
+| Fecha | Qué cambió | Por qué |
+|---|---|---|
+| 24-12-2026 | Nueva sección «El eje del curso: la mano que se ve a sí misma». Los temas 0.1 a 0.5 incluyen la cámara; la visión empieza en 0.1 en el mapa de la ciencia; 2.4 pasa a montar el ojo dentro del modelo, porque la cámara ya existe desde 0.1. Sección fija «Lo que ve la mano» en todo cuaderno P | gregori fijó que la relación cámara-mano, y cómo la mano aprende de sí misma viéndose, es el eje central del curso |
+| 24-12-2026 | Las yemas llevan pegatinas de color (índice rojo, corazón verde, anular magenta, pulgar amarillo) en lugar de naranja todas | Con colores distintos la cámara distingue cada dedo: el centro de cada yema visible sale a menos de 1 píxel del verdadero |
+| 24-12-2026 | Hito 0.2 ampliado: además de adoptar las tres posturas, la mano las reconoce en fotos con los motores cambiados hasta 5 grados | Probado: 30 de 30 aciertos con tres juegos de posturas distintos |
+| 24-12-2026 | El índice pasa a una página propia, generada desde `docs/INDICE_MAESTRO.md`; la tabla del recorrido marca la etapa 0 en curso | El documento original no se puede editar desde la Raspberry |
+| 24-12-2026 | Nuevo cuaderno Py0.1, «Python desde cero», en paralelo a P0.1 | gregori vio que el código de P0.1 intimida sin saber Python, y pidió empezar fuerte con Python desde el primer momento |

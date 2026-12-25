@@ -1,0 +1,13 @@
+# Entorno "sim": simular, dibujar y hacer cuadernos. Las tres primeras versiones son las del curso: no cambiarlas.
+mujoco==4.2.0
+mediapy==1.2.7
+numpy>=2.4,<3
+pip
+matplotlib
+scipy
+scikit-learn
+pillow
+jupyterlab
+ipykernel
+nbclient
+nbformat

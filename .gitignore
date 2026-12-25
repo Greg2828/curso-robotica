@@ -1,0 +1,10 @@
+.venv/
+.venv-*/
+menagerie/
+**/menagerie/
+.ipynb_checkpoints/
+__pycache__/
+datos/
+modelos/
+*.ejecutado.ipynb
+mano_de_prueba.png

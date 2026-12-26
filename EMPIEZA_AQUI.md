@@ -34,6 +34,23 @@ Cada tema tiene tres cuadernos: **P**, ver y tocar la mano; **Py**, el Python qu
 
 Un «rato» son entre tres cuartos de hora y una hora.
 
+## La ruta de la etapa 1: un mundo con física
+
+Empiézala cuando hayas acabado la etapa 0. Aquí ya no hay cuadernos Py: el Python que haga falta de más se explica donde sale. Los tiempos también son estimados.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P1.1** Un mundo y un cubo que cae | Construyes un mundo, y el ojo mide lo deprisa que cae algo | 2 h |
+| ☐ | **C1.1** Velocidad y derivada | Qué es una derivada, sin miedo | 2 h |
+| ☐ | **P1.2** Tu simulador, y una mano que imagina | La mano predice dónde estará el cubo antes de que llegue | 2 h 15 min |
+| ☐ | **C1.2** La integral | Sumar trocitos, y por qué imaginar a ciegas acaba fallando | 1 h 45 min |
+| ☐ | **P1.3** Empujar y pesar con los ojos | La mano sabe cuánto pesa un cubo sin báscula | 2 h |
+| ☐ | **C1.3** Las leyes de Newton | Por qué a una mano que solo ve le falta el tacto | 1 h 45 min |
+| ☐ | **P1.4** Un péndulo, y tu dedo | Con dos fotos, la mano descubre dónde tiene el nudillo | 2 h |
+| ☐ | **C1.4** Ángulos, seno y coseno | El seno, visto; y por qué hacen falta la fila y la columna | 2 h |
+| ☐ | **P1.5** Un muelle con freno | El dedo se quita solo el temblor, mirándose | 2 h |
+| ☐ | **C1.5** Oscilar y frenar | Por qué explota un simulador, y por qué no se frena con los ojos | 1 h 45 min |
+
 ## Cinco consejos
 
 1. **Un rato casi cada día** vale más que una tarde entera a la semana.

@@ -21,7 +21,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | Etapa | Temas | Estado | Cuadernos |
 |---|---|---|---|
 | 0. El taller | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-0`. En Colab hay una versión antigua: [P0.1](https://colab.research.google.com/drive/1hST8Fp78BARzNwQ0W93L8oyqxA_Vy4z9) · [C0.1](https://colab.research.google.com/drive/1IWCl16oN9tcIYzuq8BZs4r0YOj8tZZX4) |
-| 1. Un mundo con física | 5 | Sin empezar |  |
+| 1. Un mundo con física | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-1` |
 | 2. Se mueve y se ve | 5 | Sin empezar |  |
 | 3. Se reconoce | 11 | Sin empezar |  |
 | 4. Se toca | 6 | Sin empezar |  |
@@ -67,7 +67,7 @@ Aprender a leer esa foto, primero para entender el propio cuerpo y después para
 | Etapas | Qué ve la mano | Qué aprende de lo que ve |
 |---|---|---|
 | 0 | Fotos de sí misma, con una pegatina de color en cada yema | Que una foto son números; dónde aparece cada yema; reconocer su postura comparando fotos |
-| 1 | Cubos, péndulos y muelles | Que la cámara también mide el movimiento del mundo |
+| 1 | Cubos, péndulos y muelles; y su propio dedo, de lado | Que la cámara también mide el movimiento del mundo: lo deprisa que cae algo, lo que pesa, dónde tiene el nudillo y cuánto rebota |
 | 2 | Su cuerpo, desde un ojo montado en el modelo | Cómo un punto del espacio acaba en un píxel; un diario de órdenes con su foto |
 | 3 | Su mano entre otras | Cuál es la suya, porque es la que obedece (3.1); dónde están sus yemas, primero con geometría y luego con una red (3.8) |
 | 4 | Lo que ve y lo que toca a la vez | Predecir qué sentirá al tocar lo que ve (4.6) |
@@ -176,15 +176,15 @@ En los temas 0.4 y 0.5 el cuaderno de Python va antes que P, porque P se apoya e
 
 ### Etapa 1. Un mundo con física
 
-Antes de entender una mano hay que entender un cubo que cae. Cada idea de cálculo aparece como algo que se ve moverse.
+Antes de entender una mano hay que entender un cubo que cae. Cada idea de cálculo aparece como algo que se ve moverse, y en cada tema la mano aprende algo **mirando**: del mundo en los tres primeros, y de sí misma en los dos últimos. Aquí ya no hay cuadernos Py.
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 1.1 | Crear un mundo propio y dejar caer un cubo | Posición y velocidad; la derivada como «rapidez con que algo cambia» | La velocidad calculada coincide con la del simulador (1 % de margen) | 0.1, 0.5 |
-| 1.2 | Programar tu propia caída, paso a paso, sin MuJoCo | La integral como suma de trocitos; aceleración | Tu caída coincide con la de MuJoCo (1 % de margen) | 0.3, 1.1 |
-| 1.3 | Empujar cubos de distinto peso | Fuerza, masa, peso y las leyes de Newton | Se predice la aceleración antes de empujar (2 % de margen) | 0.3, 1.1 |
-| 1.4 | Un péndulo | Ángulos, grados y radianes, seno y coseno | Se predice dónde está la punta del péndulo para cualquier ángulo | 0.3, 1.1, 1.3 |
-| 1.5 | Un muelle con freno | Oscilar, frenar y quedarse quieto; el amortiguador | Se elige el freno justo para que no rebote | 1.2, 1.3 |
+| 1.1 | Crear un mundo propio, dejar caer un cubo y medir con el ojo lo deprisa que va | Posición y velocidad; la derivada como «rapidez con que algo cambia» | La velocidad calculada coincide con la del simulador (1 % de margen); con dos fotos, el ojo la acierta de cerca | 0.1, 0.5 |
+| 1.2 | Programar tu propia caída, paso a paso, sin MuJoCo; con ella, la mano imagina dónde estará el cubo | La integral como suma de trocitos; aceleración | Tu caída coincide con la de MuJoCo (1 % de margen), y la mano aprende la gravedad de planetas que no conoce viendo una caída | 0.3, 1.1 |
+| 1.3 | Empujar cubos de distinto peso, y averiguar cuánto pesan mirando cómo responden | Fuerza, masa, peso y las leyes de Newton | Se predice la aceleración antes de empujar (2 % de margen); la mano pesa mirando cubos desconocidos (5 %) | 0.3, 1.1, 1.2 |
+| 1.4 | Un péndulo, y el índice visto de lado, que es otro | Ángulos, grados y radianes, seno y coseno | Se predice dónde está la punta del péndulo para cualquier ángulo; con dos fotos, la mano predice dónde se verá su yema (4 píxeles) | 0.3, 0.5, 1.1, 1.3 |
+| 1.5 | Un muelle con freno; el índice busca el suyo mirándose | Oscilar, frenar y quedarse quieto; el amortiguador; por qué explota un simulador y qué hace un retraso | Se elige el freno justo para que no rebote; la mano elige el de su índice, con una carga que no conoce, solo mirando | 1.2, 1.3, 1.4 |
 
 **Técnica profesional:** construir y comprobar un modelo de simulación.
 
@@ -586,3 +586,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 26-12-2026 | Py0.1, de unas 15 horas, se reparte en seis cuadernos: Py0.1 a Py0.4, Py0.5a y Py0.5b. El recorrido de un tema pasa a ser P, Py y C | Cada pieza de Python llega justo después de usarla. Antes, P0.1 mandaba a un cuaderno larguísimo a mitad del primer día |
 | 26-12-2026 | Ejercicios «✏ Tu turno» y repasos «¿Te acuerdas?» en los cuadernos. Los hitos 0.2 y 0.3 piden una parte escrita por el alumno | Los hitos se superaban solo con pulsar ▶. gregori aprobó los ejercicios y dejó la organización del curso en manos de Claude |
 | 26-12-2026 | Hechos P0.4, C0.4, P0.5 y C0.5. En 0.4 y 0.5 el orden es Py, P y C. El hito 0.4 prueba los arreglos con posturas nuevas y añade el diario; el 0.5 añade que el retrato prediga órdenes no probadas | P0.4 necesita saber leer errores, y P0.5, NumPy. Un hito tiene que medirse con casos que no se han visto |
+| 26-12-2026 | Hecha la etapa 1, con P y C en cada tema y sin cuadernos Py. Los cinco hitos añaden una parte en la que la mano aprende mirando: medir una velocidad, la gravedad de un planeta, el peso de un cubo, el sitio de su nudillo y su propio freno. 1.3 se apoya también en 1.2; 1.4, en 0.5; y 1.5, en 1.4 | La cámara es el eje del curso, y los hitos de esta etapa no la mencionaban. Todos están probados con casos al azar, y suspenden con respuestas malas |

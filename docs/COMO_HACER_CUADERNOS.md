@@ -7,6 +7,7 @@ Normas para Claude Code. El modelo que hay que imitar es el tema 0.3: lee sus tr
 - **P, práctica:** se ve el resultado, se mueve o entrena la mano y se mide. Al final calcula e imprime el hito.
 - **Py, Python** (en la etapa 0): las piezas de Python que acaban de salir en P, con calma y con muchos ejercicios, en ratos de una hora como mucho. Ver «Cuadernos Py».
 - **El orden depende de qué hace falta antes.** En 0.1, 0.2 y 0.3 se empieza por P. En 0.4 y 0.5 se empieza por Py, porque P se apoya en leer errores y en NumPy.
+- **En la etapa 1 no hay Py:** el orden es P y C. La pieza de Python que falte se explica donde sale.
 - **C, ciencia:** explica qué ha pasado al nivel de un ingeniero, bajando hasta el álgebra o el cálculo más elemental.
 - Los entrenamientos largos van en un cuaderno aparte, conectado al P, que guarda su progreso y se puede reanudar.
 - Nombres: `etapa-N/N.M/PN.M_titulo.ipynb`, `CN.M_titulo.ipynb` y `generar_cuadernos.py`.
@@ -40,6 +41,10 @@ Normas para Claude Code. El modelo que hay que imitar es el tema 0.3: lee sus tr
 - Se entrega ejecutado, con resultados guardados en todas las celdas menos la 1 y los ejercicios, que van sin estrenar.
 - **Piezas comunes en `herramientas/cuaderno.py`:** el taller (`TALLER`, y `DIECISEIS` desde 0.2), el corrector (`CORRECTOR`), y las funciones `md`, `code`, `turno`, `con_huecos`, `recuerda` y `terminar`. Cada tema las importa; no copies el taller en cada programa. Si cambias ahí el taller, regenera todos los cuadernos.
 - **Instalar con `!{sys.executable} -m pip`**, no con `!pip`: en VS Code, sin el entorno activado, `!pip` es el del sistema y sale un error rojo (`externally-managed-environment`).
+- **Piezas de la etapa 1 en `etapa-1/comun.py`:** se suman detrás de `TALLER`, en este orden: `MUNDOS` (abrir mundos propios, `foto`, `limpio`), `CUBO`, `CARRIL`, `PENDULO`, `DE_LADO` y `MUELLE`. Cada bloque recoge lo que el alumno ya escribió en un cuaderno anterior. Si cambias uno, regenera los cuadernos que lo llevan.
+- **`limpio(cosa, decimales)`** prepara un resultado para `comprueba`: redondea, pasa las tablas a listas y deja `...` si el ejercicio está sin hacer. Hace falta porque `turno` sustituye **toda** línea que contenga `...`: no pongas tres puntos en otras líneas de la celda, salvo en `is ...` o `is not ...`.
+- **Si un ejercicio abre otro mundo**, el siguiente que use la mano tiene que volver a ella (`volver_a_la_mano` o `mirar_de_lado`).
+- **Lo que solo sea dibujo en un mundo** (metas, rayas, marcas) lleva `contype="0" conaffinity="0"`. Si no, las cosas chocan con ello. Mira siempre los fotogramas de los vídeos: el hito no se entera.
 - Versiones fijas: MuJoCo 4.2.0, mediapy 1.2.7 y Menagerie `0b8773ab17a2472e819ac366cd9f73d4df352435`.
 - Debe funcionar igual en Colab y en la Raspberry. Nada de rutas propias de esta máquina.
 
@@ -80,6 +85,24 @@ Normas para Claude Code. El modelo que hay que imitar es el tema 0.3: lee sus tr
 - **El giro del pulgar no se ve** con el pulgar recto (4 píxeles en todo su recorrido). Con el nudillo del pulgar a 60, la yema va de (202, 206) a (164, 81).
 - Pendiente de la fila respecto a la orden (nudillo del índice): −3,1 filas por grado hacia los 40 grados y casi 0 entre 95 y 112. La misma fila, la 57, sale con 95 y con 120 grados; la columna las distingue (269 y 246).
 - Para una meta de fila con 10 recuerdos: buscar el más parecido falla hasta 24 filas; una recta ajustada entre 15 y 60 grados, 13 en los extremos; interpolar, 2 como mucho.
+- **Tras `mj_step`, la foto enseña el mundo de un paso antes**: las piezas no se recolocan hasta el paso siguiente. La `foto()` de la etapa 1 llama antes a `mj_forward`. La de la etapa 0 no, y va 2 milésimas por detrás.
+
+### Etapa 1
+
+- **Cámara de los mundos propios:** de frente, `lookat [0, 0, 0.55]`, distancia 1,6, 3,66 milímetros por fila o columna. La columna 239,5 es x = 0. El ojo sitúa el cubo con menos de medio centímetro de error.
+- **Caída de un cubo de 10 cm desde 1 m:** toca a los 0,44 s, a −4,3 m/s. Por décimas cae 5, 14,8, 24,6 y 34,4 cm. En el suelo se hunde unos 2,8 cm.
+- **Velocidad con dos fotos,** según lo que las separa: 2 ms, error de 0,61 m/s; 10 ms, 0,14; 20 ms, 0,10 (lo mejor); 40 ms, 0,18; 100 ms, 0,47.
+- **Simulador propio** (velocidad primero, luego posición): idéntico a MuJoCo en la caída. Con freno se separa unos 2 mm, porque MuJoCo calcula el freno de forma implícita.
+- **Gravedad aprendida de una caída**, entre 300 candidatas: error medio del 0,4 %, y del 1,6 % como mucho.
+- **Pesar mirando** (1 N durante 0,6 s, entre 100 g y 1 kg): error menor del 2 %. El cubo por defecto, sin `mass`, tiene 1 kg. Con tres fotos, la aceleración sale entre −916 y 916 si van a 2 ms, y entre 1,8 y 2,1 a 200 ms (la de verdad es 2).
+- **Carril sin roce:** la barra a 6 mm del cubo. Si se tocan, el roce lo deja clavado.
+- **Índice visto de lado** (`mirar_de_lado`): columna = 100,4 × coseno + 232,6 y fila = −97,5 × seno + 218,5. Con dos fotos acierta a 1 píxel entre 0 y 110 grados. El nudillo que deduce, (233, 219), está a 3 píxeles (4 mm) del eje real.
+- **Ángulo de un péndulo mirando:** 0,13 grados de error medio con fila y columna. Colgando, solo con la fila, 4,4; en horizontal, solo con la columna, 4,1.
+- **Péndulo de 40 cm:** va y vuelve en 1,27 s desde 10 grados y en 1,50 desde 90. La bola no es un punto: cuenta como un palo de 40,16 cm.
+- **El motor de un dedo es un muelle con freno:** rigidez 3; freno de la articulación, 0,03 (más 0,01 en el motor). Rebote del índice con la orden 60, según el sensor y según el ojo: 12,4 y 15,3 grados. Con 0,07, 0,4 y 0,8. El ojo ve más porque la punta tiembla con las otras articulaciones.
+- **Con peso en la yema** (`if_ds`), el freno justo sube: 0,07 sin nada, 0,12 con 34 g y 0,16 con 80 g.
+- **Muelle de rigidez 50 y masa 0,5:** freno crítico 10; probando y perdonando 1 mm sale 9. Explota con pasos de 0,2 s o más.
+- **Frenar el índice con una velocidad vieja:** con 10 ms de retraso llega; con 12 se pasa 4 grados; con 14 se descontrola. Una cámara de 30 fotos por segundo va a 33.
 - Las celdas que fallan a propósito llevan la etiqueta `raises-exception`, para que el ejecutor siga adelante.
 
 ## Gráficas

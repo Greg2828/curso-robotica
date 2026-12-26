@@ -49,7 +49,7 @@ jupyter lab                                        # abrir los cuadernos
 python etapa-0/0.5/generar_cuadernos.py --entregar    # ejecutar resueltos los P y C de un tema, comprobar y escribir
 python etapa-0/generar_python.py --entregar Py0.3     # lo mismo con un cuaderno de Python (sin nombre, todos)
 python etapa-0/0.3/generar_cuadernos.py --huecos      # comprobar que sin resolver no dan errores
-python etapa-1/1.4/generar_cuadernos.py --entregar P1.4  # en las etapas 1 a 3, igual; admite un solo cuaderno
+python etapa-1/1.4/generar_cuadernos.py --entregar P1.4  # en las etapas 1 a 4, igual; admite un solo cuaderno
 python herramientas/ejecutar_cuaderno.py RUTA.ipynb   # ejecutar uno suelto en una copia, sin tocar el original
 ```
 
@@ -63,5 +63,6 @@ python herramientas/ejecutar_cuaderno.py RUTA.ipynb   # ejecutar uno suelto en u
 - Etapa 2 **completa** el 26-12-2026: P y C de los temas 2.1 a 2.5 (10 cuadernos). Los cinco hitos se superan y suspenden con respuestas malas. Pendiente de que gregori la recorra; sin probar en Colab. Piezas comunes en `etapa-2/comun2.py`. Desde el 2.4 el ojo va en la palma (`montar_ojo()`), y desde el 2.5 todo cuaderno P lleva la sección «La mente del robot».
 - Etapa 3 **completa** el 26-12-2026: P y C de los temas 3.1 a 3.11 (22 cuadernos). Los once hitos se superan y suspenden con respuestas malas. Pendiente de que gregori la recorra; sin probar en Colab. Piezas comunes en `etapa-3/comun3.py`. PyTorch 2.16.0+cpu instalado en `.venv`; los cuadernos desde el 3.5 lo instalan solos si falta.
 - El álbum del balbuceo lo crea P2.5 en `datos/balbuceo.npz` (no va a GitHub). Los cuadernos que lo usan lo leen con `leer_album()` y, si no está, lo rehacen con la semilla 0.
-- El siguiente es el 4.1, el primero de «Se toca»: antes de escribirlo, mide qué sensores de tacto da MuJoCo y qué se nota con ellos.
+- Etapa 4 **completa** el 26-12-2026: P y C de los temas 4.1 a 4.6 (12 cuadernos). Los seis hitos se superan y suspenden con respuestas malas. Pendiente de que gregori la recorra; sin probar en Colab. Piezas comunes en `etapa-4/comun4.py`. La mano estrena tacto con `montar_tacto()`, y cada P compara lo que sabe el ojo, lo que sabe la piel y lo que solo saben los dos juntos.
+- El siguiente es el 5.1, el primero de «Mueve cosas» y del bloque II: un botón, pulsado probando al azar y quedándose con lo mejor. Antes de escribirlo, mide cuánto tarda cada intento en la Raspberry y cuántos hacen falta.
 - Actualiza estas líneas al terminar cada tema.

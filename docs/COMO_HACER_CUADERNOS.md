@@ -148,6 +148,25 @@ Piezas comunes en `etapa-3/comun3.py`: `DOS_MANOS` (3.1), `MEMORIA`, `HECHO`, `R
 - **Averías (3.11):** paso de 0,2 a 0,5; de 4e-6 a 2e-5; sesgos de −14 a −9; sin normalizar; 10 a 18 ejemplos. Las cinco reglas aciertan 48 de 48.
 - **Tiempo de máquina en la Raspberry** (todas las celdas seguidas, ya resueltas): P3.8, 2 minutos, él solo; con otros dos a la vez, C3.9 tardó 16 s, P3.9 36 s y P3.11 40 s. Los demás no se han cronometrado uno a uno.
 
+### Etapa 4
+
+Piezas comunes en `etapa-4/comun4.py`: `TACTO` (4.1: `montar_tacto(cosas)`, `afinar`, `newtons`), `BANDEJA` (4.1 y 4.2) y `AUTOTOQUE` (4.3). La lámina (4.4), la balda (4.5) y la pelota (4.6) están en el `EXTRA` de su cuaderno.
+
+- **El tacto en MuJoCo:** sensor `mjSENS_TOUCH` en un `site` esférico que envuelve la yema; suma las fuerzas normales. Para la parte de lado, `mj_contactForce`. `mjSENS_TACTILE` y `mjSENS_CONTACT` existen en 4.2.0, sin probar.
+- **Que los contactos no tiemblen:** en lo que toca la mano, `priority=1` o más y `solref=[0.004, 1]`. Sin eso, 1 pesada de cada 100 fallaba hasta un 30 %. El rozamiento que cuenta es el de quien tiene la prioridad; si no, MuJoCo coge el mayor.
+- **`mj_setConst(modelo, datos)` pone a cero los datos:** se le pasa un `mujoco.MjData(modelo)` de usar y tirar. Tras cambiar solo `body_mass` hay que llamarlo y cambiar también la inercia; si no, la cosa pesa mal.
+- **Pesar (4.1):** postura `[35,0,30,20]*3+[60,70,60,20]`, con las cuatro yemas a la misma altura. La suma de las cuatro es el peso, con un 0,16 % de error como mucho en 300 casos. Aprendiendo con 8 pesas en sitios distintos, 0,4 %; siempre en el centro, 24,6 % en otros sitios. El mismo cubo con 30 o con 150 gramos se ve igual (1 píxel).
+- **Filtros (4.2):** temblor de 8 g, 100 lecturas por segundo. Media de 4, 9 y 16: 2,1, 3,1 y 4,0 veces más quieto, y 17, 40 y 72 ms tarde. Kalman con sorpresa (límite 4), 6,8 veces y sin retraso; sin sorpresa, 122 ms. Una sola lectura loca lo engaña.
+- **Autotoque (4.3):** una yema perdona unos 10 mm de puntería. Con luz basta el ojo. A oscuras, media de cinco golpes: sin corregir, 32 mm; ojo, 5; tacto, 11 a 12; los dos, 3,3 a 3,5. El tacto solo no aprende nada si no llega a tocar. **La duda del tacto se pone en 12 mm y no en los 5 medidos**, porque sus errores no son independientes. Citas con el pulgar retorcido: se descartan (`pulgar[2] < 60`, `pulgar[3] < 45`).
+- **Resbalar (4.4):** lámina sobre la yema del índice, con 1 N y tirando a 1 cm/s. El ángulo medido coincide con la teoría con menos de 0,5 grados entre 7 y 45 grados. Hace falta un freno vertical de 0,5 en la lámina: sin él salta y sale volando. El tacto avisa 0,4 a 0,5 mm antes que el ojo. En los mundos de C4.4, `cone="elliptic"`.
+- **Apretar (4.5):** el dedo tiene que ir **curvado** (`[5,0,40,40]`). Casi vertical, la yema es durísima (2 N por milímetro) y no hay quien la controle. Rigidez de la yema: motores a 3,5, unos 0,6 N/mm; a 1,0, unos 0,16. Con ganancia 1 (mm por newton, 100 veces por segundo), el duro tiembla contra la mesa y el blando no. Con tope de 0,2 mm por paso, el golpe al llegar baja de 2,3 a 1,1 N. Siguiendo una balda que se mueve 3 mm cada 3 s: entre 0,91 y 1,08 N con mesa, esponja y globo. Con 5 mm cada 3 s, la mesa se le escapa.
+- **Límite de la ganancia (C4.5):** rigidez × ganancia menor que 2 sin retraso; 1 con una centésima; 0,61 con dos. Ese 0,61 explica el temblor del dedo duro.
+- **Un cristal de color tiñe la yema** y `yemas_de` la pierde. Con cristal casi transparente también se mueve el centro. Es mejor pintar una marca azul opaca en la cosa y buscar esa.
+- **El mapa interior (4.6):** 1.200 intentos y 18 vueltas. Tres cosas marcaron la diferencia: apuntar **en qué cierre** toca cada yema y no solo si toca; **fijar la vista** (un recorte de 64 × 48 del hueco de delante, en vez de la foto entera encogida); y que en uno de cada diez intentos **no haya pelota**, porque si no, ante una foto vacía se inventa contactos. Resultado: avisa en 94 a 97 de cada 100 contactos y calla en 97 a 99 de cada 100 que no lo son.
+- **Cuántos números (4.6):** tres semillas de cada. Con uno, 1,8 a 2,6 yemas mal de cada 100; con dos, 1,2 a 1,4; con ocho, alrededor de 1. **Con una sola semilla y la foto encogida salió al revés:** estas comparaciones hay que repetirlas siempre.
+- **La forma del mapa (4.6):** una estrella con un brazo por dedo, y aparte lo que no se toca. Dos pelotas a menos de 12 mm pero de dedos distintos quedan a 0,7 a 0,9 (1 es lo normal); dos a 30 o 40 mm del mismo dedo, a 0,25 a 0,4. Se repite en las tres semillas, aunque girado.
+- **Tiempo de máquina en la Raspberry:** todos por debajo de un minuto, salvo P4.6, de dos a tres minutos.
+
 ## Gráficas
 
 - Colores de los dedos en las gráficas: índice `#d42020`, corazón `#0f8a5f`, anular `#8e3bd0`, pulgar `#c08a00`. Recuerdan a las pegatinas y se distinguen también con daltonismo (comprobado con un validador). No uses los colores puros de las pegatinas sobre blanco.

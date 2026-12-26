@@ -99,6 +99,25 @@ Desde el P3.5 hace falta PyTorch. En esta Raspberry ya está instalado.
 | ☐ | **P3.11** El hospital de redes | Cinco averías, y el médico que las reconoce | 1 h 30 min |
 | ☐ | **C3.11** Por qué se atasca | Cómo elegir los ajustes sin adivinar | 1 h 30 min |
 
+## La ruta de la etapa 4: se toca
+
+Después de la etapa 3. La mano estrena la piel. Ya no solo se ve: **nota**, y al final sabe lo que va a notar antes de tocarlo. Los tiempos son estimados.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P4.1** El camarero | La mano pesa con las yemas, y sabe dónde está el peso con los ojos cerrados | 2 h |
+| ☐ | **C4.1** Qué es tocar | De dónde sale la fuerza que te sostiene | 1 h 30 min |
+| ☐ | **P4.2** El pulso | Distinguir el temblor de la noticia | 2 h |
+| ☐ | **C4.2** Dos opiniones | Cómo juntar a dos que no se ponen de acuerdo | 1 h 30 min |
+| ☐ | **P4.3** Me toco | Le dan un golpe en el pulgar, y se corrige tocándose, casi a oscuras | 2 h |
+| ☐ | **C4.3** Testigos | Qué hacer con quien duda, con quien se vuelve loco y con quien miente | 1 h 30 min |
+| ☐ | **P4.4** Que no se me caiga | Nota cuándo algo empieza a resbalar, y aprieta lo justo | 2 h |
+| ☐ | **C4.4** El cono | Por qué un camión y una caja de cerillas resbalan en la misma cuesta | 1 h 30 min |
+| ☐ | **P4.5** Un newton, ni más ni menos | Aprieta con la fuerza que le pides, aunque le muevan la cosa | 2 h |
+| ☐ | **C4.5** Blando o duro | Por qué tiemblan los robots, en una multiplicación | 1 h 30 min |
+| ☐ | **P4.6** Antes de tocar | Predice qué dedo tocará la pelota, y abres el mapa que lleva dentro | 2 h |
+| ☐ | **C4.6** El mapa | Cómo se mide una sorpresa, y qué tira un buen resumen | 1 h 30 min |
+
 ## Cinco consejos
 
 1. **Un rato casi cada día** vale más que una tarde entera a la semana.

@@ -24,7 +24,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 1. Un mundo con física | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-1` |
 | 2. Se mueve y se ve | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-2` |
 | 3. Se reconoce | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-3` |
-| 4. Se toca | 6 | Sin empezar |  |
+| 4. Se toca | 6 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-4` |
 | 5. Mueve cosas | 11 | Sin empezar |  |
 | 6. Sujeta | 8 | Sin empezar |  |
 | 7. Coge y deja | 8 | Sin empezar |  |
@@ -228,12 +228,12 @@ El modelo de la mano no trae tacto: se lo ponemos en las yemas.
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 4.1 | Añadir sensores de presión a las cuatro yemas | Contacto y fuerza normal, la que empuja en perpendicular | Mide el peso de un objeto con menos de un 5 % de error | 1.1, 1.3, 3.6 |
-| 4.2 | Ensuciar los sensores con ruido y recuperar la señal | Filtros: de la media móvil al filtro de Kalman | Reduce el ruido a la mitad sin añadir más de 50 milisegundos de retraso | 1.2, 2.5, 4.1 |
-| 4.3 | Autotoque: el pulgar busca la yema de cada dedo | Unir dos sentidos que no siempre coinciden | Toca las tres yemas, 9 de cada 10 veces | 3.7, 4.1, 4.2 |
-| 4.4 | Deslizar una yema y descubrir cuándo resbala | Fricción y su cono | El ángulo de resbalón coincide con la teoría (1 grado de margen) | 1.4, 3.6, 4.1 |
-| 4.5 | Apretar con una fuerza elegida, ni más ni menos | Control de fuerza e impedancia: ser un muelle blando o duro | Mantiene 1 newton, con un margen de 0,2, durante 5 segundos | 2.2, 3.7, 4.1, 4.2 |
-| 4.6 | Un mapa interior del cuerpo: predecir qué sentirá al tocar lo que ve | Representación interna: resumir vista, tacto y postura en pocos números | Predice el contacto antes de que ocurra, en 9 de cada 10 casos nuevos | 3.8, 3.10, 4.1, 4.3 |
+| 4.1 | Añadir sensores de presión a las cuatro yemas | Contacto y fuerza normal, la que empuja en perpendicular | Mide el peso de un objeto con menos de un 5 % de error, dice dónde está con los ojos cerrados y lo repite con otra piel | 1.3, 2.4, 3.2 |
+| 4.2 | Ensuciar los sensores con ruido y recuperar la señal | Filtros: de la media móvil al filtro de Kalman | Reduce el ruido a la cuarta parte sin añadir más de 50 milisegundos de retraso | 1.2, 2.5, 4.1 |
+| 4.3 | Autotoque: el pulgar busca la yema de cada dedo | Unir dos sentidos que no siempre coinciden | Toca las tres yemas, 9 de cada 10 veces, después de un golpe en el pulgar que ha tenido que corregir sola, también casi a oscuras | 3.7, 3.9, 4.1, 4.2 |
+| 4.4 | Deslizar una yema y descubrir cuándo resbala | Fricción y su cono | El ángulo de resbalón coincide con la teoría (1 grado de margen) en seis materiales nuevos, y con él sujeta sin apretar más de vez y media lo necesario | 1.4, 4.1, 4.2 |
+| 4.5 | Apretar con una fuerza elegida, ni más ni menos | Control de fuerza e impedancia: ser un muelle blando o duro | Mantiene 1 newton, con un margen de 0,2, durante 5 segundos, contra una mesa, una esponja y un globo que se mueven | 1.5, 2.2, 3.7, 4.1, 4.4 |
+| 4.6 | Un mapa interior del cuerpo: predecir qué sentirá al tocar lo que ve | Representación interna: resumir vista, tacto y postura en pocos números | Predice el contacto antes de que ocurra, en 9 de cada 10 casos nuevos, cuando toca y cuando no, con un mapa de dos números | 3.8, 3.10, 4.1, 4.2, 4.3 |
 
 **Técnica profesional:** control de fuerza, que evita romper piezas.
 
@@ -513,7 +513,7 @@ Tres límites condicionan los cuadernos:
 ## Qué es seguro y qué es suposición
 
 - **El orden sin saltos está comprobado, con un límite.** Un programa ha revisado los 118 temas y ninguno usa una idea sin enseñar. La lista de ideas que necesita cada tema la he hecho yo, así que puede faltar alguna. Si aparece un hueco al preparar un cuaderno, se añade el tema.
-- **Los hitos son una propuesta.** Están apoyados en pruebas propias los de las etapas 0 a 3, y los de 4.1 y 6.1. Los demás se ajustarán al preparar cada cuaderno, y el cambio se anotará aquí.
+- **Los hitos son una propuesta.** Están apoyados en pruebas propias los de las etapas 0 a 4, y el de 6.1. Los demás se ajustarán al preparar cada cuaderno, y el cambio se anotará aquí.
 - **La duración es una estimación mía, sin datos detrás.** Con 6 a 10 horas por tema, la parte simulada pide entre 560 y 930 horas: de 13 a 21 meses a 10 horas por semana. La parte real suma al menos 150 a 250 horas, más compras y averías.
 - **El curso cubre el conocimiento, no sustituye un título.** Algunos clientes o trámites pueden pedir un técnico titulado. Ser experto exige además muchas horas con robots reales y varios proyectos entregados, que ningún cuaderno da.
 - **La mano LEAP sirve para aprender, no para vender tal cual.** El programa que la mueve tiene licencia MIT, pero los planos son CC BY-NC-SA, que no permite uso comercial ([repositorio de LEAP Hand](https://raw.githubusercontent.com/leap-hand/LEAP_Hand_API/main/readme.md)). Para un cliente hará falta permiso de sus autores u otra mano. Los métodos se conservan; las redes habrá que reentrenarlas.
@@ -522,7 +522,7 @@ Tres límites condicionan los cuadernos:
 - **La etapa 11 es la más arriesgada de la simulación.** Un trabajo reciente de montaje con mano robótica necesitó 7 días de entrenamiento previo en una GPU profesional, más un día por tarea ([Play2Perfect](https://arxiv.org/pdf/2606.26428)). Haremos una versión reducida: más holgura, menos piezas y demostraciones sacadas de desmontar, como en [AutoMate](https://arxiv.org/html/2407.08028v2).
 - **Las roscas se simplifican.** La rosca será una articulación que avanza al girar, sin dientes. Lo he probado: 2,99 mm por vuelta cuando se pedían 3. Otros investigadores también la simplifican ([Hsieh y otros, 2025](https://arxiv.org/html/2512.02011v1)).
 - **El agua no se simula como líquido.** En 7.4 se sustituye por un contenido que se mueve dentro del vaso, y el cuaderno C explica qué se pierde.
-- **El tacto simulado es simple.** Cada yema mide cuánta presión recibe, no la forma de lo que toca. La mano LEAP original tampoco lleva sensores de tacto ([artículo original](https://ar5iv.arxiv.org/html/2309.06440)): en 14.8 habrá que elegirlos y añadirlos.
+- **El tacto simulado es simple.** Cada yema mide cuánta presión recibe (y en 4.4, también cuánto la empujan de lado), no la forma de lo que toca. La mano LEAP original tampoco lleva sensores de tacto ([artículo original](https://ar5iv.arxiv.org/html/2309.06440)): en 14.8 habrá que elegirlos y añadirlos.
 - **El contenido se ha contrastado con pocas ofertas de empleo.** Tres de aprendizaje de robots piden refuerzo, imitación, simulación y experiencia con robots reales ([Apptronik](https://jobs.b.capital/companies/apptronik/jobs/88962139-software-engineer-dexterous-manipulation), [Under Control Robotics](https://job-boards.greenhouse.io/undercontrolroboticsinc/jobs/4286827009), [Dexmate](https://www.builtinsf.com/job/robot-learning-engineer/7986915)). Una de integración pide Linux, C++, redes industriales y normas de seguridad ([NEURA Robotics](https://jobs.neura-robotics.com/offer/robotics-control-system-integration/3875aa17-1c90-44cd-88fe-40270df134ad)).
 
 ## Palabras que aparecen en este índice
@@ -589,3 +589,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 26-12-2026 | Hecha la etapa 1, con P y C en cada tema y sin cuadernos Py. Los cinco hitos añaden una parte en la que la mano aprende mirando: medir una velocidad, la gravedad de un planeta, el peso de un cubo, el sitio de su nudillo y su propio freno. 1.3 se apoya también en 1.2; 1.4, en 0.5; y 1.5, en 1.4 | La cámara es el eje del curso, y los hitos de esta etapa no la mencionaban. Todos están probados con casos al azar, y suspenden con respuestas malas |
 | 26-12-2026 | Hecha la etapa 2, con P y C en cada tema. Los cinco hitos añaden una parte en la que la mano usa su ojo. 2.3 se apoya también en 1.5, y 2.4, en 2.1. Desde 2.4, el ojo va atornillado a la palma y ve la mano en primera persona. P2.5 estrena «La mente del robot» | La cámara es el eje del curso. El ojo en la palma se moverá con la mano cuando haya un brazo. Probado con casos al azar, y los hitos suspenden con respuestas malas |
 | 26-12-2026 | Hecha la etapa 3, con P y C en cada uno de sus once temas y «La mente del robot» en cada P. Hitos ampliados: 3.1 incluye «ninguna es la mía»; 3.7, llegar a un píxel solo mirándose; 3.8, aguantar con menos luz; 3.9, cuatro operaciones y una falsa; 3.10, el doble de bien que el mejor control; 3.11, un médico automático. 3.6 se apoya también en 2.4; 3.7, en 2.3 y 2.4; 3.8, en 3.6; 3.9, en 3.1; y 3.11, en 3.4 | El hito de 3.10 se podía aprobar con trampa: leyendo las cuatro órdenes, sin red, ya se acierta con 4,9 mm, y con una red ancha sin entrenar, con 1,4. En 3.8, una red normal acierta igual que una convolucional si el ojo y el fondo no cambian: C3.8 enseña dónde está la diferencia de verdad. Todos los hitos suspenden con respuestas malas |
+| 26-12-2026 | Hecha la etapa 4, con P y C en cada tema. Hitos ampliados: 4.1, el sitio del peso con los ojos cerrados y otra piel; 4.2, a la cuarta parte del ruido en vez de la mitad; 4.3, tras un golpe secreto en el pulgar y casi a oscuras; 4.4, sujetar apretando lo justo; 4.5, contra tres cosas que se mueven; 4.6, acertar por separado cuando toca y cuando no. «Se apoya en» puesto al día | El tacto se cuenta siempre junto a la vista: cada P compara qué sabe el ojo, qué sabe la piel y qué solo saben los dos juntos. En 4.6, decir siempre «no toca» acertaría en 84 de cada 100 yemas, así que un porcentaje suelto no prueba nada |

@@ -94,9 +94,9 @@ El taller está listo cuando el primero termina con `TALLER LISTO`, el segundo m
 - **Desde otro ordenador:** en la Raspberry, `jupyter lab --no-browser`. En el otro ordenador, `ssh -L 8888:localhost:8888 USUARIO@DIRECCION`, y después abrir la dirección que ha escrito Jupyter. No publiques Jupyter en la red ni le quites la contraseña: quien entre puede ejecutar órdenes en la Raspberry.
 - **Con VS Code (lo que usa gregori):** abrir la carpeta entera, `code /home/gregori/dev/curso-robotica`, no un cuaderno suelto. `.vscode/settings.json` apunta al entorno `.venv`. En cada cuaderno, «Seleccionar kernel» → «Kernel de Jupyter» → **«Curso robótica (mano LEAP)»**: es el `.venv` del curso, dado de alta el 24-12-2026 con `.venv/bin/python -m ipykernel install --user --name curso-robotica --display-name "Curso robótica (mano LEAP)"` (con permiso de gregori; queda en `~/.local/share/jupyter/kernels/curso-robotica`). También vale «Entornos de Python» → `.venv (3.13.5)` con la ruta `curso-robotica/.venv/bin/python`. Ojo: el kernel «Python (robotica)» es de otro proyecto (`/home/gregori/dev/robotica`) y no sirve.
 
-## 8. Más adelante: PyTorch
+## 8. PyTorch
 
-Hace falta desde el tema 3.5, no antes. Instala la versión solo para procesador:
+Hace falta desde el tema 3.5, no antes. Ocupa cerca de 1 GB. Si no está, los cuadernos que lo usan lo instalan solos la primera vez. Para ponerlo a mano, la versión solo para procesador:
 
 ```bash
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -121,4 +121,4 @@ A 24 de diciembre de 2026, antes de montar el taller (lo probado después en la 
 - **Probado en un ordenador normal (x86, Ubuntu 24.04):** los programas de `requisitos.txt`, el comprobador completo y los dos cuadernos del tema 0.1, de principio a fin.
 - **Probado en un sistema ARM de 64 bits emulado:** hay versión para ARM de todos los programas, MuJoCo arranca y la mano hace el mismo movimiento (59,1 grados).
 - **Sin probar en una Raspberry de verdad:** el dibujo de la mano, la velocidad y la memoria que gasta. En el sistema emulado, el dibujo y el comprobador completo no llegaron a terminar; no se sabe si la causa es el emulador. Por eso el comprobador prueba tres modos de dibujo.
-- **Sin probar:** la orden de PyTorch, que sale de la [guía de Arm](https://learn.arm.com/install-guides/pytorch/).
+- **Probada en la Raspberry el 26-12-2026:** la orden de PyTorch, que sale de la [guía de Arm](https://learn.arm.com/install-guides/pytorch/). Instala la 2.16.0+cpu, y con ella se han ejecutado los cuadernos de 3.5 a 3.11.

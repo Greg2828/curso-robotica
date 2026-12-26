@@ -3,6 +3,7 @@
 Lo usan los programas generar_*.py de cada tema. Si cambias aquí el taller, regenera todos los cuadernos."""
 import json
 import os
+import shutil
 import sys
 import tempfile
 import textwrap
@@ -282,6 +283,9 @@ def ejecutar(celdas, resuelto):
     with tempfile.TemporaryDirectory(prefix="curso_") as provisional:
         if (CURSO / "menagerie").is_dir():
             os.symlink(CURSO / "menagerie", Path(provisional) / "menagerie")
+        if os.environ.get("CURSO_ALBUM"):                # para probar deprisa: una copia ya hecha del álbum de P2.5
+            (Path(provisional) / "datos").mkdir()
+            shutil.copy(os.environ["CURSO_ALBUM"], Path(provisional) / "datos" / "balbuceo.npz")
         NotebookClient(cuaderno, timeout=600, kernel_name="python3", allow_errors=True,
                        resources={"metadata": {"path": provisional}}).execute()
     return list(zip(codigo, cuaderno.cells))

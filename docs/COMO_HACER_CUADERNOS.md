@@ -125,6 +125,29 @@ Piezas comunes en `etapa-2/comun2.py`: `CUERPO` (2.1), `AJUSTE` (2.2), `REALES` 
 - **Llevar la yema a un píxel buscando el recuerdo más parecido:** 15 píxeles de fallo con 5 recuerdos, 2,1 con 300 y 0,8 con 2.000. Con 300 recuerdos tímidos, 17. No sirve para recuperar los ángulos: la misma yema en el mismo píxel sale con [74, 3, 1, 22] y con [24, 3, 65, 2].
 - En los ejercicios, los `...` solo pueden ir en las líneas que se resuelven (o en `is ...` / `is not ...`). Ni en un `print` ni en otra comparación.
 
+### Etapa 3
+
+Piezas comunes en `etapa-3/comun3.py`: `DOS_MANOS` (3.1), `MEMORIA`, `HECHO`, `RECTAS` (3.2), `CIERRE` (3.4), `ANTORCHA` (3.5: PyTorch y las yemas en milímetros), `PLANO` (3.6), `GEOMETRIA` (3.7), `DESNUDA` (3.8), `CIRUGIA` (3.9), `RED_ABIERTA` (3.10) y `HOSPITAL` (3.11). Van detrás de `TALLER`, `DIECISEIS`, `MUNDOS`, `CUERPO`, `AJUSTE`, `OJO` y `ALBUM`, y lo propio de cada cuaderno, en su `EXTRA`.
+
+- **El álbum:** `leer_album()` lo busca en `datos/balbuceo.npz`, y si no está lo rehace con la semilla 0 (45 s). Para probar deprisa, `CURSO_ALBUM=/ruta/balbuceo.npz` lo copia a la carpeta provisional.
+- **`hecho(funcion, ...)`, `respuesta_de(funcion, ...)` y `numeros(cosa, decimales)`** (bloque `HECHO`) evitan que las celdas se rompan si falta un ejercicio. Un `...` en `else ...,` o en un `print` cuenta como hueco y desbarata la solución: la guarda se escribe `if a is ...: return ...`, en una línea.
+- **¿Cuál es la mía? (3.1):** 12 instantes bastan; 50 de 50. Hay que contar con «ninguna»: sin esa opción, 40 de 50. Correlación entre gesto y píxeles: 0,87 la propia y −0,20 la otra.
+- **Recta (3.2):** del motor de lado a la columna, −1,65 píxeles por grado, 2,4 de error frente a 7,2 de la media. Un dato falso entre 30 lleva el error a 9,4.
+- **Bajar la cuesta (3.3):** con los datos puestos en desviaciones, unos 50 pasos; sin ponerlos, unos 197.000. El paso máximo de la recta es 0,0569.
+- **Red a mano (3.4):** cerrar un dedo hace subir la yema en la foto y luego bajar (fila 86, 67 y 258). Recta, 23 píxeles; dos codos puestos a mano, 5,8; red de 12 codos, 1 o 2.
+- **De la orden al sitio (3.5):** 500 balbuceos con `balbucear_midiendo`, 4 s. Red de 64 neuronas, 0,7 a 0,9 mm; recuerdo más parecido, 7; rectas, 8,7. Una red para los 16 motores a la vez, 3,5. Según los balbuceos: 15, 12 mm; 60, 2,7; 125, 1,6; 250, 0,9; 1.500, 0,4. Cuatro hilos no van más rápido que uno en redes tan pequeñas.
+- **Sobreajuste (C3.5):** 100 medidas con 6 mm de temblor, dos capas de 128: lo mejor en la época 12 (5,4 mm) y 10 al final. Con freno 1, 6,6. Con 640 medidas ruidosas la red falla 2,7 mm, y el aparato que le enseñó, 9,5.
+- **Geometría (3.6):** girar la yema alrededor de cada articulación, de la última a la primera, coincide con MuJoCo con milésimas de milímetro. Con la mano estirada, todos los ejes caen en x, y o z. **MuJoCo mide en metros**, y el curso, en milímetros.
+- **Ir a un punto (3.7):** con `lstsq` y un tope de 20 grados por vuelta, 15 vueltas llegan siempre. En la mano, 1,8 mm por el peso; corrigiendo dos veces con los sensores, 0. **Mirándose:** tabla de 2 × 4 medida con gestos de 6 grados. Si se mide una sola vez se pierde en metas lejanas; midiéndola cada 3 gestos, menos de 1 píxel en 12 gestos. Con el ojo movido 3 cm, el plano y la fórmula fallan 32 píxeles, y mirándose, 0,1.
+- **Dedo casi estirado (C3.7):** 10 mm hacia atrás piden giros de 319 grados con las articulaciones a 1 grado.
+- **Ver sin pegatinas (3.8):** fotos de 64 × 48 en gris, sin sombras ni reflejos, unos 15 ms cada una contando la física. Red convolucional de 12, 24 y 48 filtros: 2,8 mm con un dedo (900 fotos; 11 s de fotos y 10 de entrenamiento) y 3,3 a 3,5 con la mano (2.100 fotos; 28 s y 21 s). Con 0,6 de luz, 19 mm; con luces variadas al entrenar, 10. Ojo movido 5 mm, 21. Suelo blanco, 290 (76 si se entrenó con luces variadas: mejora de rebote, pero sigue fallando).
+- **Una red normal acierta igual** que la convolucional si nada se mueve de sitio (2,8 y 3,4 mm). La diferencia sale en el experimento de la media foto: entrenadas con la yema a la izquierda, a la derecha fallan 21 píxeles la normal (98.498 mandos) y 0,2 la convolucional (1.825).
+- **Cambio secreto de un hueso (3.9):** alarma a partir de 5 errores típicos. En 40 comprobaciones sanas, el máximo fue 3,5; con un hueso cambiado un 10 %, 19 o más. 20 de 20 operaciones bien identificadas con 40 gestos, y un 3 % de error como mucho. No acortar el último hueso del pulgar: la yema se mete en la pieza y el ojo ve otra cosa. Si se mueve el ojo, saltan los cuatro dedos.
+- **Los tres huesos a la vez (C3.9):** dos pasos de Gauss y Newton. Con el dedo siempre estirado no se distinguen (parecido entre columnas de 1,000) y sale un disparate.
+- **Dentro de la red (3.10):** con 16 neuronas, la articulación de la punta se lee con 1,2 mm; en las órdenes, 4,9; en la red sin entrenar, 6,0 (3,1 con otra semilla). **Con 64 neuronas al azar ya se lee con 1,4, y con 256, con 0,8:** hay que usar una red estrecha y poner siempre los controles. La tabla de efectos que lleva dentro se parece a la geométrica en 0,98.
+- **Averías (3.11):** paso de 0,2 a 0,5; de 4e-6 a 2e-5; sesgos de −14 a −9; sin normalizar; 10 a 18 ejemplos. Las cinco reglas aciertan 48 de 48.
+- **Tiempo de máquina en la Raspberry** (todas las celdas seguidas, ya resueltas): P3.8, 2 minutos, él solo; con otros dos a la vez, C3.9 tardó 16 s, P3.9 36 s y P3.11 40 s. Los demás no se han cronometrado uno a uno.
+
 ## Gráficas
 
 - Colores de los dedos en las gráficas: índice `#d42020`, corazón `#0f8a5f`, anular `#8e3bd0`, pulgar `#c08a00`. Recuerdan a las pegatinas y se distinguen también con daltonismo (comprobado con un validador). No uses los colores puros de las pegatinas sobre blanco.

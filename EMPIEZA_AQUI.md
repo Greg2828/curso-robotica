@@ -68,6 +68,37 @@ Después de la etapa 1. Al final, la mano tendrá un ojo propio y un álbum de r
 | ☐ | **P2.5** Balbuceo motor | Dos mil experiencias propias, y el primer gesto a propósito | 2 h |
 | ☐ | **C2.5** El azar y los buenos datos | Por qué dos mil experiencias son una gota en el mar | 1 h 45 min |
 
+## La ruta de la etapa 3: se reconoce
+
+Después de la etapa 2. Es la más larga y la más importante hasta ahora: aquí la mano **aprende de verdad**, y tú construyes, entrenas, abres y curas redes neuronales. Los tiempos son estimados.
+
+Desde el P3.5 hace falta PyTorch. En esta Raspberry ya está instalado.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P3.1** ¿Cuál es la mía? | Hay dos manos en la foto, y la mano descubre cuál obedece | 2 h |
+| ☐ | **C3.1** Correlación y causa | Por qué mirar no basta: hay que tocar | 1 h 45 min |
+| ☐ | **P3.2** Dos mandos y una recta | Qué es un modelo y cómo se mide si es bueno | 2 h |
+| ☐ | **C3.2** Por qué al cuadrado | Dónde sale la mejor recta, y qué la estropea | 1 h 45 min |
+| ☐ | **P3.3** Bajar la montaña con niebla | La recta se ajusta sola. Es como aprenden todas las redes | 2 h |
+| ☐ | **C3.3** La cuesta por dentro | Por qué un paso largo lo rompe todo | 1 h 45 min |
+| ☐ | **P3.4** Una red con tus manos | Tu primera red neuronal, sin bibliotecas | 2 h |
+| ☐ | **C3.4** Engranajes de culpa | Cómo se reparte la culpa del error, con lápiz | 1 h 45 min |
+| ☐ | **P3.5** La mano sabe dónde está su yema | La misma red, como la hace un profesional: menos de 1 mm | 2 h |
+| ☐ | **C3.5** Memorizar no es aprender | Por qué entrenar más puede dar un robot peor | 1 h 45 min |
+| ☐ | **P3.6** Rayos X | El esqueleto de la mano, calculado encima de la foto | 2 h |
+| ☐ | **C3.6** Máquinas de girar flechas | Vectores y matrices, sin miedo | 1 h 45 min |
+| ☐ | **P3.7** «Ahí» | Le señalas un punto y llega. También sin plano, solo mirándose | 2 h |
+| ☐ | **C3.7** El camino de vuelta | Por qué un brazo estirado vuelve locos a los robots | 1 h 45 min |
+| ☐ | **P3.8** Sin pegatinas | Su cuerpo enseña a sus ojos a reconocer un dedo | 2 h |
+| ☐ | **C3.8** El detector que se pasea | El experimento de la media foto | 1 h 30 min |
+| ☐ | **P3.9** Algo ha cambiado en mí | Le cambian un hueso en secreto: lo nota, lo encuentra y se corrige | 2 h |
+| ☐ | **C3.9** Gestos que enseñan | Cuánto fiarse de una respuesta, y la curiosidad en una cuenta | 1 h 30 min |
+| ☐ | **P3.10** Abrir la cabeza | Encuentras dentro de la red un hueso que nadie le enseñó | 1 h 45 min |
+| ☐ | **C3.10** Lo que sabe sin que se lo digan | Una red es un poliedro, y lleva una tabla escondida | 1 h 30 min |
+| ☐ | **P3.11** El hospital de redes | Cinco averías, y el médico que las reconoce | 1 h 30 min |
+| ☐ | **C3.11** Por qué se atasca | Cómo elegir los ajustes sin adivinar | 1 h 30 min |
+
 ## Cinco consejos
 
 1. **Un rato casi cada día** vale más que una tarde entera a la semana.

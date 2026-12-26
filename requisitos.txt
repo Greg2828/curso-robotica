@@ -11,3 +11,4 @@ jupyterlab
 ipykernel
 nbclient
 nbformat
+# Desde el tema 3.5 hace falta PyTorch, que se instala aparte (docs/INSTALACION.md, paso 8). Probado: torch 2.16.0+cpu.

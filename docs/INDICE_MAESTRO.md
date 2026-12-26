@@ -23,7 +23,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 0. El taller | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-0`. En Colab hay una versión antigua: [P0.1](https://colab.research.google.com/drive/1hST8Fp78BARzNwQ0W93L8oyqxA_Vy4z9) · [C0.1](https://colab.research.google.com/drive/1IWCl16oN9tcIYzuq8BZs4r0YOj8tZZX4) |
 | 1. Un mundo con física | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-1` |
 | 2. Se mueve y se ve | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-2` |
-| 3. Se reconoce | 11 | Sin empezar |  |
+| 3. Se reconoce | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-3` |
 | 4. Se toca | 6 | Sin empezar |  |
 | 5. Mueve cosas | 11 | Sin empezar |  |
 | 6. Sujeta | 8 | Sin empezar |  |
@@ -208,17 +208,17 @@ La mano descubre cuál es la suya y construye un modelo de su cuerpo. La primera
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 3.1 | Hay dos manos en la imagen: descubrir cuál obedece | Correlación, y por qué actuar distingue causa de casualidad | Acierta en al menos 48 de 50 pruebas | 2.4, 2.5 |
-| 3.2 | Predecir un movimiento con una recta | Un modelo tiene números ajustables; cómo se mide su error | La recta predice mejor que la media, en casos nuevos | 0.4, 0.5, 2.5 |
+| 3.1 | Hay dos manos en la imagen: descubrir cuál obedece | Correlación, y por qué actuar distingue causa de casualidad | Acierta en al menos 48 de 50 pruebas, incluidas aquellas en que **ninguna** de las dos es la suya | 2.4, 2.5 |
+| 3.2 | Predecir un movimiento con una recta | Un modelo tiene números ajustables; cómo se mide su error | La recta predice mejor que la media, en casos nuevos y en vivo | 0.4, 0.5, 2.5 |
 | 3.3 | Que la recta se ajuste sola, paso a paso | Descenso de gradiente: bajar la cuesta del error con derivadas | Llega al mismo error que la mejor recta posible | 1.1, 3.2 |
 | 3.4 | Construir una neurona y una red pequeña a mano | Neurona, pesos y regla de la cadena: repartir la culpa del error | La red aprende una curva que la recta no puede | 3.3 |
 | 3.5 | La misma red con PyTorch: de la orden a la posición de la yema | Entrenar y probar con datos distintos; sobreajuste | Menos de 3 mm de error en posturas nuevas, con 500 balbuceos | 2.5, 3.4 |
-| 3.6 | Calcular lo mismo con geometría y compararlo con la red | Vectores, matrices y rotaciones: la cinemática directa | Coincide con MuJoCo (0,1 mm de margen) | 0.5, 1.4, 2.1 |
-| 3.7 | Llevar la yema a un punto elegido | Jacobiano, mínimos cuadrados y cinemática inversa | Error medio menor de 5 mm en 100 puntos | 1.1, 3.2, 3.6 |
-| 3.8 | Verse de verdad: de la imagen a la posición de las yemas | Redes convolucionales: buscar formas por zonas | Menos de 10 mm con un dedo; después, menos de 20 mm con la mano entera | 2.4, 3.5 |
-| 3.9 | Cambiar un dedo en secreto y que la mano lo note y se corrija | Identificación de parámetros: ajustar un modelo a lo medido | Recupera el valor cambiado con menos de un 5 % de error | 2.3, 3.6, 3.7 |
-| 3.10 | Abrir la red del dedo: apagar neuronas una a una y ver qué deja de saber | Lesiones y sondas: qué información guarda cada capa, aunque nadie se la enseñara | Se localiza dentro de la red la articulación anterior a la yema, con menos de 5 mm de error | 3.1, 3.4, 3.5, 3.6 |
-| 3.11 | Estropear un entrenamiento a propósito y curarlo | Por qué una red aprende, se atasca o se descontrola: tamaño del paso, arranque y escala de los datos | Se identifica la avería de 5 entrenamientos mirando solo sus gráficas | 3.3, 3.5 |
+| 3.6 | Calcular lo mismo con geometría y compararlo con la red | Vectores, matrices y rotaciones: la cinemática directa | Coincide con MuJoCo (0,1 mm de margen) en los cuatro dedos, y el esqueleto calculado cae encima de la foto | 0.5, 1.4, 2.1, 2.4 |
+| 3.7 | Llevar la yema a un punto elegido | Jacobiano, mínimos cuadrados y cinemática inversa | Error medio menor de 5 mm en 100 puntos. Y sin plano: solo mirándose, con el ojo movido de sitio, lleva la yema a un píxel (3 píxeles) | 1.1, 2.3, 2.4, 3.2, 3.6 |
+| 3.8 | Verse de verdad: de la imagen a la posición de las yemas | Redes convolucionales: buscar formas por zonas | Menos de 10 mm con un dedo y menos de 20 mm con la mano entera; con menos luz, menos de 15 | 2.4, 3.5, 3.6 |
+| 3.9 | Cambiar un dedo en secreto y que la mano lo note y se corrija | Identificación de parámetros: ajustar un modelo a lo medido | Acierta dedo, hueso y longitud (menos de un 5 % de error) en cuatro operaciones secretas, y no da falsa alarma en una quinta que no lo es | 2.3, 3.1, 3.6, 3.7 |
+| 3.10 | Abrir la red del dedo: apagar neuronas una a una y ver qué deja de saber | Lesiones y sondas: qué información guarda cada capa, aunque nadie se la enseñara | Se localiza dentro de la red la articulación anterior a la yema, con menos de 5 mm de error **y el doble de bien que el mejor control** (leerla en las órdenes o en una red sin entrenar) | 3.1, 3.4, 3.5, 3.6 |
+| 3.11 | Estropear un entrenamiento a propósito y curarlo | Por qué una red aprende, se atasca o se descontrola: tamaño del paso, arranque y escala de los datos | Se identifica la avería de 5 entrenamientos mirando solo sus gráficas, y un médico automático escrito por el alumno acierta 11 de 12 nuevos | 3.3, 3.4, 3.5 |
 
 **Técnica profesional:** calibración e identificación de un robot, lo primero que se hace con uno nuevo.
 
@@ -484,7 +484,7 @@ Estas pruebas rápidas, del 24 de diciembre de 2026, fijan varias decisiones. No
 | Aprender a sujetar el cubo por prueba y error, con 1.600 intentos | Pasa del 4 % a entre el 91 y el 97 %, en unos 23 segundos | La etapa 6 empieza sin red neuronal ni GPU |
 | Coger un cilindro de la mesa con agarres al azar | 20 mm: 2 %. 30 mm: 7 %. 50 mm: 14 %. 70 mm: 6 % | Se empieza por 50 mm; 20 mm queda fuera por ahora |
 | Dejar caer un cilindro de 30 mm en un tarro, sin mano | Entra incluso con 0,5 mm de holgura por lado | El simulador sirve para encajar; falta probarlo con la mano |
-| Abrir una red que solo aprendió a predecir la yema y buscar en ella la articulación anterior | Aparece con 3,6 mm de error. En una red sin entrenar, 19,7 mm | Mirar dentro de la red (3.10) funciona desde la primera que se entrena |
+| Abrir una red que solo aprendió a predecir la yema y buscar en ella la articulación anterior | Aparece con 3,6 mm de error. En una red sin entrenar, 19,7 mm | Mirar dentro de la red (3.10) funciona desde la primera que se entrena. Al preparar 3.10 salió 1,2 mm en la red entrenada, 6,0 sin entrenar y 4,9 leyendo solo las órdenes: 5 mm por sí solos no prueban nada |
 
 El porcentaje de coger de la mesa no se compara con los demás: ahí el azar elegía entre agarres ya colocados junto al objeto.
 
@@ -513,7 +513,7 @@ Tres límites condicionan los cuadernos:
 ## Qué es seguro y qué es suposición
 
 - **El orden sin saltos está comprobado, con un límite.** Un programa ha revisado los 118 temas y ninguno usa una idea sin enseñar. La lista de ideas que necesita cada tema la he hecho yo, así que puede faltar alguna. Si aparece un hueco al preparar un cuaderno, se añade el tema.
-- **Los hitos son una propuesta.** Solo están apoyados en pruebas propias los de 3.1, 3.5, 3.7, 3.10, 4.1 y 6.1. Los demás se ajustarán al preparar cada cuaderno, y el cambio se anotará aquí.
+- **Los hitos son una propuesta.** Están apoyados en pruebas propias los de las etapas 0 a 3, y los de 4.1 y 6.1. Los demás se ajustarán al preparar cada cuaderno, y el cambio se anotará aquí.
 - **La duración es una estimación mía, sin datos detrás.** Con 6 a 10 horas por tema, la parte simulada pide entre 560 y 930 horas: de 13 a 21 meses a 10 horas por semana. La parte real suma al menos 150 a 250 horas, más compras y averías.
 - **El curso cubre el conocimiento, no sustituye un título.** Algunos clientes o trámites pueden pedir un técnico titulado. Ser experto exige además muchas horas con robots reales y varios proyectos entregados, que ningún cuaderno da.
 - **La mano LEAP sirve para aprender, no para vender tal cual.** El programa que la mueve tiene licencia MIT, pero los planos son CC BY-NC-SA, que no permite uso comercial ([repositorio de LEAP Hand](https://raw.githubusercontent.com/leap-hand/LEAP_Hand_API/main/readme.md)). Para un cliente hará falta permiso de sus autores u otra mano. Los métodos se conservan; las redes habrá que reentrenarlas.
@@ -588,3 +588,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 26-12-2026 | Hechos P0.4, C0.4, P0.5 y C0.5. En 0.4 y 0.5 el orden es Py, P y C. El hito 0.4 prueba los arreglos con posturas nuevas y añade el diario; el 0.5 añade que el retrato prediga órdenes no probadas | P0.4 necesita saber leer errores, y P0.5, NumPy. Un hito tiene que medirse con casos que no se han visto |
 | 26-12-2026 | Hecha la etapa 1, con P y C en cada tema y sin cuadernos Py. Los cinco hitos añaden una parte en la que la mano aprende mirando: medir una velocidad, la gravedad de un planeta, el peso de un cubo, el sitio de su nudillo y su propio freno. 1.3 se apoya también en 1.2; 1.4, en 0.5; y 1.5, en 1.4 | La cámara es el eje del curso, y los hitos de esta etapa no la mencionaban. Todos están probados con casos al azar, y suspenden con respuestas malas |
 | 26-12-2026 | Hecha la etapa 2, con P y C en cada tema. Los cinco hitos añaden una parte en la que la mano usa su ojo. 2.3 se apoya también en 1.5, y 2.4, en 2.1. Desde 2.4, el ojo va atornillado a la palma y ve la mano en primera persona. P2.5 estrena «La mente del robot» | La cámara es el eje del curso. El ojo en la palma se moverá con la mano cuando haya un brazo. Probado con casos al azar, y los hitos suspenden con respuestas malas |
+| 26-12-2026 | Hecha la etapa 3, con P y C en cada uno de sus once temas y «La mente del robot» en cada P. Hitos ampliados: 3.1 incluye «ninguna es la mía»; 3.7, llegar a un píxel solo mirándose; 3.8, aguantar con menos luz; 3.9, cuatro operaciones y una falsa; 3.10, el doble de bien que el mejor control; 3.11, un médico automático. 3.6 se apoya también en 2.4; 3.7, en 2.3 y 2.4; 3.8, en 3.6; 3.9, en 3.1; y 3.11, en 3.4 | El hito de 3.10 se podía aprobar con trampa: leyendo las cuatro órdenes, sin red, ya se acierta con 4,9 mm, y con una red ancha sin entrenar, con 1,4. En 3.8, una red normal acierta igual que una convolucional si el ojo y el fondo no cambian: C3.8 enseña dónde está la diferencia de verdad. Todos los hitos suspenden con respuestas malas |

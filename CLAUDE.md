@@ -49,7 +49,7 @@ jupyter lab                                        # abrir los cuadernos
 python etapa-0/0.5/generar_cuadernos.py --entregar    # ejecutar resueltos los P y C de un tema, comprobar y escribir
 python etapa-0/generar_python.py --entregar Py0.3     # lo mismo con un cuaderno de Python (sin nombre, todos)
 python etapa-0/0.3/generar_cuadernos.py --huecos      # comprobar que sin resolver no dan errores
-python etapa-1/1.4/generar_cuadernos.py --entregar P1.4  # en las etapas 1 y 2, igual; admite un solo cuaderno
+python etapa-1/1.4/generar_cuadernos.py --entregar P1.4  # en las etapas 1 a 3, igual; admite un solo cuaderno
 python herramientas/ejecutar_cuaderno.py RUTA.ipynb   # ejecutar uno suelto en una copia, sin tocar el original
 ```
 
@@ -61,5 +61,7 @@ python herramientas/ejecutar_cuaderno.py RUTA.ipynb   # ejecutar uno suelto en u
 - P0.1 acaba con la mano aprendiendo (apartado 7), y Py0.5b, con el alumno programándolo. Los textos de Python están en `etapa-0/textos_python/`, y el reparto, en su `libros.py`. Las piezas comunes, taller incluido, en `herramientas/cuaderno.py`.
 - Copia de cómo estaba todo antes: `copias/2026-12-26_antes_de_rehacer.tar.gz`.
 - Etapa 2 **completa** el 26-12-2026: P y C de los temas 2.1 a 2.5 (10 cuadernos). Los cinco hitos se superan y suspenden con respuestas malas. Pendiente de que gregori la recorra; sin probar en Colab. Piezas comunes en `etapa-2/comun2.py`. Desde el 2.4 el ojo va en la palma (`montar_ojo()`), y desde el 2.5 todo cuaderno P lleva la sección «La mente del robot».
-- El siguiente es el 3.1: hay dos manos en la imagen, y la mano descubre cuál obedece; ciencia: correlación, y por qué actuar distingue causa de casualidad. El álbum del balbuceo lo crea P2.5 en `datos/balbuceo.npz` (no va a GitHub): los cuadernos de la etapa 3 tienen que leerlo de ahí y, si no está, volver a crearlo con la semilla 0.
+- Etapa 3 **completa** el 26-12-2026: P y C de los temas 3.1 a 3.11 (22 cuadernos). Los once hitos se superan y suspenden con respuestas malas. Pendiente de que gregori la recorra; sin probar en Colab. Piezas comunes en `etapa-3/comun3.py`. PyTorch 2.16.0+cpu instalado en `.venv`; los cuadernos desde el 3.5 lo instalan solos si falta.
+- El álbum del balbuceo lo crea P2.5 en `datos/balbuceo.npz` (no va a GitHub). Los cuadernos que lo usan lo leen con `leer_album()` y, si no está, lo rehacen con la semilla 0.
+- El siguiente es el 4.1, el primero de «Se toca»: antes de escribirlo, mide qué sensores de tacto da MuJoCo y qué se nota con ellos.
 - Actualiza estas líneas al terminar cada tema.

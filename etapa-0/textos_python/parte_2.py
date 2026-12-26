@@ -15,11 +15,9 @@ for fila in range(6):
         mini[fila, columna] = paleta[dibujo[fila][columna]]'''
 
 CELDAS = [md('''
-# Parte 2. Las herramientas
-
-Python no trae de serie nada para simular una mano, hacer cuentas rápidas con fotos o dibujar gráficas. Para eso se usan **bibliotecas**: código que otras personas han escrito y comparten. Esta parte explica cómo se usan, con ejemplos pequeños y todavía sin la mano.
-
 ## §bibliotecas. Bibliotecas: `import`
+
+Python trae pocas cosas de serie. Para simular una mano, hacer cuentas con fotos o dibujar gráficas se usan **bibliotecas**: código que otras personas han escrito y comparten.
 
 Una biblioteca se abre con `import`. Después, sus órdenes se usan con el nombre de la biblioteca, un punto y el nombre de la orden:
 '''), code('''import math
@@ -59,8 +57,11 @@ Se lee así: `abs(x, /)` es cómo se llama (la barra `/` puedes ignorarla), y de
 Las que no vienen hay que **instalarlas** antes, con `pip`, el instalador de bibliotecas de Python. En un cuaderno, una línea que empieza por `!` no es Python: es una orden para la **terminal** del ordenador, que el cuaderno le pasa. Por eso el taller empieza así:
 
 ```python
-!pip install -q --disable-pip-version-check mujoco==4.2.0 mediapy==1.2.7
+import sys
+!{sys.executable} -m pip install -q --disable-pip-version-check mujoco==4.2.0 mediapy==1.2.7
 ```
+
+`sys.executable` es la dirección del Python que está ejecutando **este** cuaderno. En un ordenador puede haber varios, y así las bibliotecas van al que toca. Las llaves meten el valor de la caja en la orden, como en una f-string.
 
 `==4.2.0` fija la versión exacta, para que el cuaderno dé el mismo resultado a todo el mundo, también dentro de un año. Lo verás con detalle en el apartado §bloque_a.
 
@@ -85,7 +86,7 @@ En Python, casi todo es un **objeto**: un dato que lleva dentro otros datos y su
 
 ### Un objeto de juguete
 
-La forma más sencilla de imaginarlo es una **ficha con casillas**. `SimpleNamespace` fabrica una ficha con las casillas que le digas, ya rellenas:
+La forma más sencilla de imaginarlo es una **ficha con casillas**. `SimpleNamespace` fabrica fichas vacías con las casillas que le digas:
 '''), code('''from types import SimpleNamespace
 
 camara = SimpleNamespace(distancia=0.42, acimut=160)
@@ -106,14 +107,14 @@ print(camara)'''), md('''
 ### Objetos dentro de objetos: leer cadenas de puntos
 
 Una casilla puede guardar otro objeto, y ese, otro. Los puntos se leen **de izquierda a derecha**, entrando un nivel cada vez:
-'''), code('''yema = SimpleNamespace(color="gris", ancho=12)
+'''), code('''yema = SimpleNamespace(color="gris", tamaño=12)
 dedo = SimpleNamespace(nombre="índice", yema=yema)
 mano = SimpleNamespace(motores=16, dedo=dedo)
 
 print(mano.dedo.yema.color)
 mano.dedo.yema.color = "rojo"
 print(mano.dedo.yema.color)'''), md('''
-«Del objeto `mano`, el `dedo`; de él, la `yema`; de ella, el `color`». Esto es lo que hace el taller con la yema del índice, con una consulta por nombre en medio:
+«Del objeto `mano`, el `dedo`; de él, la `yema`; de ella, el `color`». Esta línea del taller es lo mismo, con una consulta por nombre en medio:
 
 ```python
 modelo.geom("if_tip").rgba = [1.0, 0.05, 0.05, 1]
@@ -204,7 +205,7 @@ Resta las dos tablas y calcula, en una sola línea y sin bucles, la media de las
 sensor = np.array([28.6, 59.1, 89.8])
 media = ...
 comprueba(media, 0.83)''', ['''media = round(float(np.abs(sensor - orden).mean()), 2)'''],
-    "De dentro hacia fuera: resta, `np.abs(...)`, detrás `.mean()`, y todo eso dentro de `round(..., 2)`. Si el corrector dice que sale una lista, falta el `.mean()`.",
+    "De dentro hacia fuera: resta, `np.abs(...)`, detrás `.mean()`, y todo eso dentro de `round(..., 2)`.",
     "Las diferencias son 1.4, 0.9 y 0.2; suman 2.5, y entre 3 da 0.83. En el tema 0.2, la mano compara dos fotos enteras con esta misma cuenta."), *turno('''
 De la tabla `posturas`, saca la columna 2, la de los motores medios, y suma sus números.
 ''', '''posturas = np.array([[90, 0, 80, 50],
@@ -212,7 +213,7 @@ De la tabla `posturas`, saca la columna 2, la de los motores medios, y suma sus 
                      [0, -15, 0, 0]])
 suma = ...
 comprueba(suma, 80)''', ['''suma = posturas[:, 2].sum()'''],
-    "«Todas las filas, columna 2», y detrás `.sum()`. Si el corrector dice que sale una lista, falta el `.sum()`.",
+    "«Todas las filas, columna 2», y detrás `.sum()`.",
     "La columna es `[80, 0, 0]`. Si te sale −15, has pedido `posturas[2, :]`, que es la **fila** 2: primero van las filas y después las columnas."), md('''
 ## §foto. Una foto es una tabla de números
 
@@ -232,7 +233,7 @@ print(mini.dtype)'''), md('''
 | `mini.shape` | `(6, 8, 3)`. Las fotos de la mano dan `(360, 480, 3)` |
 | `mini.dtype` | El tipo de los números: `uint8`, enteros de 0 a 255. Es el de todas las fotos |
 
-Para verla se usa `plt.imshow`, que dibuja una tabla como imagen. Antes, `plt.figure(figsize=(4, 3))` prepara una hoja de 4 × 3 pulgadas, y al final `plt.show()` la enseña. Lo verás con calma en el apartado §graficas.
+Para verla se usa `plt.imshow`, que dibuja una tabla como imagen:
 '''), code('''import matplotlib.pyplot as plt
 
 plt.figure(figsize=(4, 3))
@@ -274,18 +275,18 @@ plt.show()
 print("La original sigue igual:", mini[2, 0])'''), md('''
 ### ⚠️ Dos trampas de las rebanadas
 
-**Primera: una rebanada de una tabla no es una copia.** Es una ventana a la misma foto; si pintas en ella, pintas la original. Es la trampa de las dos etiquetas del apartado §listas. (Con las listas no pasa: `lista[0:2]` es una lista nueva.)
+**Primera: una rebanada no es una copia.** Es una ventana a la misma foto; si pintas en ella, pintas la original. Es la trampa de las dos etiquetas del apartado §listas.
 '''), code('''prueba = mini.copy()
 ventana = prueba[0:2, 0:2]
 ventana[:] = 255
 print("La foto de la que salió ha cambiado:", prueba[0, 0])'''), md('''
-Por eso `marcar`, en el taller, pone `.copy()` antes de pintar.
+Por eso el taller pone `.copy()` antes de pintar, en `marcar` y en `lupa`.
 
 **Segunda: los números negativos cuentan desde el final.** Si la yema está pegada al borde de arriba, `fila - 2` puede salir negativo, y la rebanada se queda vacía sin avisar:
 '''), code('''fila = 0
 print("Sin cuidado:   ", mini[fila - 2:fila + 3].shape)
 print("Con max(…, 0): ", mini[max(fila - 2, 0):fila + 3].shape)'''), md('''
-La primera empieza en la fila −2, que es la penúltima, la 4, y tendría que acabar antes de la 3: cero filas. `max(..., 0)` lo arregla, porque nunca baja de 0. Lo verás en `marcar`.
+La primera va de la fila −2, que es la 4 contando desde el final, hasta la 3: cero filas. `max(..., 0)` lo arregla, porque nunca baja de 0. Lo verás en `marcar`.
 
 ### Agrandar: `np.repeat`
 
@@ -360,7 +361,7 @@ print("Píxeles elegidos:", mini[es_rojo].shape)
 print("Antes:", mini[1, 2], "| después:", pintada[1, 2])'''), md('''
 > **Para recordar:** `tabla > 100` pregunta a todos a la vez y da una máscara. Se juntan con `&` y paréntesis. `.sum()` cuenta, `np.nonzero` localiza y `.mean()` centra. Antes de hacer cuentas con una foto, `.astype(int)`.
 '''), *turno('''
-Escribe la función `centro_amarillo(imagen)`, que devuelva `[columna, fila]` del centro de la mancha amarilla. La regla del amarillo está puesta; faltan las dos líneas del final: una encuentra las posiciones con `np.nonzero` y la otra devuelve las dos medias, **sin redondear**.
+Escribe la función `centro_amarillo(imagen)`, que devuelva `[columna, fila]` del centro de la mancha amarilla. La regla del amarillo está puesta; faltan las dos líneas del final, que son las de `buscar_yema`.
 ''', '''def centro_amarillo(imagen):
     rojo = imagen[:, :, 0].astype(int)
     verde = imagen[:, :, 1].astype(int)
@@ -404,7 +405,7 @@ Con esta línea, la mano reconocerá en el tema 0.2 qué postura tiene, comparan
 
 ### Medir cuánto tarda algo
 
-`time.perf_counter()` es un cronómetro. Se mira antes, se mira después y se restan las dos lecturas. Vamos a contar píxeles con mucho rojo en una foto del tamaño de las de la mano, de las dos maneras. La foto es inventada: `azar.integers(0, 256, (360, 480, 3), …)` saca de golpe una tabla entera de enteros al azar, de 0 a 255 (el 256 no entra).
+`time.perf_counter()` es un cronómetro. Se mira antes, se mira después y se restan las dos lecturas. Vamos a contar píxeles con mucho rojo en una foto del tamaño de las de la mano, de las dos maneras:
 '''), code('''import time
 
 foto_al_azar = azar.integers(0, 256, (360, 480, 3), dtype=np.uint8)
@@ -431,7 +432,7 @@ Un robot tiene que mirar muchas veces por segundo. Por eso los bucles sirven par
 
 > **Para recordar:** misma semilla, mismos números: así se repite un experimento. Para medir el tiempo, cronómetro antes y después, y restar.
 '''), *turno('''
-Saca 10 ángulos al azar entre 0 y 90 y quédate con el que más se acerque a 45. La lista y el `for` ya están; escribe lo que va dentro, con el patrón de «quedarse con lo mejor». (Mientras no lo hagas, el corrector dirá que sale `None`: es lo que guarda `mejor` al empezar.)
+Saca 10 ángulos al azar entre 0 y 90 y quédate con el que más se acerque a 45. La lista ya está; escribe el bucle con el patrón de «quedarse con lo mejor».
 ''', '''azar = np.random.default_rng(3)
 angulos = [round(float(azar.uniform(0, 90)), 1) for _ in range(10)]
 mejor = None
@@ -443,7 +444,7 @@ comprueba(mejor, 43.1)''', ['''    distancia = abs(angulo - 45)
         mejor = angulo
         menor_distancia = distancia'''],
     "La distancia a 45 es `abs(angulo - 45)`. Compárala con la menor vista hasta ahora.",
-    "Esto ya es aprender a base de probar: en la parte 4 la mano lo hará con su cámara."), md('''
+    "Esto ya es aprender a base de probar: en el apartado §proyecto la mano lo hará con su cámara."), md('''
 ## §graficas. Dibujar gráficas: matplotlib
 
 `matplotlib` dibuja gráficas. Su parte `pyplot`, abierta como `plt`, funciona como una hoja en la que vas añadiendo cosas antes de enseñarla:
@@ -473,16 +474,16 @@ Cada punto es una pareja: el primer tiempo con el primer ángulo, el segundo con
 | `label=...` y `plt.legend()` | El nombre de cada línea y el cuadrito que los enseña |
 | `plt.imshow(imagen)` | Dibuja una foto |
 | `plt.axis("off")` | Quita los números de alrededor de una foto |
-| `plt.annotate(texto, xy=..., xytext=..., arrowprops=...)` | Un letrero en `xytext`. Con `arrowprops`, además, una flecha que apunta a `xy` |
+| `plt.annotate(texto, xy=..., xytext=...)` | Un letrero en `xytext`, con una flecha que apunta a `xy` |
 | `plt.show()` | Enseña la hoja |
 
 ### Leer una gráfica
 
-Antes de mirar la línea, mira **los ejes**: qué se mide, en qué unidad y entre qué valores. Después sigue la línea de izquierda a derecha y cuéntalo con palabras: «el dedo sube deprisa, a las dos décimas ya se ha pasado de los 60, a las tres llega a 66 y luego vuelve». Si no puedes contarlo, todavía no la has leído.
+Antes de mirar la línea, mira **los ejes**: qué se mide, en qué unidad y entre qué valores. Después sigue la línea de izquierda a derecha y cuéntalo con palabras: «el dedo sube deprisa, a las tres décimas se pasa de los 60 y luego vuelve». Si no puedes contarlo, todavía no la has leído.
 
 ### Dos gráficas en la misma hoja
 
-`plt.subplots(2, 1)` da una hoja con 2 filas y 1 columna de cuadros. Devuelve dos cosas: la hoja, y los cuadros. Se recogen repartiendo (apartado §repartir), esta vez en dos niveles: `figura` se queda la hoja, y los paréntesis de `(arriba, abajo)` reparten a su vez los dos cuadros:
+`plt.subplots(2, 1)` da una hoja con 2 filas y 1 columna de cuadros. Devuelve dos cosas: la hoja, y los cuadros. Se recogen repartiendo (apartado §repartir):
 '''), code('''filas = [284, 195, 110, 98, 114, 117]
 
 figura, (arriba, abajo) = plt.subplots(2, 1, figsize=(6, 5), sharex=True)
@@ -509,7 +510,7 @@ plt.axis("off")
 plt.annotate("aquí", xy=(3, 2), xytext=(5.5, 4.5), color="white", fontsize=14,
              arrowprops=dict(color="white", arrowstyle="->"))
 plt.show()'''), md('''
-`xy` es adónde apunta la flecha y `xytext`, dónde va el letrero. Los dos se dan como **(columna, fila)**. `arrowprops` es un diccionario que dice cómo es la flecha; sin él sale el letrero solo. Está escrito con `dict(a=1)`, que es otra forma de escribir `{"a": 1}`.
+`xy` es adónde apunta la flecha y `xytext`, dónde va el letrero. Los dos se dan como **(columna, fila)**.
 
 ### Un adelanto del tema 3.11: la curva de aprendizaje
 
@@ -552,5 +553,5 @@ Dibujas `plt.plot([5, 9, 2, 7])`, con una sola lista. ¿Qué posición horizonta
 comprueba(posicion, 1)''', ['''posicion = 1'''],
     "Los datos se numeran desde 0.",
     "El más alto es el 9, que está en la posición 1. Con Python: `[5, 9, 2, 7].index(max([5, 9, 2, 7]))`."), md('''
-**Fin de la parte 2.** Con esto ya conoces todas las piezas de Python que hay en P0.1. Lo que queda es MuJoCo, y se aprende mejor usándolo.
+**Con esto ya conoces todas las piezas de Python que hay en P0.1.** Lo que queda es MuJoCo, y se aprende mejor usándolo.
 ''')]

@@ -1,153 +1,14 @@
-"""Genera los cuadernos P0.3 y C0.3.
-Uso, desde la carpeta del curso:  python etapa-0/0.3/generar_cuadernos.py etapa-0/0.3"""
-import json, sys
-OUT = sys.argv[1]
+"""Genera los cuadernos P0.3 y C0.3. Uso, desde la carpeta del curso y con el entorno activado:
 
-TALLER = '''#@title 1. Preparar el taller  { display-mode: "form" }
-# --- A. Traer las herramientas ---
-!pip install -q --disable-pip-version-check mujoco==4.2.0 mediapy==1.2.7
-!test -d menagerie || git clone -q --filter=blob:none --sparse https://github.com/google-deepmind/mujoco_menagerie menagerie 2>/dev/null
-!cd menagerie && git sparse-checkout set leap_hand 2>/dev/null && git checkout -q 0b8773ab17a2472e819ac366cd9f73d4df352435 2>/dev/null
+    python etapa-0/0.3/generar_cuadernos.py --entregar           los ejecuta resueltos, comprueba y escribe
+    python etapa-0/0.3/generar_cuadernos.py --entregar P0.3      solo uno
+    python etapa-0/0.3/generar_cuadernos.py --huecos             comprueba que sin resolver no dan errores"""
+import sys
+from pathlib import Path
 
-# --- B. Abrir las herramientas ---
-import os
-os.environ["MUJOCO_GL"] = "egl"
-import time
-import mujoco
-import mediapy
-import numpy as np
-import matplotlib.pyplot as plt
-
-# --- C. Construir la mano y pegar una pegatina de color en cada yema ---
-modelo = mujoco.MjModel.from_xml_path("menagerie/leap_hand/scene_right.xml")
-datos = mujoco.MjData(modelo)
-modelo.mat("black").rgba = [0.45, 0.50, 0.58, 1]
-COLORES = {"indice": [1.0, 0.05, 0.05], "corazon": [0.05, 0.9, 0.05],
-           "anular": [0.9, 0.05, 0.9], "pulgar": [1.0, 0.85, 0.0]}
-YEMAS = {"indice": "if_tip", "corazon": "mf_tip", "anular": "rf_tip", "pulgar": "th_tip"}
-for dedo in YEMAS:
-    modelo.geom(YEMAS[dedo]).matid = -1
-    modelo.geom(YEMAS[dedo]).rgba = COLORES[dedo] + [1]
-
-# --- D. Colocar el ojo de la mano: la cámara ---
-fotografo = mujoco.Renderer(modelo, height=360, width=480)
-fotografo.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = False
-fotografo.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = False
-camara = mujoco.MjvCamera()
-camara.lookat = [-0.03, -0.03, 0.12]
-camara.distance = 0.42
-camara.azimuth = 160
-camara.elevation = -35
-
-# --- E. Poner nombre a los motores ---
-MOTORES = {"indice": "if_mcp", "corazon": "mf_mcp", "anular": "rf_mcp", "pulgar": "th_mcp"}
-TOPES = {"indice": 90, "corazon": 90, "anular": 90, "pulgar": 75}
-PASOS_POR_FOTO = 20
-
-def con_coma(numero, decimales=1):
-    texto = f"{numero:.{decimales}f}"
-    if float(texto) == 0:
-        texto = f"{0:.{decimales}f}"
-    return texto.replace(".", ",")
-
-def foto():
-    fotografo.update_scene(datos, camara)
-    return fotografo.render()
-
-def angulo_real(dedo):
-    return float(np.degrees(datos.joint(MOTORES[dedo]).qpos[0]))
-
-def ordenar(dedo, angulo):
-    datos.actuator(MOTORES[dedo] + "_act").ctrl[0] = np.radians(angulo)
-
-def dejar_pasar(segundos):
-    fotos = []
-    for _ in range(round(segundos * 25)):
-        mujoco.mj_step(modelo, datos, nstep=PASOS_POR_FOTO)
-        fotos.append(foto())
-    return fotos
-
-# --- F. Lo que ve el ojo: buscar cada yema por su color ---
-def es_del_color(imagen, dedo):
-    rojo = imagen[:, :, 0].astype(int)
-    verde = imagen[:, :, 1].astype(int)
-    azul = imagen[:, :, 2].astype(int)
-    if dedo == "indice":
-        return (rojo > 100) & (verde * 3 < rojo) & (azul * 3 < rojo)
-    if dedo == "corazon":
-        return (verde > 100) & (rojo * 2 < verde) & (azul * 2 < verde)
-    if dedo == "anular":
-        return (rojo > 100) & (azul * 3 > rojo * 2) & (verde * 3 < rojo)
-    return (rojo > 100) & (verde * 3 > rojo * 2) & (azul * 3 < rojo)
-
-def buscar_yema(imagen, dedo):
-    filas, columnas = np.nonzero(es_del_color(imagen, dedo))
-    if len(filas) < 5:
-        return None
-    return [round(float(columnas.mean())), round(float(filas.mean()))]
-
-def marcar(imagen, dedos):
-    copia = imagen.copy()
-    for dedo in dedos:
-        punto = buscar_yema(imagen, dedo)
-        if punto:
-            c, f = punto
-            copia[max(f - 1, 0):f + 2, max(c - 14, 0):c + 15] = 255
-            copia[max(f - 14, 0):f + 15, max(c - 1, 0):c + 2] = 255
-    return copia
-
-def lupa(imagen, punto, lado=8, aumento=20):
-    c, f = punto
-    trozo = imagen[f - lado:f + lado, c - lado:c + lado]
-    grande = np.repeat(np.repeat(trozo, aumento, axis=0), aumento, axis=1).copy()
-    grande[::aumento, :] = 30
-    grande[:, ::aumento] = 30
-    return grande
-
-# --- G. Los 16 motores, en el orden en que los cuenta MuJoCo ---
-TECNICOS = [modelo.actuator(i).name.replace("_act", "") for i in range(modelo.nu)]
-NOMBRES = ["índice nudillo", "índice lado", "índice medio", "índice punta",
-           "corazón nudillo", "corazón lado", "corazón medio", "corazón punta",
-           "anular nudillo", "anular lado", "anular medio", "anular punta",
-           "pulgar base", "pulgar giro", "pulgar nudillo", "pulgar punta"]
-MINIMOS = [round(float(np.degrees(modelo.actuator_ctrlrange[i][0])), 1) for i in range(modelo.nu)]
-MAXIMOS = [round(float(np.degrees(modelo.actuator_ctrlrange[i][1])), 1) for i in range(modelo.nu)]
-MARGEN = 3
-
-def revisar(postura):
-    if type(postura) != list:
-        return "Una postura tiene que ser una lista, escrita entre corchetes [ ]."
-    if len(postura) != 16:
-        return "La postura tiene " + str(len(postura)) + " números y hacen falta 16, uno por motor."
-    for i in range(16):
-        if type(postura[i]) not in (int, float):
-            return "En la posición " + str(i) + " hay algo que no es un número: " + repr(postura[i])
-        if postura[i] < MINIMOS[i] or postura[i] > MAXIMOS[i]:
-            return ("En la posición " + str(i) + " (" + NOMBRES[i] + ") pides " + con_coma(postura[i]) +
-                    " grados, y ese motor solo admite de " + con_coma(MINIMOS[i]) + " a " + con_coma(MAXIMOS[i]) + ".")
-    return ""
-
-def mandar(postura):
-    for i in range(16):
-        datos.ctrl[i] = np.radians(postura[i])
-
-def sensores():
-    return [float(np.degrees(datos.joint(TECNICOS[i]).qpos[0])) for i in range(16)]
-
-def peor_diferencia(postura):
-    medido = sensores()
-    diferencias = [abs(medido[i] - postura[i]) for i in range(16)]
-    peor = max(diferencias)
-    return peor, diferencias.index(peor)
-
-def llegada(postura, desde):
-    mujoco.mj_resetData(modelo, datos)
-    mandar(desde)
-    mujoco.mj_step(modelo, datos, nstep=1000)
-    mandar(postura)
-    mujoco.mj_step(modelo, datos, nstep=1000)
-    return peor_diferencia(postura)
-'''
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parents[1] / "herramientas"))
+from cuaderno import CORRECTOR, DIECISEIS, TALLER, code, con_huecos, md, recuerda, terminar, turno  # noqa: E402
 
 P_EXTRA = '''
 # --- H. Las órdenes que vas a usar ---
@@ -219,28 +80,6 @@ print("Taller listo. La mano tiene", modelo.nu, "motores, una pegatina de color 
 '''
 
 
-def md(s):
-    return dict(cell_type='markdown', metadata={}, source=s.strip('\n').splitlines(True))
-
-
-def code(s, form=False, falla=False):
-    meta = {}
-    if form:
-        meta['cellView'] = 'form'
-    if falla:
-        meta['tags'] = ['raises-exception']
-    return dict(cell_type='code', metadata=meta, execution_count=None, outputs=[], source=s.strip('\n').splitlines(True))
-
-
-def save(name, cells):
-    for i, c in enumerate(cells):
-        c['id'] = f'c{i:02d}'
-    nb = dict(cells=cells, metadata=dict(colab=dict(name=name, provenance=[], toc_visible=True),
-                                         kernelspec=dict(name='python3', display_name='Python 3'),
-                                         language_info=dict(name='python')), nbformat=4, nbformat_minor=5)
-    json.dump(nb, open(f'{OUT}/{name}', 'w'), ensure_ascii=False, indent=1)
-
-
 # ============================================================ P0.3
 P = [md('''
 # P0.3 · Una coreografía, y tu propio buscador de yemas
@@ -262,14 +101,20 @@ Con ellas harás dos cosas:
 1. **Una coreografía**: la mano encadena posturas en un vídeo, escrito con un bucle de dos líneas.
 2. **Tu propio buscador de yemas**. En P0.1 y P0.2 la cámara encontraba cada yema con una herramienta ya hecha. Hoy la escribes tú: recorrerás la foto píxel a píxel, decidirás de qué color es cada uno y calcularás dónde está el centro de la yema. Es tu primer programa de visión por ordenador, y hace exactamente lo mismo que el del curso.
 
-Calcula alrededor de hora y media. Como siempre: de arriba abajo, sin saltarse celdas, y las celdas con ⚠️ fallan a propósito.
-'''), md('''
+Hay cinco «✏ Tu turno». Los dos últimos son el buscador: **sus líneas importantes están en blanco y las pones tú**. El hito lo pone a prueba.
+
+Calcula entre dos y tres horas, mejor en dos o tres ratos: los finales de los apartados 3 y 5 son buenos sitios para parar. Como siempre: de arriba abajo, sin saltarse celdas, y las celdas con ⚠️ fallan a propósito.
+'''), recuerda([
+    ("En una lista de 16 números, ¿qué posición tiene el primero? ¿Y el último?", "La 0 y la 15. También vale −1 para el último."),
+    ("¿Qué tres números hay en un píxel de la yema roja, más o menos?", "Mucho rojo, y muy poco verde y azul, como `[255, 19, 19]`."),
+    ("¿Cómo se calcula la media de dos números, y qué pasa si olvidas los paréntesis?", "Se suman y se divide entre 2: `(a + b) / 2`. Sin paréntesis solo se divide el segundo, y sale otra cosa sin que Python avise."),
+]), md('''
 ## 1. Preparar el taller
 
 El de siempre, con dos posturas ya guardadas, `abierta` y `puno`, y unas órdenes nuevas para grabar una coreografía. Están explicadas en el apartado 9.
 
 Espera a leer «Taller listo».
-'''), code(TALLER + P_EXTRA, True), md('''
+'''), code(TALLER + DIECISEIS + CORRECTOR + P_EXTRA, True), md('''
 ## 2. Ver el resultado
 
 Pulsa ▶. La mano baila cinco posturas seguidas, y la cámara sigue cada yema con una cruz blanca mientras se mueve.
@@ -343,6 +188,16 @@ print("Media por motor:", total / len(victoria))'''), md('''
 Paso a paso: `total` empieza en 0. En la primera vuelta vale 0 + 0 = 0; en la segunda, 0 + (−15) = −15; en la tercera, −15 + 0 = −15… y así hasta la última. Es como ir echando monedas en una hucha y mirar al final cuánto hay.
 
 **Guarda esta idea.** Tu buscador de yemas hará exactamente esto: recorrer los píxeles e ir sumando las columnas y las filas de los que sean del color buscado.
+'''), *turno('''
+Calcula la **fila media** de estas cuatro medidas. Falta la línea que acumula, dentro del bucle, y la división del final.
+''', '''filas = [284, 205, 115, 61]
+suma = 0
+for fila in filas:
+    ...
+media = ...
+comprueba(media, 166.25)''', ['''    suma = suma + fila''', '''media = suma / len(filas)'''],
+    "La primera es como `total = total + angulo`. Para la segunda, `len(filas)` dice cuántas hay.",
+    "La línea de dentro del bucle se hace cuatro veces; la división, una sola, al final. Por eso una va sangrada y la otra no."), md('''
 
 ### 3.5. Tu primera coreografía
 
@@ -458,7 +313,15 @@ print("Motores a más de 1 grado:", ...)    ← una vez, después
 ```
 
 > **Para recordar:** `if` hace algo solo si la pregunta es verdadera; `elif` prueba otra; `else` recoge el resto. `and` exige las dos; `or`, una. El sangrado dice quién está dentro de quién.
-'''), md('''
+'''), *turno('''
+¿Cuántas órdenes **negativas** tiene la postura `victoria`? Cuéntalas con un `if` dentro del bucle. Son dos líneas, en lugar de los tres puntos.
+''', '''negativas = 0
+for angulo in victoria:
+    ...
+comprueba(negativas, 1)''', ['''    if angulo < 0:
+        negativas = negativas + 1'''],
+    "Es el mismo dibujo que `lejos = lejos + 1`, con otra pregunta.",
+    "Es la −15 del lado del índice. La línea que suma lleva ocho espacios: está dentro del `if`, que está dentro del `for`."), md('''
 ## 5. Funciones: recetas con nombre
 
 ### 5.1. Por qué
@@ -511,10 +374,19 @@ print(de_que_yema_es(51, 76, 102))'''), md('''
 Fíjate en un detalle: aquí no hay `elif`, y no hace falta. En cuanto una función llega a un `return`, **termina**. Si el píxel es rojo, devuelve `"indice"` y no mira las demás reglas. Solo si ninguna se cumple llega a la última línea y devuelve `None`.
 
 > **Para recordar:** `def nombre(parámetros):` guarda una receta; se ejecuta al llamarla. `return` devuelve el resultado y termina la función.
-'''), md('''
+'''), *turno('''
+Escribe `ha_llegado(orden, medido)`: devuelve `True` si el sensor está a menos de 3 grados de la orden, y `False` si no. Es la pregunta que hacen todos los hitos.
+''', '''def ha_llegado(orden, medido):
+    return ...
+
+comprueba(ha_llegado(60, 59.1), True)
+comprueba(ha_llegado(60, 71), False)
+comprueba(ha_llegado(-15, -16.3), True)''', ['''    return abs(medido - orden) < 3'''],
+    "`abs(...)` quita el signo de la resta. Y una pregunta se puede devolver tal cual, como en `es_rojo`.",
+    "Sin `abs`, un dedo que se pasara de largo por 11 grados no se notaría, o uno que se quedara muy corto, según el orden de la resta."), md('''
 ## 6. Lo que ve la mano: escribe tu propio buscador
 
-Ya tienes todas las piezas. Vas a construir, paso a paso, el programa que encuentra las yemas en la foto. Es el mismo que ha usado la cámara desde P0.1, pero escrito por ti, con bucles normales.
+Ya tienes todas las piezas. Vas a construir, paso a paso, el programa que encuentra las yemas en la foto. Hace lo mismo que el que ha usado la cámara desde P0.1, pero escrito por ti, con bucles normales. Los dos primeros pasos te los doy hechos; los dos siguientes son tuyos.
 
 Primero, una foto de la mano abierta:
 '''), code('''foto_abierta = foto_de(abierta)'''), md('''
@@ -544,47 +416,61 @@ El bucle de dentro da 480 vueltas por cada una de las 360 del de fuera: 172 800 
 
 ### 6.3. El centro de la yema
 
-El centro de un grupo de puntos es su **media**: la columna media y la fila media. Igual que en el apartado 3.4, se acumula y al final se divide. En lugar de contar solo, ahora también se suman la columna y la fila de cada píxel rojo.
-'''), code('''suma_columnas = 0
+El centro de un grupo de puntos es su **media**: la columna media y la fila media. Igual que en el apartado 3.4, se acumula y al final se divide. Es decir, además de contar los píxeles rojos, hay que ir sumando en qué columna y en qué fila está cada uno.
+
+Un ejemplo en pequeño: si solo hubiera tres píxeles rojos, en las columnas 10, 11 y 12, la columna del centro sería (10 + 11 + 12) / 3 = 11.
+'''), *turno('''
+Completa las tres líneas que faltan. Las dos primeras van dentro del `if`, porque solo cuentan los píxeles rojos.
+''', '''suma_columnas = 0
 suma_filas = 0
 cuantos = 0
 for fila in range(360):
     for columna in range(480):
         pixel = foto_abierta[fila, columna]
         if de_que_yema_es(int(pixel[0]), int(pixel[1]), int(pixel[2])) == "indice":
-            suma_columnas = suma_columnas + columna
-            suma_filas = suma_filas + fila
             cuantos = cuantos + 1
+            ...        # añade la columna de este píxel a suma_columnas
+            ...        # y su fila a suma_filas
 
-centro = [round(suma_columnas / cuantos), round(suma_filas / cuantos)]
-print("Tu buscador:     ", centro)
-print("El del curso:    ", buscar_yema(foto_abierta, "indice"))'''), md('''
-**Los dos dan lo mismo.** Acabas de escribir un programa de visión por ordenador que encuentra un objeto en una foto, y coincide con el del curso hasta el último píxel.
-
+centro = ...           # [columna media, fila media], las dos redondeadas con round
+comprueba(centro, buscar_yema(foto_abierta, "indice"))''', ['''            suma_columnas = suma_columnas + columna''',
+    '''            suma_filas = suma_filas + fila''',
+    '''centro = [round(suma_columnas / cuantos), round(suma_filas / cuantos)]'''],
+    "Las dos primeras son como `total = total + angulo`. La media de las columnas es `suma_columnas / cuantos`; ponla dentro de `round(...)`, y las dos medias entre corchetes, separadas por una coma.",
+    "El corrector compara tu resultado con el del buscador del curso. **Si coincide, acabas de escribir un programa de visión por ordenador que encuentra un objeto en una foto.**", titulo="El centro"), md('''
 ### 6.4. Convertirlo en una función
 
-Para usarlo con cualquier foto y cualquier dedo, lo metemos en una receta. Hay dos cambios respecto a la celda anterior:
+Para usarlo con cualquier foto y cualquier dedo, lo metemos en una receta. Hay dos cambios:
 
 - La foto y el dedo son **parámetros**, en lugar de estar fijos.
 - Si encuentra menos de 5 píxeles del color, devuelve `None`. Con tan pocos, puede ser una mota suelta, no una yema. Es la misma regla que usa el curso.
-'''), code('''def mi_buscador(imagen, dedo):
+'''), *turno('''
+Faltan tres trozos: qué color se busca, cuándo rendirse y qué se devuelve. Aquí los tres puntos están **en medio de la línea**: cámbialos solo a ellos.
+''', '''def mi_buscador(imagen, dedo):
     suma_columnas = 0
     suma_filas = 0
     cuantos = 0
     for fila in range(360):
         for columna in range(480):
             pixel = imagen[fila, columna]
-            if de_que_yema_es(int(pixel[0]), int(pixel[1]), int(pixel[2])) == dedo:
+            if de_que_yema_es(int(pixel[0]), int(pixel[1]), int(pixel[2])) == ...:
                 suma_columnas = suma_columnas + columna
                 suma_filas = suma_filas + fila
                 cuantos = cuantos + 1
-    if cuantos < 5:
+    if ...:            # ¿son muy pocos?
         return None
-    return [round(suma_columnas / cuantos), round(suma_filas / cuantos)]
+    return ...
 
 for dedo in dedos:
-    print(f"{NOMBRES_BONITOS[dedo]:>8}: el tuyo {mi_buscador(foto_abierta, dedo)} | el del curso {buscar_yema(foto_abierta, dedo)}")'''), md('''
-Las cuatro yemas, iguales. Ahora pruébalo con el puño, donde varias yemas se esconden:
+    print("Yema:", dedo)
+    comprueba(mi_buscador(foto_abierta, dedo), buscar_yema(foto_abierta, dedo))''', ['''            if de_que_yema_es(int(pixel[0]), int(pixel[1]), int(pixel[2])) == dedo:''',
+    '''    if cuantos < 5:''',
+    '''    return [round(suma_columnas / cuantos), round(suma_filas / cuantos)]'''],
+    "Lo primero ya no es `\"indice\"`, sino lo que llegue como parámetro. Lo segundo es una pregunta sobre `cuantos`. Lo tercero es el `centro` del ejercicio anterior.",
+    "Con `== \"indice\"` saldría siempre la yema roja, pidas el dedo que pidas. Es un fallo muy común al convertir algo en función: dejar dentro un valor fijo que tenía que ser un parámetro.", titulo="Tu buscador"), md('''
+Si han salido las cuatro ✔, **tienes tu propio buscador**. Guárdalo bien, porque lo usan el resto del cuaderno y el hito.
+
+Ahora pruébalo con el puño, donde varias yemas se esconden. `:>8` solo alinea los nombres, como viste en Py0.1:
 '''), code('''foto_puno = foto_de(puno)
 for dedo in dedos:
     print(f"{NOMBRES_BONITOS[dedo]:>8}: el tuyo {mi_buscador(foto_puno, dedo)} | el del curso {buscar_yema(foto_puno, dedo)}")'''), md('''
@@ -622,13 +508,13 @@ Para la mano, esto es mucho más que un dibujo. Es la primera vez que **une lo q
 '''), md('''
 ## 7. Dónde está el aprendizaje
 
-Todavía en ningún sitio: la coreografía la has escrito tú, y las reglas de color también. Pero fíjate en lo que ya tiene la mano:
+Hoy, en ningún sitio: la coreografía la has escrito tú, y las reglas de color también. En P0.1, en cambio, viste a la mano sacar sola una regla de 20 intentos. Fíjate en que para aprender necesitaba tres cosas, y hoy has programado las tres:
 
 - Puede **actuar en secuencia** (el bucle de la coreografía).
 - Puede **verse** y encontrar sus yemas en cada foto (tu buscador).
 - Puede **guardar** a la vez lo que hizo y lo que vio (el rodaje y el camino de la yema).
 
-Lo único que falta es lo más importante: que sea ella quien decida las órdenes **a partir de lo que ve**. Eso llegará cuando tenga una red neuronal, en la etapa 3. Las reglas de color las has escrito tú a mano; una red las aprendería sola a partir de ejemplos, y podría reconocer las yemas incluso sin pegatinas.
+Falta que sea ella quien decida las órdenes **a partir de lo que ve**. Ya lo hizo en P0.1 con un dedo y una regla muy sencilla; con la mano entera hará falta una red neuronal, en la etapa 3. Las reglas de color las has escrito tú a mano; una red las aprendería sola a partir de ejemplos, y podría reconocer las yemas incluso sin pegatinas.
 
 **Dónde falla la comparación con un bebé.** Un bebé no tiene que escribir su buscador de manos: su cerebro trae de serie un sistema visual muy elaborado, fruto de millones de años de evolución. La mano del curso empieza sin nada, y hoy le hemos dado, programada a mano, una habilidad que un bebé ya tiene.
 '''), md('''
@@ -636,7 +522,7 @@ Lo único que falta es lo más importante: que sea ella quien decida las órdene
 
 **Una secuencia de 5 posturas escrita por ti, y tu buscador encuentra las yemas igual que el del curso.**
 
-Escribe tus cinco posturas en `mi_coreografia`. Las de la celda son un ejemplo que funciona; cámbialas por las tuyas. La celda comprueba:
+Cuatro posturas ya están puestas, como ejemplo. **La quinta, `mi_postura`, la inventas tú**, y si te animas, cambia las demás. Tiene que ser distinta del puño, que va justo antes, y de los cuernos, que van justo después. La celda comprueba:
 
 1. Que hay 5 posturas y que cada una es válida.
 2. Que cada postura es distinta de la anterior, para que de verdad haya movimiento.
@@ -644,11 +530,13 @@ Escribe tus cinco posturas en `mi_coreografia`. Las de la celda son un ejemplo q
 4. Que **tu buscador**, `mi_buscador`, da lo mismo que el del curso en las fotos de las cinco posturas: cuando el del curso ve una yema, el tuyo la ve a menos de 2 píxeles; cuando el del curso no la ve, el tuyo tampoco.
 
 Las fotos de la prueba 4 son nuevas: no son las que usaste para escribir el buscador.
-'''), code('''mi_coreografia = [[0, -20, 0, 0,   0, 0, 0, 0,   0, 20, 0, 0,   0, 0, 0, 0],
+'''), con_huecos('''mi_postura = ...
+
+mi_coreografia = [[0, -20, 0, 0,   0, 0, 0, 0,   0, 20, 0, 0,   0, 0, 0, 0],
                   [0, 0, 60, 60] * 3 + [0, 0, 40, 40],
                   puno,
-                  [0, -10, 0, 0,   90, 0, 80, 50,   0, 10, 0, 0,   10, 80, 40, 40],
-                  [90, 0, 80, 50] * 3 + [0, 0, 0, 0]]
+                  mi_postura,
+                  [0, -10, 0, 0,   90, 0, 80, 50,   0, 10, 0, 0,   10, 80, 40, 40]]
 
 fallos = 0
 if len(mi_coreografia) != 5:
@@ -693,7 +581,18 @@ print()
 if fallos == 0:
     print("HITO 0.3 SUPERADO")
 else:
-    print("Hito sin superar:", fallos, "problema(s). Lee los avisos de arriba")'''), md('''
+    print("Hito sin superar:", fallos, "problema(s). Lee los avisos de arriba")''', ['''mi_postura = [90, 0, 80, 50] * 3 + [0, 0, 0, 0]''']), md('''
+<details>
+<summary>Una postura que funciona, por si te atascas</summary>
+
+El puño con el pulgar fuera:
+
+```python
+mi_postura = [90, 0, 80, 50] * 3 + [0, 0, 0, 0]
+```
+
+</details>
+
 Las líneas nuevas de esta celda:
 
 | Línea | Qué hace |
@@ -709,7 +608,7 @@ Las líneas nuevas de esta celda:
 '''), md('''
 ## 9. Por dentro: la celda del taller
 
-Los apartados A a G son los de P0.1 y P0.2, y están explicados allí. Lo nuevo está en H.
+**Este apartado es de consulta: puedes saltártelo.** Los bloques A a G son los de P0.1 y P0.2, y están explicados allí. Lo nuevo está en H.
 
 | Orden | Qué hace |
 |---|---|
@@ -732,6 +631,7 @@ Los apartados A a G son los de P0.1 y P0.2, y están explicados allí. Lo nuevo 
 | `IndentationError` | El sangrado está mal: lo de dentro de un `for`, un `if` o un `def` va cuatro espacios a la derecha, y todo el bloque con el mismo sangrado |
 | Un bucle hace las cosas una sola vez | La línea que querías repetir no está sangrada: está fuera del bucle |
 | `NameError: name 'mi_buscador' is not defined` | No has ejecutado la celda del apartado 6.4, que crea la función |
+| Tu buscador dice `None` con todo | Quedan tres puntos sin cambiar en la celda del apartado 6.4, o no la has vuelto a ejecutar después de cambiarla |
 | `TypeError: ... not subscriptable` al usar `mi_buscador` | Lo que devuelve es `None` porque no ha visto la yema, y luego le pides una posición. Comprueba antes `if punto is not None:` |
 | `ZeroDivisionError: division by zero` | Has dividido entre `cuantos` cuando valía 0: no había ningún píxel del color. Por eso `mi_buscador` comprueba `cuantos < 5` antes de dividir |
 | Tu buscador da otra cosa que el del curso | Revisa que pides la fila primero, `imagen[fila, columna]`, y que devuelves la columna primero, `[columna, fila]` |
@@ -753,7 +653,7 @@ Los apartados A a G son los de P0.1 y P0.2, y están explicados allí. Lo nuevo 
 | `None` | «Nada»: lo que devuelve tu buscador cuando no ve la yema |
 | Bucle dentro de otro | Recorrer una tabla: filas por fuera, columnas por dentro |
 
-**Sigue en C0.3**, el cuaderno de ciencia: qué es una ecuación, cómo se despeja, y cómo, despejando, la mano puede calcular su propia velocidad y deducir el ángulo de su dedo a partir de dónde lo ve.
+**Sigue en Py0.3**: los mismos bucles, condiciones y funciones, a fondo y en ratos cortos. Después, en C0.3, la ciencia: qué es una ecuación, cómo se despeja, y cómo, despejando, la mano puede calcular su propia velocidad y deducir el ángulo de su dedo a partir de dónde lo ve.
 ''')]
 
 # ============================================================ C0.3
@@ -806,12 +706,18 @@ Es la herramienta matemática más usada de todo el curso, y hoy la verás funci
 
 1. **Calcular la velocidad del dedo** a partir de dos medidas del sensor.
 2. **Medir la velocidad de la yema con la cámara**, a partir de dos fotos.
-3. **Deducir el ángulo del dedo a partir de dónde lo ve la cámara**. Es la primera vez que la mano sabe algo de su cuerpo solo por cómo se ve.
-'''), md('''
+3. **Deducir el ángulo del dedo a partir de dónde lo ve la cámara**, es decir, saber algo del propio cuerpo solo por cómo se ve.
+
+Hay tres «✏ Tu turno» con corrector. Calcula entre una hora y hora y media.
+'''), recuerda([
+    ("Escribe de memoria la regla de MuJoCo: ¿cómo se calcula el ángulo nuevo?", "Ángulo nuevo = ángulo antes + velocidad × tiempo del paso."),
+    ("¿Qué hace primero Python en `28.6 + 90 * 0.34`?", "La multiplicación. Después, la suma."),
+    ("Tu buscador de yemas recorre todos los píxeles. ¿Qué cuenta hace al final?", "La media de las columnas y la de las filas de los píxeles de ese color."),
+]), md('''
 ## 1. Preparar el taller
 
 El de siempre, con unas órdenes para medir. Espera a leer «Taller listo».
-'''), code(TALLER + C_EXTRA, True), md(r'''
+'''), code(TALLER + DIECISEIS + CORRECTOR + C_EXTRA, True), md(r'''
 ## 2. Letras que guardan números
 
 En C0.1 viste la regla con la que MuJoCo mueve el dedo en cada paso:
@@ -832,6 +738,8 @@ $$n = a + v \cdot t$$
 El punto $\cdot$ es el signo de multiplicar; en matemáticas se usa en lugar del aspa × para no confundirlo con una letra x. Y si dos letras van pegadas, como $vt$, también se están multiplicando.
 
 **Una letra es una caja.** Es exactamente lo mismo que una variable de Python, con un nombre más corto. La línea de arriba en Python sería `n = a + v * t`.
+
+**Las letras se eligen en cada ecuación.** No significan siempre lo mismo: aquí $a$ es el ángulo de antes, y en C0.1 una $a$ era la orden. Por eso, junto a una ecuación siempre hay que decir qué guarda cada letra. Si falta esa lista, pregunta.
 
 Hay una diferencia importante, y es la de P0.2: en Python `=` significa «guarda». En una ecuación, `=` vuelve a significar lo de siempre: **las dos partes valen lo mismo**.
 '''), md(r'''
@@ -887,7 +795,12 @@ print(3 * x == 12)'''), md(r'''
 Es como quitarse la ropa: lo último que te pusiste, el abrigo, es lo primero que te quitas.
 '''), code('''x = (11 - 3) / 2
 print("x vale", x)
-print("Comprobación:", 2 * x + 3 == 11)'''), md(r'''
+print("Comprobación:", 2 * x + 3 == 11)'''), *turno(r'''
+Despeja la $x$ en $4x - 6 = 30$, primero en papel. Después escribe la cuenta.
+''', '''x = ...
+comprueba(x, 9)''', ['''x = (30 + 6) / 4'''],
+    "Lo último que se hizo fue restar 6. Deshaz eso primero, en los dos lados.",
+    "$4x = 30 + 6 = 36$, y $x = 36 / 4 = 9$. Comprobación: 4 × 9 − 6 = 30."), md(r'''
 ## 4. La velocidad del dedo, despejada
 
 Vuelve a la regla de MuJoCo: $n = a + v \cdot t$. En C0.1 la usábamos para calcular el ángulo nuevo, sabiendo la velocidad. Pero ¿y al revés? Si el sensor te dice el ángulo antes y el ángulo después, ¿puedes saber la velocidad?
@@ -936,10 +849,17 @@ Fíjate en tres cosas:
 - **Es aproximada.** Es una media de lo que ha pasado entre las dos fotos, no la velocidad de un instante, y el dedo está acelerando todo el rato. Con fotos más seguidas se acercaría más, pero cada foto cuesta mucho, como viste en C0.1.
 
 Esto es importante para la mano: **puede saber lo deprisa que se mueve solo mirándose**. Un robot real a veces no tiene sensor de velocidad y tiene que calcularla así, restando dos medidas.
-'''), md(r'''
+'''), *turno('''
+La cámara ve una yema en la columna 336 y, 0,1 segundos después, en la 310. ¿A qué velocidad se mueve por la foto, en **columnas por segundo**? Decide antes si saldrá positiva o negativa.
+''', '''velocidad = ...
+comprueba(velocidad, -260)''', ['''velocidad = (310 - 336) / 0.1'''],
+    "Lo de después menos lo de antes, entre el tiempo. Acuérdate de los paréntesis.",
+    "Se mueve 26 columnas hacia la izquierda en una décima de segundo: −260 por segundo. El signo dice «hacia la izquierda»."), md(r'''
 ## 6. Lo que ve la mano: deducir el ángulo de una foto
 
 Este es el apartado más importante del cuaderno, porque toca el corazón del curso. En P0.1 aprendiste que **la cámara no ve grados**: ve la yema en una fila. ¿Puede la mano deducir el ángulo de su dedo solo a partir de la fila donde se ve?
+
+En P0.1 la mano ya lo hizo por su cuenta: con 20 intentos sacó una regla de «tantos grados por fila». Ahora vas a construir esa misma regla tú, a mano, con una ecuación y solo dos medidas.
 
 ### 6.1. Dos puntos de referencia
 
@@ -989,8 +909,14 @@ fila_real, sensor = donde_lo_ve(angulo_deseado)
 
 print("Fila prevista por la ecuación:", con_coma(fila_prevista))
 print("Fila donde la ve la cámara:   ", fila_real)'''), md(r'''
-Es la primera **predicción** de la mano sobre sí misma: antes de moverse, dice dónde se va a ver. Que la predicción y lo visto coincidan, o no, es justo la señal con la que, en la etapa 3, la mano aprenderá.
+Es una **predicción** de la mano sobre sí misma: antes de moverse, dice dónde se va a ver. Que la predicción y lo visto coincidan, o no, es justo la señal con la que, en la etapa 3, la mano aprenderá.
 
+'''), *turno('''
+Ahora, lo que hacía la mano en P0.1: **elegir la orden**. Quieres que la yema se vea en la fila 150. ¿Qué ángulo hace falta, según la ecuación? Usa `grados_por_fila` y redondea a 1 decimal con `round(..., 1)`.
+''', '''angulo_necesario = ...
+comprueba(angulo_necesario, 47.2)''', ['''angulo_necesario = round(28.6 + (205 - 150) * grados_por_fila, 1)'''],
+    "Es la ecuación del apartado 6.2, con 150 en el sitio de la fila.",
+    "En P0.1 la mano eligió 48,0 para esa misma fila, y acertó con un fallo de una fila. Ella ordenaba, y aquí calculas el ángulo del sensor, que siempre queda cerca de un grado por debajo de la orden. Las dos reglas cuentan lo mismo."), md(r'''
 ### 6.4. Dónde falla, y por qué
 
 Una ecuación tan sencilla no puede ser perfecta. La celda prueba la ecuación con todo el recorrido del dedo:
@@ -1013,7 +939,7 @@ Esto deja tres lecciones para todo el curso:
 
 Todas las cuentas que han salido hasta ahora son ecuaciones, y se pueden despejar en cualquier dirección. Aquí tienes cuatro, con su comprobación en Python.
 
-**Pasos y tiempo.** Si $s = p \cdot 0{,}002$ (segundos = pasos × 0,002), ¿cuántos pasos hacen falta para 3 segundos? $p = s / 0{,}002$.
+**Pasos y tiempo.** Si $s = p \cdot 0{,}002$, donde $s$ son los segundos y $p$ los pasos, ¿cuántos pasos hacen falta para 3 segundos? $p = s / 0{,}002$.
 '''), code('''segundos = 3
 pasos = segundos / 0.002
 print("Pasos para", segundos, "segundos:", pasos)'''), md(r'''
@@ -1021,7 +947,7 @@ print("Pasos para", segundos, "segundos:", pasos)'''), md(r'''
 '''), code('''grados = 60
 radianes = grados / 57.3
 print(grados, "grados son", con_coma(radianes, 3), "radianes; con la cuenta exacta de NumPy,", con_coma(float(np.radians(grados)), 3))'''), md(r'''
-**El centro de la yema.** Tu buscador calculaba $c = S / n$: la columna media es la suma de columnas entre cuántos píxeles. Despejando, $S = c \cdot n$: si sabes el centro y cuántos píxeles hay, sabes cuánto sumaban.
+**El centro de la yema.** Tu buscador calculaba $c = S / k$: la columna media $c$ es la suma de columnas $S$ entre cuántos píxeles hay, $k$. Despejando, $S = c \cdot k$: si sabes el centro y cuántos píxeles hay, sabes cuánto sumaban.
 '''), code('''centro = 336
 cuantos = 1510
 suma = centro * cuantos
@@ -1057,7 +983,7 @@ La defensa contra todos ellos es la misma: **comprobar**. Mete el resultado en l
 '''), md(r'''
 ## 10. Por dentro: el código
 
-Los apartados A a G de la celda del taller son los de cuadernos anteriores. Lo nuevo está en H.
+**Este apartado es de consulta: puedes saltártelo.** Los bloques A a G de la celda del taller son los de cuadernos anteriores. Lo nuevo está en H.
 
 | Orden | Qué hace |
 |---|---|
@@ -1087,9 +1013,8 @@ Los apartados A a G de la celda del taller son los de cuadernos anteriores. Lo n
 | Predicción | Lo que dice un modelo antes de mirar lo que pasa de verdad |
 | Inecuación | Como una ecuación, pero con «menor que» o «mayor que» |
 
-**Sigue en P0.4**: leer los mensajes de error, encontrar el fallo, arreglar programas rotos a propósito, entre ellos uno de visión, y guardar el trabajo.
+**Has terminado el tema 0.3.** **Sigue en Py0.4**: en el tema 0.4 el cuaderno de Python va primero. En él aprendes a leer un error sin asustarte, y con eso, en P0.4, curarás tres programas rotos de la mano, uno de ellos de visión.
 ''')]
 
-save('P0.3_coreografia_y_buscador.ipynb', P)
-save('C0.3_ecuaciones.ipynb', C)
-print('Cuadernos escritos en', OUT)
+terminar([(AQUI, "P0.3_coreografia_y_buscador.ipynb", P, "HITO 0.3 SUPERADO"),
+          (AQUI, "C0.3_ecuaciones.ipynb", C, "")], sys.argv)

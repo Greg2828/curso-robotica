@@ -63,7 +63,7 @@ CONTEXTO = {
         "**Los hitos de todo el curso**: «9 de cada 10 veces» es un contador dividido entre el número de pruebas.",
         "**Tema 5.1**: pulsar un botón probando al azar y quedándose con lo mejor.",
         "**Tema 5.8**: comparar entrenamientos con medias, y saber cuándo una diferencia es suerte.",
-        "**En la parte 4 de este cuaderno**: la mano buscará así una postura, mirándose."]),
+        "**Apartado §proyecto**: la mano buscará así una postura, mirándose."]),
     "enlinea": ("Esta forma corta es comodidad, no magia: hace lo mismo que un bucle. Pero la usa todo el mundo, así que hay que saber leerla. En los programas de aprendizaje automático sale en casi todas las páginas, para transformar o filtrar listas de datos.", [
         "**Tema 0.2**: las diferencias entre lo que ordenas a los 16 motores y lo que miden sus sensores caben en una línea.",
         "**Tema 2.5**: quitar de los datos las fotos en las que no se ve la yema es una lista en una línea con filtro.",
@@ -85,7 +85,7 @@ CONTEXTO = {
         "**Tema 3.2**: un modelo tiene números ajustables, y su error se puede medir.",
         "**Tema 3.3**: el descenso de gradiente, con la explicación de por qué se multiplica por `filas`.",
         "**Tema 3.5**: lo mismo con PyTorch y miles de números a la vez.",
-        "**En la parte 4 de este cuaderno**: la mano aprenderá así de sus propios intentos."]),
+        "**Apartado §proyecto**: programarás así la mano que aprendía en P0.1."]),
     "errores": ("Programar es, en buena parte, arreglar errores. Los de este apartado son los buenos, porque avisan: Python se para y te dice qué ha pasado y dónde. Los peligrosos son los que no avisan: un programa que funciona pero hace otra cosa, o una red que no aprende sin dar ningún mensaje. Por eso cada tema tiene un hito que **mide** si lo que crees que pasa pasa de verdad.", [
         "**Tema 0.4**: arreglarás tres programas rotos a propósito, uno de ellos de visión, leyendo los mensajes como aquí.",
         "**Etapa 3**: con redes, el error más típico es que los tamaños de dos tablas no encajan. Se lee igual: última línea, tipo y explicación.",
@@ -143,7 +143,7 @@ CONTEXTO = {
         "**Tema 1.1**: escribirás tu propio archivo XML: un mundo con un cubo.",
         "**Tema 3.9**: cambiarás en secreto un dato del modelo de un dedo, y la mano tendrá que notarlo y descubrir el valor nuevo.",
         "**Tema 6.3**: la aleatorización de dominio: cambiar pesos y roces del modelo en cada intento, para que lo aprendido aguante en el mundo real."]),
-    "bloque_d": ("La cámara es el sentido que da sentido al curso. Hoy la colocas tú, a mano, rellenando cuatro casillas, y la mano no sabe dónde está su propio ojo. Saberlo es imprescindible para pasar de «veo la yema en el píxel (336, 284)» a «la yema está en este punto del espacio».", [
+    "bloque_d": ("La cámara es el sentido que da sentido al curso. Hoy la colocas tú, a mano, con cuatro números, y la mano no sabe dónde está su propio ojo. Saberlo es imprescindible para pasar de «veo la yema en el píxel (336, 284)» a «la yema está en este punto del espacio».", [
         "**Tema 2.4**: el ojo irá montado dentro del modelo, y aprenderás cómo un punto del espacio acaba en un píxel. El hito: predecir el píxel de una yema con menos de 2 píxeles de error.",
         "**Tema 7.5**: la calibración mano-ojo: averiguar dónde está la cámara mirando a la mano.",
         "**Tema 14.8**: poner y calibrar una cámara real."]),
@@ -169,149 +169,4 @@ CONTEXTO = {
         "**Temas 3.2 a 3.5**: de una recta con un número a una red con miles.",
         "**Tema 3.7**: llevar la yema a un punto elegido del espacio, no solo a una fila de la foto.",
         "**Tema 5.7**: aprender también de los intentos antiguos, sin tirar ninguno."]),
-    "mas_numeros": ("Un simulador, un motor que busca su sitio y una red que aprende hacen lo mismo: miran un número, lo cambian un poquito y vuelven a empezar, miles de veces. Si entiendes una sola vuelta, entiendes las tres cosas.", [
-        "**Tema 1.2**: programar tu propia caída y compararla con la de MuJoCo.",
-        "**Tema 2.2**: el control PD: elegir la rigidez y el freno para que el dedo llegue sin temblar.",
-        "**Tema 2.3**: ponerles a los motores un límite de fuerza.",
-        "**Tema 3.11**: reconocer un entrenamiento que se ha descontrolado y escribe `nan`."]),
-    "mas_textos": ("MuJoCo no se programa, se describe: un mundo es un texto. Y quien puede fabricar textos con un programa puede fabricar mundos: uno con tres cubos, o mil distintos para que la mano practique.", [
-        "**Tema 1.1**: crear un mundo propio y dejar caer un cubo.",
-        "**Tema 2.1**: recorrer el cuerpo de la mano a partir de los nombres de sus piezas.",
-        "**Tema 2.5**: 2.000 archivos con nombres que se ordenan bien.",
-        "**Temas 5.8 y 13.1**: informes con porcentajes y columnas alineadas."]),
-    "mas_listas": ("La experiencia de un robot es una lista de intentos. Lo que hace que aprenda no es tenerla, sino lo que haces con ella: ordenarla, quedarte con lo mejor, sacar un puñado al azar, olvidar lo viejo.", [
-        "**Tema 5.1**: quedarse con los mejores intentos de una tanda.",
-        "**Tema 5.7**: la memoria de experiencia, con sitio para miles de intentos.",
-        "**Tema 6.4**: una red que mira las últimas medidas, no solo la de ahora.",
-        "**Tema 10.5**: predecir varios movimientos seguidos de golpe."]),
-    "mas_diccionarios": ("Cuando un dato tiene partes, y las partes tienen partes, ponerles nombre es lo que evita el caos. Lo que ve el robot, los ajustes de un experimento y el valor de cada casilla son diccionarios.", [
-        "**Tema 5.4**: cuánto vale cada casilla de la mesa.",
-        "**Tema 5.8**: los ajustes de cada entrenamiento, guardados junto a su resultado.",
-        "**Tema 10.1**: cada instante de una demostración, con su foto, su postura y su orden.",
-        "**Tema 13.4**: contar los fallos por tipos, para saber por dónde empezar."]),
-    "mas_decidir": ("Coger una pieza no es una decisión, son muchas seguidas, y la misma medida significa cosas distintas según la fase: notar un contacto es bueno al cerrar la mano y malo al acercarla. Una máquina de estados pone orden en eso.", [
-        "**Tema 7.2**: las fases de una cogida: acercarse, cerrar, levantar.",
-        "**Tema 8.5**: coger y colocar piezas en cadena, con reglas y sin red.",
-        "**Tema 14.3**: la parada de emergencia, que gana a cualquier fase.",
-        "**Tema 16.5**: el robot que arranca, para y avisa desde el autómata de una fábrica."]),
-    "mas_bucles": ("Casi todos los entrenamientos del curso, del más pequeño al más grande, tienen la misma silueta: épocas por fuera, lotes por dentro, y en el centro predecir, comparar y corregir. Si reconoces la silueta, un programa de cien líneas se lee en un minuto.", [
-        "**Tema 3.3**: la recta que se ajusta sola.",
-        "**Tema 3.5**: el mismo bucle, con PyTorch.",
-        "**Tema 5.3**: el bucle de un intento, con su tope de pasos.",
-        "**Tema 5.6**: PPO, que es un bucle de recoger experiencia con otro de aprender dentro."]),
-    "mas_funciones": ("Un programa que entrena recibe dos funciones: la que decide y la que pone la nota. Cambiar una, sin tocar nada más, es cambiar de robot o de tarea. Por eso en aprendizaje las funciones van y vienen como si fueran números.", [
-        "**Tema 5.1**: la recompensa, la nota de cada intento.",
-        "**Tema 5.5**: la política, que será una red.",
-        "**Tema 5.10**: la mano que hace trampas porque la nota estaba mal pensada.",
-        "**Tema 8.6**: sumar una función que aprende a otra escrita con reglas."]),
-    "archivos": ("Lo que no se guarda, no ha existido. Un robot aprende durante horas, y esas horas acaban en un archivo: las fotos, las órdenes, los pesos de la red. Saber guardarlo bien es poder seguir mañana y poder demostrar lo que has hecho.", [
-        "**Tema 0.4**: guardar el trabajo, también las fotos.",
-        "**Tema 2.5**: el diario del balbuceo, 2.000 posturas con su imagen.",
-        "**Tema 3.5**: guardar la red ya entrenada.",
-        "**Tema 10.1**: un conjunto de demostraciones que cualquiera pueda cargar."]),
-    "defensas": ("En el simulador todo va bien. En el mundo real los sensores mienten, los cables se sueltan y las piezas no están donde deberían. Un buen programa no es el que nunca falla, sino el que falla de una manera segura y diciendo qué ha pasado.", [
-        "**Tema 0.4**: encontrar el fallo de tres programas rotos.",
-        "**Tema 3.5**: comprobar las formas antes de entrenar, no después.",
-        "**Tema 14.3**: que la parada corte el movimiento pase lo que pase.",
-        "**Tema 16.8**: detectar que una red ha empeorado y volver a la anterior."]),
-    "clases": ("Hasta ahora has usado objetos hechos por otros. En cuanto entrenes, fabricarás los tuyos: una red es un objeto que recuerda sus pesos; un entorno, uno que recuerda por dónde va el intento; una memoria, uno que recuerda los intentos pasados.", [
-        "**Tema 3.4**: tu primera neurona, con sus pesos dentro.",
-        "**Tema 3.5**: `class Red(nn.Module)`, la forma de todas las redes de PyTorch.",
-        "**Tema 5.3**: tu propio entorno, en el formato que usan todas las herramientas.",
-        "**Tema 14.4**: un nodo de ROS 2 también es una clase."]),
-    "programas": ("Un cuaderno es perfecto para aprender y para probar, pero un robot no lleva dentro un cuaderno: lleva programas que arrancan solos. Aquí ves el puente, y de paso, los adornos que más asustan al abrir código ajeno.", [
-        "**Tema 3.5**: `with torch.no_grad()`, para examinar a la red sin gastar tiempo ni memoria en las cuentas que solo sirven para aprender.",
-        "**Tema 5.8**: ajustes con nombre y tipo, y versiones guardadas con Git.",
-        "**Tema 6.5**: `@jax.jit`, para simular miles de manos a la vez.",
-        "**Tema 14.1**: programas que funcionan igual en otro ordenador."]),
-    "formas": ("Una postura, un diario, una foto, un lote de fotos: todo son tablas, y lo que las distingue es la forma. Quien lee las formas entiende un programa de redes aunque no conozca cada orden; quien no las mira pasa horas buscando fallos.", [
-        "**Tema 0.5**: la foto como tabla, y las primeras cuentas con ella.",
-        "**Tema 2.5**: comprobar que el balbuceo cubre todo el recorrido de cada motor.",
-        "**Tema 3.5**: normalizar los datos antes de dárselos a la red.",
-        "**Tema 6.5**: miles de manos a la vez: la misma tabla, con una dirección más."]),
-    "matrices": ("Una sola operación, multiplicar y sumar, sirve para girar un hueso, para saber en qué píxel se verá una yema y para que una neurona decida. Es la cuenta que las tarjetas gráficas hacen miles de millones de veces por segundo.", [
-        "**Tema 2.4**: de un punto del espacio a un píxel de la foto.",
-        "**Tema 3.4**: una capa de neuronas es una tabla de pesos.",
-        "**Tema 3.6**: dónde está la yema, a partir de los ángulos.",
-        "**Tema 10.4**: la atención, que compara instantes con productos escalares."]),
-    "lotes": ("Este es el momento en que la mano deja de seguir reglas y empieza a usar su experiencia: muchas fotos de sí misma, cada una con lo que estaba haciendo. Cómo se guardan, se preparan y se separan decide lo que podrá aprender.", [
-        "**Tema 2.5**: el balbuceo motor, con 2.000 posturas.",
-        "**Tema 3.5**: datos para aprender y datos para examinar.",
-        "**Tema 3.8**: de la imagen a la posición de las yemas.",
-        "**Tema 10.2**: aprender de las fotos de un experto."]),
-    "mirar_mas": ("El color solo funciona mientras haya pegatinas. Para ver de verdad hay que mirar cada punto con sus vecinos, separar una cosa de otra y saber cuál está delante. Estas ideas son las que una red descubrirá por su cuenta.", [
-        "**Tema 3.1**: descubrir cuál de las dos manos obedece, mirando qué cambia.",
-        "**Tema 3.8**: redes que aprenden sus propios filtros.",
-        "**Tema 7.6**: separar un objeto del fondo y saber cómo está girado.",
-        "**Tema 15.3**: fotos reales, con reflejos y sombras."]),
-    "mas_azar": ("Los sensores tiemblan, los pesos cambian y los robots tienen días buenos y malos. El azar no es un estorbo que haya que esconder: se imita, se mide y se usa. Y saber cuánto puede engañarte la suerte es lo que separa un resultado de una anécdota.", [
-        "**Tema 2.3**: motores con ruido y retraso.",
-        "**Tema 4.2**: limpiar los sensores sin llegar tarde.",
-        "**Tema 5.2**: explorar o aprovechar.",
-        "**Tema 6.3**: entrenar en mundos que cambian."]),
-    "mas_graficas": ("Una red no te cuenta qué le pasa: hay que mirarla. Cada una de estas gráficas contesta una pregunta distinta, y elegir la adecuada es media respuesta.", [
-        "**Tema 3.10**: qué guarda cada neurona, en un mapa de calor.",
-        "**Tema 3.11**: averiguar la avería de un entrenamiento solo por sus curvas.",
-        "**Tema 5.8**: comparar dos métodos con sus bandas.",
-        "**Tema 15.7**: el informe de desarrollo de tu robot."]),
-    "entrenar": ("Aquí se juntan casi todas las piezas del cuaderno: datos, tablas, clases, bucles y gráficas. Cuando hayas visto a esta red pequeña aprender el camino de una yema, las grandes serán lo mismo con más números.", [
-        "**Tema 3.4**: construir una neurona y una red a mano, con sus derivadas.",
-        "**Tema 3.5**: la misma red, con PyTorch.",
-        "**Tema 3.10**: abrirla y ver qué ha aprendido cada neurona.",
-        "**Tema 5.5**: una red que en lugar de predecir decide."]),
-    "entorno": ("Aprender a actuar es distinto de aprender a predecir: lo que haces ahora cambia lo que verás después. Un entorno encierra ese ir y venir en dos órdenes, y gracias a eso cualquier algoritmo puede practicar en cualquier mundo.", [
-        "**Tema 5.3**: empujar un cubo decidiendo a cada paso.",
-        "**Tema 5.6**: PPO practicando en tu entorno sin saber qué hay dentro.",
-        "**Tema 7.7**: una red que lo sabe todo enseña a otra que solo ve y toca.",
-        "**Tema 15.4**: la misma forma, con el robot real."]),
-    "experimentos": ("El error más caro no es un programa que falla, sino una conclusión equivocada de un programa que funciona. Este apartado es una vacuna: verás a las dos primeras pruebas decir lo contrario de la verdad.", [
-        "**Tema 5.8**: comparar dos entrenamientos sin engañarse.",
-        "**Tema 5.9**: ¿descubre más la mano curiosa que la que prueba al azar?",
-        "**Tema 13.3**: reglas, imitación o refuerzo, decidido con datos.",
-        "**Tema 16.8**: saber si la versión nueva es mejor antes de ponerla a trabajar."]),
-    "mensajes": ("Un robot real no es un programa, son muchos a la vez, y ninguno conoce a todos los demás. Se avisan. Así se puede cambiar la cámara sin tocar el control, o añadir un vigilante sin que nadie se entere.", [
-        "**Tema 14.4**: ROS 2, el sistema de mensajes de los robots.",
-        "**Tema 14.5**: controlar 1.000 veces por segundo, sin retrasos.",
-        "**Tema 14.8**: cámara, tacto y motores con el mismo reloj.",
-        "**Tema 16.5**: hablar con las máquinas de la fábrica."]),
-    "mas_mujoco": ("El simulador lo sabe todo de su mundo: qué toca a qué, con cuánta fuerza, cuánto pesa cada pieza. Un robot real no tiene esa suerte. Por eso el curso lo usa de dos maneras: como mundo donde practicar y como solucionario, para comprobar si lo que la mano deduce con sus sentidos es verdad.", [
-        "**Tema 2.1**: recorrer las piezas, las articulaciones y los motores de la mano.",
-        "**Tema 3.7**: el jacobiano, para llevar la yema a un punto.",
-        "**Tema 4.1**: medir contactos y fuerzas en las yemas.",
-        "**Tema 6.3**: cambiar los pesos y los roces en cada intento."]),
-    "pytorch": ("PyTorch será tu herramienta de cada día desde la etapa 3, y la mayor parte ya la conoces: son tablas. Lo que añade es que se acuerda de cada cuenta para poder repartir la culpa del error, y que sabe usar una tarjeta gráfica.", [
-        "**Tema 3.5**: la red que predice dónde estará la yema.",
-        "**Tema 3.8**: la que aprende a verse en una foto.",
-        "**Tema 5.5**: la que decide.",
-        "**Tema 10.5**: la que imita movimientos enteros."]),
-    "piezas_sueltas": ("Un idioma no se acaba nunca, pero sus palabras raras son pocas y se repiten. Estas siete son las que más verás en el resto del curso. La última, además, es una idea enorme: decirle al ordenador qué es equivocarse y dejar que busque él.", [
-        "**Tema 3.9**: descubrir qué le han cambiado a un dedo, ajustando un modelo a lo medido.",
-        "**Tema 8.5**: las fases de un programa de reglas, con nombre.",
-        "**Tema 11.5**: decidir en qué orden se montan las piezas.",
-        "**Tema 13.4**: contar los fallos por tipos."]),
-}
-
-# En la segunda vuelta (parte 5): antes de qué tema conviene leer cada apartado
-CUANDO = {
-    "mas_numeros": "de la etapa 1; el trozo «Distancias y ángulos», antes del tema 0.4", "mas_textos": "del tema 0.4", "mas_listas": "de la etapa 2",
-    "mas_diccionarios": "de la etapa 5", "mas_decidir": "de la etapa 5", "mas_bucles": "de la etapa 3",
-    "mas_funciones": "de la etapa 3", "archivos": "del tema 0.4", "defensas": "del tema 0.4",
-    "clases": "de la etapa 3", "programas": "de la etapa 3, desde el principio hasta el ejercicio. Lo demás, antes del tema 5.6, donde leerás un programa entero escrito por otros", "formas": "del tema 0.5",
-    "matrices": "de la etapa 2", "lotes": "de la etapa 2", "mirar_mas": "de la etapa 3",
-    "mas_azar": "de la etapa 2", "mas_graficas": "del tema 0.5", "entrenar": "de la etapa 3",
-    "entorno": "de la etapa 5", "experimentos": "de la etapa 5", "mensajes": "de la etapa 14",
-    "mas_mujoco": "de la etapa 2", "pytorch": "del tema 3.5", "piezas_sueltas": "de la etapa 5; la última pieza, «Busca tú los números», antes del tema 3.9",
-}
-
-# Dónde sigue cada herramienta de la primera vuelta
-SIGUE = {
-    "numeros": ["mas_numeros"], "variables": ["mas_numeros"], "textos": ["mas_textos"],
-    "tipos": ["lotes"], "listas": ["mas_listas"], "repartir": ["mas_listas"],
-    "diccionarios": ["mas_diccionarios"], "preguntas": ["mas_decidir"], "decidir": ["mas_decidir"],
-    "bucles": ["mas_bucles"], "patrones": ["mas_bucles", "mas_listas"], "enlinea": ["mas_listas"],
-    "anidados": ["mirar_mas"], "funciones": ["mas_funciones", "piezas_sueltas"], "equipo": ["mas_funciones", "mensajes"],
-    "aprender": ["mas_bucles", "entrenar"], "errores": ["defensas"], "bibliotecas": ["programas"],
-    "objetos": ["clases"], "numpy": ["formas", "matrices"], "foto": ["lotes"], "mascaras": ["mirar_mas"],
-    "azar": ["mas_azar", "experimentos"], "graficas": ["mas_graficas"], "bloque_c": ["mas_mujoco"], "bloque_d": ["matrices"], "bloque_e": ["mas_mujoco"],
-    "bloque_f": ["mirar_mas"], "proyecto": ["entorno"],
 }

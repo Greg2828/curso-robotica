@@ -141,9 +141,9 @@ for postura in notas:
         mejor = postura
         mejor_nota = notas[postura]
 print("Me quedo con la postura", mejor)'''), md('''
-Dos cajas **recuerdan lo mejor visto hasta ahora**. La A gana porque es la primera; la B la supera y ocupa su sitio; la C y la D no llegan, y el `if` se las salta. `mejor_nota` empieza en −1, menos que cualquier nota de las de aquí, para que la primera gane seguro.
+Dos cajas **recuerdan lo mejor visto hasta ahora**. La A gana porque es la primera; la B la supera y ocupa su sitio; la C y la D no llegan, y el `if` se las salta. `mejor_nota` empieza en −1 para que la primera gane seguro.
 
-Si lo que buscas es lo **más pequeño**, como el menor error, se le da la vuelta: se empieza con un número enorme y se pregunta con `<`. Este patrón saldrá muchísimo, y en la parte 4 la mano lo usará para buscar una postura.
+Si lo que buscas es lo **más pequeño**, como el menor error, se le da la vuelta: se empieza con un número enorme y se pregunta con `<`. Este patrón saldrá muchísimo, y en el proyecto del apartado §proyecto la mano lo usará para buscar una postura.
 
 ### ⚠️ El fallo típico: preparar la caja dentro del bucle
 
@@ -180,7 +180,7 @@ while angulo < 60:
 print("Con", ordenes, "órdenes llego a", angulo)'''), md('''
 La pregunta se hace **antes** de cada vuelta. Con 50 todavía es verdadera, así que da una vuelta más y se pasa a 75.
 
-**Cuidado:** si dentro del `while` nada cambia la respuesta, no termina nunca. Lo notarás porque la celda no acaba nunca: en VS Code, los segundos de debajo siguen corriendo; en Jupyter, se queda el asterisco `[*]`. Párala con el botón ■. En el curso usaremos casi siempre `for`.
+**Cuidado:** si dentro del `while` nada cambia la respuesta, no termina nunca. Lo notarás porque la celda se queda con el asterisco `[*]`. Párala con el botón ■. En el curso usaremos casi siempre `for`.
 
 > **Para recordar:** prepara la caja antes, ponla al día dentro y úsala después. Sumar, contar, llenar y quedarse con lo mejor: casi todo es uno de los cuatro.
 '''), *turno('''
@@ -192,7 +192,7 @@ comprueba(vistas, 3)''', ['''for punto in puntos:
     if punto is not None:
         vistas = vistas + 1'''],
     "Es el patrón de contar. La pregunta es «¿hay dato?».",
-    "También vale `if punto:`. Si sale 5, el `if` no está haciendo nada. Si sigue saliendo 0 con el bucle ya escrito, mira si `vistas = 0` ha acabado dentro: cada vuelta borraría la cuenta."), *turno('''
+    "También vale `if punto:`. Si sale 5, el `if` no está haciendo nada; si sale 1, `vistas = 0` ha acabado dentro del bucle."), *turno('''
 Busca la orden con el **menor** error. Falta lo de dentro del bucle: un `if` con dos líneas debajo.
 ''', '''errores = {0: 1.5, 30: 1.4, 60: 0.9, 90: 0.2}     # orden: error, en grados
 mejor = None
@@ -203,7 +203,7 @@ comprueba(mejor, 90)''', ['''    if errores[orden] < menor_error:
         mejor = orden
         menor_error = errores[orden]'''],
     "Es el patrón del adelanto, con `<` en lugar de `>`. Hay que guardar las dos cosas: cuál es y cuánto vale su error.",
-    "Si olvidas actualizar `menor_error`, todos ganan a 1000 y te quedas con el último. Aquí el último es justo el bueno, así que el corrector no lo notaría. Para asegurarte, cambia el 0.2 por un 5 y, en la última línea, el 90 por un 60: ahora la orden buena es 60."), md('''
+    "Si olvidas actualizar `menor_error`, todos ganan a 1000 y te quedas con el último. Aquí el último es justo el bueno, así que el corrector no lo notaría. Cambia el 0.2 por un 5: entonces tiene que salir 60."), md('''
 ## §enlinea. Un bucle en una sola línea
 
 Llenar una lista con un bucle es tan habitual que Python tiene una forma corta. Los programadores la llaman *list comprehension*; aquí, **lista en una línea**. Estas dos maneras hacen exactamente lo mismo:
@@ -390,13 +390,13 @@ La última línea no saluda: escribe algo como `<function saludo_corto at 0x…>
 ### `print` no es `return`
 
 Es la confusión más común con las funciones. `print` **enseña** un dato en pantalla. `return` lo **entrega** a quien ha llamado, para que lo guarde o siga haciendo cuentas. **Adivina antes de ejecutar:** ¿qué guardará cada caja?
-'''), code('''def doble_que_muestra(x):
+'''), code('''def doble_que_enseña(x):
     print(x * 2)
 
 def doble_que_entrega(x):
     return x * 2
 
-a = doble_que_muestra(10)
+a = doble_que_enseña(10)
 b = doble_que_entrega(10)
 print("a guarda", a)
 print("b guarda", b)'''), md('''
@@ -495,8 +495,8 @@ Separadas por comas en el `return`. Al recogerlas, se reparten en varias cajas. 
     mayor = max(diferencias)
     return mayor, diferencias.index(mayor)
 
-error, donde = peor([0.9, 0.2, 7.8, 0.1])
-print("El peor es", error, "en la posición", donde)'''), md('''
+cuanto, donde = peor([0.9, 0.2, 7.8, 0.1])
+print("El peor es", cuanto, "en la posición", donde)'''), md('''
 ### 3. Una función que llama a otra
 
 Una función puede usar otras dentro, y cada una se ocupa de una cosa. A cámara lenta verás dos niveles de flechas: cada llamada entra un escalón y, al terminar, vuelve al anterior.
@@ -529,7 +529,7 @@ Dentro de `aplicar`, la caja `receta` guarda una función, y `receta(n)` la ejec
 
 ### Ya puedes leer el corrector
 
-`comprueba`, el corrector de los ejercicios, es una función normal, y ya conoces casi todas sus piezas; las dos nuevas están en la tabla de abajo. Este es su código de verdad:
+`comprueba`, el corrector de los ejercicios, es una función normal, y ya conoces todas sus piezas. Este es su código de verdad:
 
 ```python
 CODIGO_DE_COMPRUEBA
@@ -538,7 +538,6 @@ CODIGO_DE_COMPRUEBA
 | Línea | Qué hace |
 |---|---|
 | `def comprueba(tuyo, esperado):` | Recibe tu respuesta y la correcta |
-| `if hasattr(tuyo, "tolist"):` | ¿Es una tabla de NumPy (apartado §numpy)? Entonces la convierte en una lista normal. `hasattr` pregunta si un dato tiene algo con ese nombre |
 | `if tuyo is ...:` | ¿Siguen ahí los tres puntos? |
 | `elif tuyo == esperado:` | ¿Son iguales? |
 | `elif tuyo is None:` | ¿No ha salido nada? |
@@ -604,8 +603,8 @@ k = k - 0.0002 * error * filas
 | Observación | Predice `k × filas` | `error` = predicho − real | `k` corregido |
 |---|---|---|---|
 | (10; 3,4) | 0 × 10 = 0 | 0 − 3,4 = −3,4 | 0 + 0,0002 × 3,4 × 10 = **0,0068** |
-| (20; 6,8) | 0,0068 × 20 = 0,136 | −6,664 | 0,0068 + 0,0002 × 6,664 × 20 = **0,033456** |
-| (40; 13,6) | 0,033456 × 40 = 1,338 | −12,262 | 0,033456 + 0,0002 × 12,262 × 40 = **0,1316** |
+| (20; 6,8) | 0,0068 × 20 = 0,136 | −6,664 | 0,0068 + 0,0002 × 6,664 × 20 = **0,0335** |
+| (40; 13,6) | 0,0335 × 40 = 1,338 | −12,262 | 0,0335 + 0,0002 × 12,262 × 40 = **0,1316** |
 
 - El error sale **negativo**: la mano se queda corta. Restar un número negativo es sumar, así que `k` **sube**. Si se pasara de largo, el error sería positivo y `k` bajaría. La cuenta corrige sola en el sentido bueno.
 - Se multiplica por `filas` porque, cuanto más se ha movido la yema en esa observación, más responsable es `k` del error. En el tema 3.3 verás de dónde sale exactamente.
@@ -642,7 +641,7 @@ Una red neuronal aprende exactamente así. La diferencia es que no tiene un solo
 
 ### ⚠️ Rómpelo
 
-Cambia `0.0002` por `0.005` y vuelve a ejecutar. El paso es tan grande que las correcciones se pasan de largo: cada vuelta acaba más lejos que la anterior y `k` se descontrola. Es una de las averías que aprenderás a reconocer en el tema 3.11. Después **déjalo otra vez en `0.0002`** y ejecuta: lo que sigue usa esos resultados.
+Cambia `0.0002` por `0.005` y vuelve a ejecutar. El paso es tan grande que cada corrección se pasa de largo, la siguiente se pasa todavía más y `k` se descontrola. Es una de las averías que aprenderás a reconocer en el tema 3.11. Después **déjalo otra vez en `0.0002`** y ejecuta: lo que sigue usa esos resultados.
 
 > **Para recordar:** aprender = predecir, medir el error y corregir un poquito, muchas veces. El tamaño del paso importa: demasiado pequeño, no llegas; demasiado grande, te descontrolas.
 '''), *turno('''
@@ -704,7 +703,7 @@ En estos dos, Python **ni siquiera empieza** a ejecutar la celda. En lugar de la
 '''), code('''if 5 > 3
     print("sí")''', falla=True), code('''for dedo in ["indice", "pulgar"]:
 print(dedo)''', falla=True), md('''
-En el primero faltan los dos puntos: `expected ':'`. En el segundo falta el sangrado: `expected an indented block`. Si te dejas un paréntesis sin cerrar, el mensaje es `'(' was never closed`, «este paréntesis no se ha cerrado nunca». Si son unas comillas, `unterminated string literal`, «texto sin terminar».
+En el primero faltan los dos puntos: `expected ':'`. En el segundo falta el sangrado: `expected an indented block`. Si la línea señalada parece correcta, mira la anterior: a menudo falta allí un paréntesis o unas comillas sin cerrar.
 
 ### ⚠️ `ModuleNotFoundError`: falta una biblioteca
 '''), code('''import biblioteca_que_no_existe''', falla=True), md('''
@@ -839,7 +838,7 @@ print(recorrido([None, None]))'''), md('''
 
 > **Para recordar:** primero con palabras y a mano; después, por partes. No sigas hasta que la parte anterior funcione.
 '''), *turno('''
-Ahora tú, con todo lo de la parte 1. Escribe `informe(ordenes, medidas)`, que recibe dos listas igual de largas y devuelve **dos cosas**: la media de los errores, redondeada a 2 decimales, y la **orden** que tuvo el error más grande. El error es la diferencia sin signo entre la orden y la medida.
+Ahora tú, con todo lo aprendido hasta aquí. Escribe `informe(ordenes, medidas)`, que recibe dos listas igual de largas y devuelve **dos cosas**: la media de los errores, redondeada a 2 decimales, y la **orden** que tuvo el error más grande. El error es la diferencia sin signo entre la orden y la medida.
 
 Con las medidas de abajo, los errores son 1.5, 1.4, 0.9 y 0.2: su media es 1.0, y el mayor es el de la orden 0.
 ''', '''def informe(ordenes, medidas):
@@ -851,8 +850,8 @@ comprueba(informe([10, 20], [10, 25]), (2.5, 20))''', ['''    errores = [abs(ord
     peor = errores.index(max(errores))
     return media, ordenes[peor]'''],
     "Tres partes. Primero, la lista `errores`, recorriendo las posiciones. Después, la media con `sum` y `len`. Y al final, la posición del mayor con `errores.index(max(errores))`, que sirve para sacar la orden.",
-    "Si te ha costado, es normal: es el ejercicio más difícil de la parte 1. Escríbela otra vez mañana, sin mirar."), md('''
-**Fin de la parte 1.** Ya conoces el idioma. Lo que queda es conocer las herramientas que otros han escrito con él.
+    "Si te ha costado, es normal: es el ejercicio más difícil hasta ahora. Escríbela otra vez mañana, sin mirar."), md('''
+**Ya conoces el idioma.** Lo que queda es conocer las herramientas que otros han escrito con él.
 ''')]
 
 for celda in CELDAS:

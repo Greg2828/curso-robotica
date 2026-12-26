@@ -1,153 +1,14 @@
-"""Genera los cuadernos P0.2 y C0.2.
-Uso, desde la carpeta del curso:  python etapa-0/0.2/generar_cuadernos.py etapa-0/0.2"""
-import json, sys
-OUT = sys.argv[1]
+"""Genera los cuadernos P0.2 y C0.2. Uso, desde la carpeta del curso y con el entorno activado:
 
-TALLER = '''#@title 1. Preparar el taller  { display-mode: "form" }
-# --- A. Traer las herramientas ---
-!pip install -q --disable-pip-version-check mujoco==4.2.0 mediapy==1.2.7
-!test -d menagerie || git clone -q --filter=blob:none --sparse https://github.com/google-deepmind/mujoco_menagerie menagerie 2>/dev/null
-!cd menagerie && git sparse-checkout set leap_hand 2>/dev/null && git checkout -q 0b8773ab17a2472e819ac366cd9f73d4df352435 2>/dev/null
+    python etapa-0/0.2/generar_cuadernos.py --entregar           los ejecuta resueltos, comprueba y escribe
+    python etapa-0/0.2/generar_cuadernos.py --entregar P0.2      solo uno
+    python etapa-0/0.2/generar_cuadernos.py --huecos             comprueba que sin resolver no dan errores"""
+import sys
+from pathlib import Path
 
-# --- B. Abrir las herramientas ---
-import os
-os.environ["MUJOCO_GL"] = "egl"
-import time
-import mujoco
-import mediapy
-import numpy as np
-import matplotlib.pyplot as plt
-
-# --- C. Construir la mano y pegar una pegatina de color en cada yema ---
-modelo = mujoco.MjModel.from_xml_path("menagerie/leap_hand/scene_right.xml")
-datos = mujoco.MjData(modelo)
-modelo.mat("black").rgba = [0.45, 0.50, 0.58, 1]
-COLORES = {"indice": [1.0, 0.05, 0.05], "corazon": [0.05, 0.9, 0.05],
-           "anular": [0.9, 0.05, 0.9], "pulgar": [1.0, 0.85, 0.0]}
-YEMAS = {"indice": "if_tip", "corazon": "mf_tip", "anular": "rf_tip", "pulgar": "th_tip"}
-for dedo in YEMAS:
-    modelo.geom(YEMAS[dedo]).matid = -1
-    modelo.geom(YEMAS[dedo]).rgba = COLORES[dedo] + [1]
-
-# --- D. Colocar el ojo de la mano: la cámara ---
-fotografo = mujoco.Renderer(modelo, height=360, width=480)
-fotografo.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = False
-fotografo.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = False
-camara = mujoco.MjvCamera()
-camara.lookat = [-0.03, -0.03, 0.12]
-camara.distance = 0.42
-camara.azimuth = 160
-camara.elevation = -35
-
-# --- E. Poner nombre a los motores ---
-MOTORES = {"indice": "if_mcp", "corazon": "mf_mcp", "anular": "rf_mcp", "pulgar": "th_mcp"}
-TOPES = {"indice": 90, "corazon": 90, "anular": 90, "pulgar": 75}
-PASOS_POR_FOTO = 20
-
-def con_coma(numero, decimales=1):
-    texto = f"{numero:.{decimales}f}"
-    if float(texto) == 0:
-        texto = f"{0:.{decimales}f}"
-    return texto.replace(".", ",")
-
-def foto():
-    fotografo.update_scene(datos, camara)
-    return fotografo.render()
-
-def angulo_real(dedo):
-    return float(np.degrees(datos.joint(MOTORES[dedo]).qpos[0]))
-
-def ordenar(dedo, angulo):
-    datos.actuator(MOTORES[dedo] + "_act").ctrl[0] = np.radians(angulo)
-
-def dejar_pasar(segundos):
-    fotos = []
-    for _ in range(round(segundos * 25)):
-        mujoco.mj_step(modelo, datos, nstep=PASOS_POR_FOTO)
-        fotos.append(foto())
-    return fotos
-
-# --- F. Lo que ve el ojo: buscar cada yema por su color ---
-def es_del_color(imagen, dedo):
-    rojo = imagen[:, :, 0].astype(int)
-    verde = imagen[:, :, 1].astype(int)
-    azul = imagen[:, :, 2].astype(int)
-    if dedo == "indice":
-        return (rojo > 100) & (verde * 3 < rojo) & (azul * 3 < rojo)
-    if dedo == "corazon":
-        return (verde > 100) & (rojo * 2 < verde) & (azul * 2 < verde)
-    if dedo == "anular":
-        return (rojo > 100) & (azul * 3 > rojo * 2) & (verde * 3 < rojo)
-    return (rojo > 100) & (verde * 3 > rojo * 2) & (azul * 3 < rojo)
-
-def buscar_yema(imagen, dedo):
-    filas, columnas = np.nonzero(es_del_color(imagen, dedo))
-    if len(filas) < 5:
-        return None
-    return [round(float(columnas.mean())), round(float(filas.mean()))]
-
-def marcar(imagen, dedos):
-    copia = imagen.copy()
-    for dedo in dedos:
-        punto = buscar_yema(imagen, dedo)
-        if punto:
-            c, f = punto
-            copia[max(f - 1, 0):f + 2, max(c - 14, 0):c + 15] = 255
-            copia[max(f - 14, 0):f + 15, max(c - 1, 0):c + 2] = 255
-    return copia
-
-def lupa(imagen, punto, lado=8, aumento=20):
-    c, f = punto
-    trozo = imagen[f - lado:f + lado, c - lado:c + lado]
-    grande = np.repeat(np.repeat(trozo, aumento, axis=0), aumento, axis=1).copy()
-    grande[::aumento, :] = 30
-    grande[:, ::aumento] = 30
-    return grande
-
-# --- G. Los 16 motores, en el orden en que los cuenta MuJoCo ---
-TECNICOS = [modelo.actuator(i).name.replace("_act", "") for i in range(modelo.nu)]
-NOMBRES = ["índice nudillo", "índice lado", "índice medio", "índice punta",
-           "corazón nudillo", "corazón lado", "corazón medio", "corazón punta",
-           "anular nudillo", "anular lado", "anular medio", "anular punta",
-           "pulgar base", "pulgar giro", "pulgar nudillo", "pulgar punta"]
-MINIMOS = [round(float(np.degrees(modelo.actuator_ctrlrange[i][0])), 1) for i in range(modelo.nu)]
-MAXIMOS = [round(float(np.degrees(modelo.actuator_ctrlrange[i][1])), 1) for i in range(modelo.nu)]
-MARGEN = 3
-
-def revisar(postura):
-    if type(postura) != list:
-        return "Una postura tiene que ser una lista, escrita entre corchetes [ ]."
-    if len(postura) != 16:
-        return "La postura tiene " + str(len(postura)) + " números y hacen falta 16, uno por motor."
-    for i in range(16):
-        if type(postura[i]) not in (int, float):
-            return "En la posición " + str(i) + " hay algo que no es un número: " + repr(postura[i])
-        if postura[i] < MINIMOS[i] or postura[i] > MAXIMOS[i]:
-            return ("En la posición " + str(i) + " (" + NOMBRES[i] + ") pides " + con_coma(postura[i]) +
-                    " grados, y ese motor solo admite de " + con_coma(MINIMOS[i]) + " a " + con_coma(MAXIMOS[i]) + ".")
-    return ""
-
-def mandar(postura):
-    for i in range(16):
-        datos.ctrl[i] = np.radians(postura[i])
-
-def sensores():
-    return [float(np.degrees(datos.joint(TECNICOS[i]).qpos[0])) for i in range(16)]
-
-def peor_diferencia(postura):
-    medido = sensores()
-    diferencias = [abs(medido[i] - postura[i]) for i in range(16)]
-    peor = max(diferencias)
-    return peor, diferencias.index(peor)
-
-def llegada(postura, desde):
-    mujoco.mj_resetData(modelo, datos)
-    mandar(desde)
-    mujoco.mj_step(modelo, datos, nstep=1000)
-    mandar(postura)
-    mujoco.mj_step(modelo, datos, nstep=1000)
-    return peor_diferencia(postura)
-'''
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parents[1] / "herramientas"))
+from cuaderno import CORRECTOR, DIECISEIS, TALLER, code, con_huecos, md, recuerda, terminar, turno  # noqa: E402
 
 P_EXTRA = '''
 # --- H. Las órdenes que vas a usar ---
@@ -169,6 +30,11 @@ def mover(dedo, angulo):
     mediapy.show_video(fotos, fps=25)
     print("Orden que has escrito:    ", con_coma(angulo), "grados")
     print("Ángulo que mide el sensor:", con_coma(angulo_real(dedo)), "grados")
+    punto = buscar_yema(fotos[-1], dedo)
+    if punto:
+        print("La cámara ve la yema en:   columna", punto[0], "y fila", punto[1])
+    else:
+        print("La cámara no ve la yema: algo la tapa")
 
 def mostrar_motores():
     print("posición | motor            | admite, en grados")
@@ -286,28 +152,6 @@ print("Taller listo. La mano tiene", modelo.nu, "motores, una pegatina de color 
 '''
 
 
-def md(s):
-    return dict(cell_type='markdown', metadata={}, source=s.strip('\n').splitlines(True))
-
-
-def code(s, form=False, falla=False):
-    meta = {}
-    if form:
-        meta['cellView'] = 'form'
-    if falla:
-        meta['tags'] = ['raises-exception']
-    return dict(cell_type='code', metadata=meta, execution_count=None, outputs=[], source=s.strip('\n').splitlines(True))
-
-
-def save(name, cells):
-    for i, c in enumerate(cells):
-        c['id'] = f'c{i:02d}'
-    nb = dict(cells=cells, metadata=dict(colab=dict(name=name, provenance=[], toc_visible=True),
-                                         kernelspec=dict(name='python3', display_name='Python 3'),
-                                         language_info=dict(name='python')), nbformat=4, nbformat_minor=5)
-    json.dump(nb, open(f'{OUT}/{name}', 'w'), ensure_ascii=False, indent=1)
-
-
 # ============================================================ P0.2
 P = [md('''
 # P0.2 · Posturas con nombre, y la mano que se reconoce
@@ -324,14 +168,16 @@ Al terminar este cuaderno:
 2. Habrás visto que **una foto también es una lista de números**, igual que una postura.
 3. La mano **reconocerá en qué postura está con solo mirarse**, comparando lo que ve con fotos que recuerda. Es su primer paso para conocerse a sí misma.
 
-Para eso aprenderás las dos primeras herramientas de cualquier programador:
+Para eso usarás las dos primeras herramientas de cualquier programador. La primera ya la conoces de Py0.1; aquí la verás mover la mano:
 
 | Herramienta | Qué es | Para qué la usamos hoy |
 |---|---|---|
 | **Variable** | Un dato guardado con un nombre | Guardar un ángulo, un dedo o una postura entera |
 | **Lista** | Muchos datos en fila bajo un solo nombre | Una postura son 16 números en fila; una foto, miles |
 
-Calcula alrededor de hora y media. Puedes parar al final de cualquier apartado y seguir otro día, ejecutando antes la celda 1.
+Hay cuatro «✏ Tu turno»: ejercicios cortos con corrector, una pista y la solución escondidas. Donde veas **tres puntos** `...`, van tus palabras. Inténtalo de verdad antes de abrir la solución: ese rato de buscar es cuando más se aprende.
+
+Calcula alrededor de dos horas, mejor en dos ratos. Un buen sitio para partirlo es el final del apartado 5. Para seguir otro día, ejecuta las celdas desde el principio: en VS Code, clic en la celda donde te quedaste y «Ejecutar celdas anteriores» (*Execute Above Cells*).
 
 ## Antes de empezar
 
@@ -340,13 +186,17 @@ Funciona igual que P0.1: pulsa ▶ en cada celda, de arriba abajo y sin saltarte
 Los vídeos y cifras que ya aparecen son de una ejecución de prueba. Al pulsar ▶ se sustituyen por los tuyos.
 
 Algunas celdas **fallan a propósito**, para que veas qué aspecto tiene un error y qué te está diciendo. Están avisadas con ⚠️. Un error en rojo no rompe nada: el ordenador solo dice que no ha entendido.
-'''), md('''
+'''), recuerda([
+    ("En Py0.1 guardaste datos en cajas. ¿Qué hace exactamente `angulo = angulo + 10`?", "Calcula primero la derecha, lo que hay en la caja más 10, y guarda el resultado en la misma caja. Lo de antes se pierde."),
+    ("¿Qué ve la cámara: grados o colores en sitios?", "Colores en sitios. La yema del índice es una mancha roja en una columna y una fila."),
+    ("La mano practicó con órdenes de 15 a 60 grados. ¿Por qué falló al pedirle la fila 75?", "Porque nunca se había acercado a ella. Lo aprendido solo es de fiar cerca de lo practicado."),
+]), md('''
 ## 1. Preparar el taller
 
 Como en P0.1: trae el simulador y la mano, pega las pegatinas de color en las yemas y coloca la cámara en el mismo sitio de siempre. Además trae órdenes nuevas para mover los 16 motores a la vez y para que la mano compare fotos. Están explicadas en el apartado 12.
 
 Ha terminado cuando leas «Taller listo».
-'''), code(TALLER + P_EXTRA, True), md('''
+'''), code(TALLER + DIECISEIS + CORRECTOR + P_EXTRA, True), md('''
 ## 2. Ver el resultado
 
 Pulsa ▶. La mano pasa por cuatro posturas seguidas: puño, señalar, victoria y abanico. Debajo aparece, para cada una, cuánto se ha alejado el motor que peor lo ha hecho.
@@ -425,7 +275,13 @@ El segundo error típico es pedir una caja que no existe:
 - Que el nombre diga qué guarda. `angulo_indice` se entiende dentro de un mes; `x` no.
 
 > **Para recordar:** una variable es una caja con etiqueta. `=` guarda. Los decimales van con punto. El texto va entre comillas.
-'''), md('''
+'''), *turno('''
+La caja `giro` tiene 35. Súmale 20 **usando la propia caja**, sin escribir tú el resultado.
+''', '''giro = 35
+giro = ...
+comprueba(giro, 55)''', ['''giro = giro + 20'''],
+    "Es como `angulo = angulo - 20`, pero sumando.",
+    "Si has escrito `giro = 55` también sale bien, pero dejaría de valer en cuanto el 35 cambiara. Para ver el resultado en la mano, escribe debajo `mover(\"anular\", giro)`."), md('''
 ## 4. Listas: muchos datos en fila
 
 Una variable guarda un dato. Para una postura hacen falta 16. Se podrían crear 16 cajas sueltas, pero sería muy incómodo. Para eso existen las **listas**: un estante con huecos numerados, todo bajo un solo nombre.
@@ -460,7 +316,13 @@ Un truco útil: las posiciones **negativas** cuentan desde el final. `-1` es el 
 Un dato sacado de una lista se usa como cualquier otro. Aquí la lista dice qué dedo mover:
 '''), code('mover(dedos[1], 50)'), md('''
 > **Para recordar:** una lista va entre corchetes. `len` cuenta sus datos. La primera posición es la 0, y la última, la longitud menos uno.
-'''), md('''
+'''), *turno('''
+Esta lista guarda las filas donde la cámara vio la yema en P0.1, con el dedo a 0, 30, 60 y 90 grados. Saca de ella la fila que corresponde a **60 grados**.
+''', '''filas = [284, 205, 115, 61]
+fila_con_60 = ...
+comprueba(fila_con_60, 115)''', ['''fila_con_60 = filas[2]'''],
+    "Cuenta los huecos empezando por 0: el de 0 grados, el de 30, el de 60…",
+    "Es el tercer dato, así que está en la posición 2. Si te ha salido 61, has contado desde 1."), md('''
 ## 5. Los 16 motores
 
 Ya puedes leer la lista más importante del curso. Cada dedo tiene cuatro motores, y MuJoCo los cuenta siempre en el mismo orden: primero los cuatro del índice, después los del corazón, los del anular y, al final, los del pulgar.
@@ -505,7 +367,7 @@ La mano ya estaba casi así, así que apenas se mueve. Lo único que cambia es q
 poner(puno)'''), md('''
 Para ver motor por motor qué se pidió y qué marca cada sensor, usa `comparar`. No hace vídeo, así que es instantánea:
 '''), code('comparar(puno)'), md('''
-La columna **diferencia** es sensor menos orden. Un número negativo significa que el motor se ha quedado corto; uno positivo, que se ha pasado. Todo está a menos de un grado.
+La columna **diferencia** es sensor menos orden. Aquí, con órdenes positivas, un número negativo significa que el motor se ha quedado corto, y uno positivo, que se ha pasado. Todo está a menos de un grado.
 
 ¿Y si mandas una postura mal escrita? `poner` la revisa antes de mover nada. Esta tiene un número de menos:
 '''), code('''incompleta = [90, 0, 80, 50,   90, 0, 80, 50,   90, 0, 80, 50,   10, 80, 40]
@@ -542,7 +404,16 @@ Lo que se toque por un nombre se ve por el otro. Con cajas sueltas de números e
 > Para crear una postura a partir de otra, usa siempre `.copy()`.
 
 El punto de `puno.copy()` significa «la acción `copy` de la lista `puno`». Las listas traen sus propias acciones, y esta es la primera que usas.
-'''), md('''
+'''), *turno('''
+Haz que la mano señale con **dos** dedos. Parte de `senalar`, que ya tiene el índice estirado, y estira también el corazón: su nudillo, su medio y su punta tienen que quedar a 0. Necesitas tres líneas; escríbelas en lugar de los tres puntos.
+''', '''dos_dedos = senalar.copy()
+...
+comprueba(dos_dedos, [0, 0, 0, 0,   0, 0, 0, 0,   90, 0, 80, 50,   10, 80, 40, 40])
+poner(dos_dedos)''', ['''dos_dedos[4] = 0
+dos_dedos[6] = 0
+dos_dedos[7] = 0'''],
+    "Busca en la tabla del apartado 5 las posiciones de «corazón nudillo», «corazón medio» y «corazón punta».",
+    "Los cuatro motores del corazón ocupan las posiciones 4 a 7. El 5, «lado», ya estaba a 0."), md('''
 ## 7. Números negativos: hacia un lado o hacia el otro
 
 El motor **lado** es el que mejor enseña para qué sirve el signo menos. Con 0, el dedo va recto. Con un número positivo se aparta del pulgar; con uno negativo, se acerca a él. El signo dice **hacia qué lado**, y el número, **cuánto**.
@@ -557,6 +428,8 @@ Con el nudillo pasa lo mismo, en otra dirección. Un número negativo dobla el d
 '''), code('''hacia_atras = abierta.copy()
 hacia_atras[0] = -15
 comparar(hacia_atras)'''), md('''
+Mira la primera fila: la orden es −15,0 y el sensor marca −16,3. La diferencia es negativa, −1,3, pero esta vez el dedo **se ha pasado**. El signo no dice «corto» ni «largo»: dice hacia qué lado del número pedido ha quedado, y aquí es más hacia el suelo.
+
 Y el signo de la victoria: índice y corazón estirados y separados, uno hacia cada lado, y el anular y el pulgar recogidos.
 '''), code('''victoria = [0, -15, 0, 0,    # índice estirado, hacia el pulgar
             0, 15, 0, 0,     # corazón estirado, hacia el otro lado
@@ -608,6 +481,13 @@ Cada píxel son **tres números**: cuánto rojo, cuánto verde y cuánto azul ti
 Fíjate en el orden de los números entre corchetes: **primero la fila, después la columna**. Es el orden de la tabla: primero eliges la fila del estante y después el hueco dentro de esa fila.
 
 Pero cuando la cámara dice dónde está una yema, como en P0.1, da primero la columna y después la fila, igual que en las gráficas se da primero la distancia horizontal y después la vertical. Son dos costumbres distintas que conviven en todos los programas de imagen del mundo, y confundirlas es un error clásico, también entre profesionales. Si alguna vez una yema aparece en un sitio absurdo, comprueba lo primero si has dado la vuelta a fila y columna.
+'''), *turno('''
+En P0.1, la cámara veía el centro de la yema del corazón en la **columna 390 y la fila 268**. ¿Qué dos números, y en qué orden, hay que poner entre los corchetes de `foto_abierta[ , ]` para pedir ese píxel?
+''', '''primero = ...
+segundo = ...
+comprueba([primero, segundo], [268, 390])''', ['''primero = 268''', '''segundo = 390'''],
+    "La cámara lo dice al revés de como lo quiere la tabla.",
+    "Primero la fila. Escribe debajo `print(foto_abierta[primero, segundo])` y verás tres números con el del medio muy alto: verde, el color del corazón."), md('''
 
 ### 9.3. Cada postura se ve distinta, y algunas cosas se tapan
 
@@ -668,7 +548,9 @@ Un bebé aprende a cerrar la mano igual: probando, notando dónde topa y record�
 '''), md('''
 ## 11. Hito 0.2
 
-**La mano adopta tres posturas guardadas con nombre, y se reconoce en ellas viéndose.** Las tres posturas son tuyas. Las de la celda son un ejemplo que funciona: cámbialas por las que quieras, o cambia solo algunos números.
+**La mano adopta tres posturas guardadas con nombre, y se reconoce en ellas viéndose.** Las dos primeras están escritas, como ejemplo. **La tercera la inventas tú**: cambia los tres puntos por una lista de 16 números, y ponle nombre en `mis_nombres`. Si quieres, cambia también las otras dos.
+
+Consejo: empieza por algo sencillo, copiando una postura que ya conozcas y cambiando un dedo. Pruébala antes con `poner`, y mira qué dice.
 
 La celda comprueba seis cosas:
 
@@ -680,7 +562,7 @@ La celda comprueba seis cosas:
 6. Que **la mano reconoce cada postura en al menos 9 de 10 fotos nuevas**, hechas con todos sus motores movidos hasta 5 grados. La mano solo recuerda una foto de cada postura; las diez de la prueba no las ha visto nunca.
 
 Si una postura falla, la celda dice qué ha pasado. Lo más probable es un choque entre dedos, como en el apartado 10: prueba a doblar menos ese dedo o a separarlo de su vecino. Si falla el reconocimiento, seguramente dos de tus posturas se ven casi iguales desde la cámara: haz que se distingan más.
-'''), code('''garra = [0, 0, 60, 60,      # índice
+'''), con_huecos('''garra = [0, 0, 60, 60,      # índice
          0, 0, 60, 60,      # corazón
          0, 0, 60, 60,      # anular
          0, 0, 40, 40]      # pulgar
@@ -688,13 +570,10 @@ pulgar_fuera = [90, 0, 80, 50,
                 90, 0, 80, 50,
                 90, 0, 80, 50,
                 0, 0, 0, 0]
-cuernos = [0, -10, 0, 0,
-           90, 0, 80, 50,
-           0, 10, 0, 0,
-           10, 80, 40, 40]
+mi_postura = ...
 
-mis_posturas = [garra, pulgar_fuera, cuernos]
-mis_nombres = ["garra", "pulgar fuera", "cuernos"]
+mis_posturas = [garra, pulgar_fuera, mi_postura]
+mis_nombres = ["garra", "pulgar fuera", "la mía"]
 
 ver_posturas(mis_posturas, mis_nombres)
 encadenar(mis_posturas, mis_nombres)
@@ -741,13 +620,30 @@ print()
 if fallos == 0:
     print("HITO 0.2 SUPERADO")
 else:
-    print("Hito sin superar:", fallos, "problema(s). Lee los avisos de arriba")'''), md('''
+    print("Hito sin superar:", fallos, "problema(s). Lee los avisos de arriba")''', ['''mi_postura = [0, -10, 0, 0,
+              90, 0, 80, 50,
+              0, 10, 0, 0,
+              10, 80, 40, 40]''']), md('''
+<details>
+<summary>Una postura que funciona, por si te atascas</summary>
+
+Los cuernos: índice y anular estirados, corazón y pulgar recogidos.
+
+```python
+mi_postura = [0, -10, 0, 0,
+              90, 0, 80, 50,
+              0, 10, 0, 0,
+              10, 80, 40, 40]
+```
+
+</details>
+
 Las líneas de la celda, en orden. Las palabras `for`, `if` y `continue` se enseñan en el tema 0.3; hoy basta con saber qué hace cada línea.
 
 | Línea | Qué hace |
 |---|---|
-| `garra = [...]` y las dos siguientes | Crean tres posturas, cada una con su nombre de caja |
-| `mis_posturas = [garra, pulgar_fuera, cuernos]` | Una lista cuyos datos son, a su vez, listas |
+| `garra = [...]`, `pulgar_fuera = [...]` y `mi_postura = ...` | Crean tres posturas, cada una con su nombre de caja |
+| `mis_posturas = [garra, pulgar_fuera, mi_postura]` | Una lista cuyos datos son, a su vez, listas |
 | `mis_nombres = [...]` | Los nombres que saldrán en pantalla, en el mismo orden |
 | `ver_posturas(...)` | Una foto de cada postura, con las yemas marcadas |
 | `encadenar(...)` | Un vídeo que pasa de una postura a la siguiente sin volver a la mano abierta |
@@ -771,7 +667,7 @@ Las líneas de la celda, en orden. Las palabras `for`, `if` y `continue` se ense
 '''), md('''
 ## 12. Por dentro: la celda del taller
 
-Los apartados A a F son los de P0.1 y están explicados en su apartado 9. Lo nuevo está en G, H e I.
+**Este apartado es de consulta: puedes saltártelo.** Los bloques A a F son los de P0.1 y están explicados en su apartado 10. Lo nuevo está en G, H e I, y `comprueba`, el corrector de los «Tu turno», que compara lo que sale con lo que tiene que salir.
 
 **G. Los 16 motores**
 
@@ -848,7 +744,7 @@ Los apartados A a F son los de P0.1 y están explicados en su apartado 9. Lo nue
 | Oclusión | Cuando una cosa tapa a otra y la cámara deja de verla |
 | Memoria de fotos | Las fotos que la mano guarda para compararse con ellas |
 
-**Sigue en C0.2**, el cuaderno de ciencia de este tema: qué son de verdad los números que has escrito, los negativos y los decimales, en qué orden hace las cuentas el ordenador, por qué un número sin su unidad no significa nada, y cómo tres números hacen un color.
+**Sigue en Py0.2**: a fondo con los textos, las listas y los diccionarios, en ratos cortos. Después, en C0.2, la ciencia de este tema: qué son de verdad los números que has escrito, los negativos y los decimales, en qué orden hace las cuentas el ordenador, por qué un número sin su unidad no significa nada, y cómo tres números hacen un color.
 ''')]
 
 # ============================================================ C0.2
@@ -918,12 +814,18 @@ Este cuaderno repasa cinco ideas, desde cero:
 4. **Las unidades**: por qué un número solo no significa nada.
 5. **Los números de una foto**: cómo tres números hacen un color, y la trampa que esconden.
 
-Casi todas las celdas son cuentas que Python hace al momento. Cambia los números y vuelve a pulsar ▶ todas las veces que quieras: es la mejor manera de comprobar que lo has entendido.
-'''), md('''
+Casi todas las celdas son cuentas que Python hace al momento. Cambia los números y vuelve a pulsar ▶ todas las veces que quieras: es la mejor manera de comprobar que lo has entendido. Hay cuatro «✏ Tu turno» con corrector.
+
+Calcula alrededor de hora y media. Si lo partes en dos, el final del apartado 5 es buen sitio.
+'''), recuerda([
+    ("¿Cuántos números hacen falta para una postura de la mano, y qué es cada uno?", "16: el ángulo que se le pide a cada motor."),
+    ("Al pedir un píxel a la foto, ¿qué va primero, la fila o la columna?", "La fila: `foto[fila, columna]`."),
+    ("La mano reconocía su postura comparando fotos. ¿Qué era incapaz de decir?", "«No lo sé». Siempre elige la menos distinta, aunque no se parezca."),
+]), md('''
 ## 1. Preparar el taller
 
 El mismo de P0.2, con dos órdenes para este cuaderno. Espera a leer «Taller listo».
-'''), code(TALLER + C_EXTRA, True), md('''
+'''), code(TALLER + DIECISEIS + CORRECTOR + C_EXTRA, True), md('''
 ## 2. Python como calculadora
 
 Antes de nada, los signos. Python hace cuentas como una calculadora, pero algunos signos no son los del colegio, porque tienen que estar en cualquier teclado:
@@ -998,7 +900,7 @@ print(-1 * -2)
 print(-2 * -2)'''), md('''
 Mira la columna de resultados: −6, −4, −2, 0… Cada vez que el primer número baja 1, el resultado **sube 2**. Si ese patrón se mantiene al cruzar el cero, y no hay ningún motivo para que se rompa, el siguiente tiene que ser 2, y el siguiente 4. Por eso −1 × −2 = 2.
 
-Hay una forma física de verlo. Si un dedo baja a 100 grados por segundo, su velocidad es −100. ¿Dónde estaba hace 2 segundos, es decir, en el tiempo −2? Velocidad por tiempo: −100 × −2 = **+200** grados respecto a ahora. Más arriba, claro: si está bajando, antes estaba más alto.
+Hay una forma física de verlo. Un ascensor baja 1 piso cada segundo: su velocidad es −1. ¿Dónde estaba hace 2 segundos, es decir, en el tiempo −2? Velocidad por tiempo: −1 × −2 = **+2** pisos respecto a ahora. Más arriba, claro: si está bajando, antes estaba más alto.
 
 | Signos | Resultado | Ejemplo |
 |---|---|---|
@@ -1008,7 +910,12 @@ Hay una forma física de verlo. Si un dedo baja a 100 grados por segundo, su vel
 | menos por menos | más | −3 × −2 = 6 |
 
 Para dividir, la regla es la misma.
-'''), md('''
+'''), *turno('''
+El motor «lado» del índice tenía la orden −25 y su sensor marca −24. Calcula la **diferencia, sensor menos orden**. Piensa antes si saldrá positiva o negativa.
+''', '''diferencia = ...
+comprueba(diferencia, 1)''', ['''diferencia = -24 - (-25)'''],
+    "Restar un negativo es sumar.",
+    "−24 + 25 = 1. Sale positiva, y sin embargo el dedo se ha quedado **corto**: con órdenes negativas el signo se lee al revés, como en `hacia_atras`."), md('''
 ## 4. Decimales
 
 ### Qué cuenta cada cifra
@@ -1031,12 +938,14 @@ En España los decimales se escriben con coma; en los países de habla inglesa, 
 print(con_coma(59.1))'''), md('''
 ### Redondear
 
-A veces sobran cifras. `round(numero, cifras)` se queda con las cifras decimales que le digas y redondea la última: si lo que se quita empieza por 5 o más, sube una.
+A veces sobran cifras. `round(numero, cifras)` se queda con las cifras decimales que le digas y escoge **el número más cercano**: 59,07 está más cerca de 59,1 que de 59,0.
 '''), code('''angulo = 59.053567020679
 print(round(angulo, 3))
 print(round(angulo, 1))
 print(round(angulo))'''), md('''
 Ese número largo es el ángulo exacto al que llegó el índice en C0.1, con todas las cifras que guarda el ordenador.
+
+Hay un caso raro: ¿y si está justo en el medio, como 2,5? En el colegio se sube siempre. Python elige **el par**: `round(2.5)` da 2 y `round(3.5)` da 4. Así, al redondear muchos números, unas veces se sube y otras se baja, y los errores no se amontonan hacia el mismo lado. En este curso casi nunca lo notarás.
 
 Redondear pierde información, y eso explica una cosa de C0.1. Allí, al rehacer a mano la cuenta de un paso con los números de la tabla, a veces la última cifra no coincidía con la de MuJoCo. Compruébalo con el segundo paso de aquella tabla: ángulo antes, 1,531, y velocidad, 1174,7 grados por segundo.
 '''), code('''print(1.531 + 1174.7 * 0.002)'''), md('''
@@ -1077,13 +986,19 @@ La última fila tiene trampa. 10 − 4 − 2 se hace de izquierda a derecha: 10 
 print(60 / 2 / 3)'''), md('''
 ### Un error real: la media de dos ángulos
 
-En P0.2, el índice se quedó en 59,1 grados en una prueba y en 40,0 en otra. Para calcular la **media** se suman los dos y se divide entre 2. Mira qué pasa si se olvidan los paréntesis:
-'''), code('''print((59.1 + 40.0) / 2)
-print(59.1 + 40.0 / 2)'''), md('''
-La primera, 49,55, es la media. La segunda, 79,1, no significa nada: ha dividido solo el 40 entre 2 y le ha sumado 59,1. Python no avisa, porque para él las dos cuentas son correctas; simplemente son **cuentas distintas**. Este tipo de error es de los más peligrosos, porque da un número que parece razonable.
+En P0.2, el índice se quedó en 59,1 grados en una prueba y en 38,7 en otra. Para calcular la **media** se suman los dos y se divide entre 2. Mira qué pasa si se olvidan los paréntesis:
+'''), code('''print((59.1 + 38.7) / 2)
+print(59.1 + 38.7 / 2)'''), md('''
+La primera, 48,9 con su rastro de coma flotante, es la media. La segunda, 78,45, no significa nada: ha dividido solo el 38,7 entre 2 y le ha sumado 59,1. Python no avisa, porque para él las dos cuentas son correctas; simplemente son **cuentas distintas**. Este tipo de error es de los más peligrosos, porque da un número que parece razonable.
 
 **Consejo:** si dudas, pon paréntesis. Nunca sobran, y quien lea tu código después lo entenderá a la primera.
 
+'''), *turno('''
+Las yemas del índice y del corazón están en las columnas 336 y 390. Calcula **la columna que queda justo en medio**.
+''', '''en_medio = ...
+comprueba(en_medio, 363)''', ['''en_medio = (336 + 390) / 2'''],
+    "El punto medio es la media de los dos.",
+    "Sin los paréntesis sale 531, una columna que ni siquiera existe: la foto tiene 480. Mirar si el resultado es posible descubre muchos errores."), md('''
 ### La cuenta del simulador, revisada
 
 Ya puedes leer con todo detalle la regla de C0.1:
@@ -1134,7 +1049,12 @@ paso_en_segundos = 0.002
 avance_en_grados = velocidad_en_grados_por_segundo * paso_en_segundos
 print(avance_en_grados)'''), md('''
 Sale 1,5312, con otro rastro de coma flotante al final. No es exactamente el 1,531 de C0.1 porque 765,6 es la velocidad ya redondeada que se veía en su tabla. Lo que importa aquí es la unidad: la caja dice «grados», lo mismo que daba el análisis dimensional.
-'''), md('''
+'''), *turno('''
+Una cámara hace 25 fotos por segundo. ¿Cuántas **milésimas de segundo** pasan entre una foto y la siguiente?
+''', '''milesimas = ...
+comprueba(milesimas, 40)''', ['''milesimas = 1 / 25 * 1000'''],
+    "Primero, cuántos segundos dura cada foto: un segundo repartido entre 25. Después, de segundos a milésimas.",
+    "1 / 25 = 0,04 segundos, y por 1000 son 40 milésimas. En ese rato, MuJoCo da 20 pasos de 2 milésimas: el 20 de C0.1."), md('''
 ### Grados y radianes: la unidad escondida de MuJoCo
 
 Tú escribes los ángulos en grados, pero MuJoCo trabaja por dentro con otra unidad de ángulo, el **radián**. Qué es exactamente un radián y por qué lo usan los ingenieros se explica en el tema 1.4, con el péndulo. De momento basta con el factor de conversión: **un radián son unos 57,3 grados**.
@@ -1205,6 +1125,12 @@ El ordenador no avisa. Simplemente devuelve un número que parece razonable y es
 **El arreglo** es convertir los números a enteros normales, que sí admiten negativos, antes de restar. Eso hace `astype(int)`, y es la razón de que aparezca dentro de `diferencia_de_fotos` y de `es_del_color`, en la celda del taller.
 '''), code('''print("suelo - yema, bien hecho:", pixel_suelo.astype(int) - pixel_yema.astype(int))'''), md('''
 Ahora sí: −204, 57 y 83. El suelo tiene 204 de rojo menos que la yema, y 57 de verde y 83 de azul más.
+'''), *turno('''
+Un byte vale 10 y le restas 30, sin convertirlo antes. ¿Qué número guardará?
+''', '''resultado = ...
+comprueba(resultado, int(np.array([10], dtype=np.uint8)[0] - np.array([30], dtype=np.uint8)[0]))''', ['''resultado = 256 - 20'''],
+    "La cuenta de verdad da −20. El cuentakilómetros retrocede 20 desde el 0.",
+    "Sale 236. El corrector no lleva la respuesta escrita: hace la resta con dos bytes de verdad (`np.uint8` es el nombre del byte en NumPy). Puede salir un aviso rojizo, *overflow*: es NumPy diciendo que el número ha dado la vuelta."), md('''
 
 ### 7.5. Comparar dos fotos: negativos, valor absoluto y media
 
@@ -1230,7 +1156,7 @@ Paso a paso:
 '''), md('''
 ## 8. Todo junto: cuántos números calcula MuJoCo
 
-Una última cuenta que usa las cuatro ideas. ¿Cuántos números calcula MuJoCo para la mano en un minuto?
+Una última cuenta que usa casi todas las ideas del cuaderno. ¿Cuántos números calcula MuJoCo para la mano en un minuto?
 
 - El estado de la mano son dos números por motor (ángulo y velocidad), como se vio en C0.1: 16 × 2 = 32 números.
 - Se calculan de nuevo en cada paso, y en un minuto hay 60 segundos × 500 pasos por segundo.
@@ -1251,7 +1177,7 @@ Casi un millón de números por cada minuto de vida de la mano, y eso que es sol
 '''), md('''
 ## 10. Por dentro: el código
 
-Los apartados A a G de la celda del taller son los de P0.1 y P0.2, y están explicados allí.
+**Este apartado es de consulta: puedes saltártelo.** Los bloques A a G de la celda del taller son los de P0.1 y P0.2, y están explicados allí.
 
 **H. Lo que usa este cuaderno**
 
@@ -1289,7 +1215,7 @@ Los apartados A a G de la celda del taller son los de P0.1 y P0.2, y están expl
 | Número negativo | Un número menor que cero. Indica el sentido contrario a partir de un punto de partida |
 | Valor absoluto | La distancia al cero, sin signo. `abs(-3)` vale 3 |
 | Décima, centésima, milésima | Una de las 10, 100 o 1000 partes de una unidad |
-| Redondear | Quitar cifras decimales, subiendo la última si lo que se quita empieza por 5 o más |
+| Redondear | Quitar cifras decimales, quedándose con el número más cercano |
 | Coma flotante (*float*) | Cómo guarda el ordenador los números con decimales: con muchísimas cifras, pero no siempre exactos |
 | Orden de las operaciones | Primero paréntesis, después multiplicar y dividir, después sumar y restar |
 | Media | La suma de varios números dividida entre cuántos son |
@@ -1302,9 +1228,8 @@ Los apartados A a G de la celda del taller son los de P0.1 y P0.2, y están expl
 | Dar la vuelta | Lo que hace un byte al pasar de 0 hacia abajo o de 255 hacia arriba, como un cuentakilómetros |
 | Diferencia entre fotos | La media de las restas sin signo de todos sus números. 0 significa idénticas |
 
-**Sigue en P0.3**: bucles, condiciones y funciones, para que la mano encadene una coreografía de posturas y para que escribas tú mismo el buscador de yemas, recorriendo la foto píxel a píxel.
+**Has terminado el tema 0.2.** **Sigue en P0.3**: bucles, condiciones y funciones, para que la mano encadene una coreografía de posturas y para que escribas tú mismo el buscador de yemas, recorriendo la foto píxel a píxel.
 ''')]
 
-save('P0.2_posturas_con_nombre.ipynb', P)
-save('C0.2_numeros_y_unidades.ipynb', C)
-print('Cuadernos escritos en', OUT)
+terminar([(AQUI, "P0.2_posturas_con_nombre.ipynb", P, "HITO 0.2 SUPERADO"),
+          (AQUI, "C0.2_numeros_y_unidades.ipynb", C, "")], sys.argv)

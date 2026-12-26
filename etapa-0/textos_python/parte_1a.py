@@ -1,81 +1,12 @@
-"""Py0.1, parte 1: Python desde cero (apartados de «celda» a «decidir»)."""
+"""Python desde cero: apartados de «celda» a «decidir». Qué cuaderno lleva cada uno lo dice libros.py."""
 from .piezas import AYUDANTES, code, lento, md, turno
 
 CELDAS = [md('''
-# Py0.1 · Python desde cero, para entender P0.1
-
-**Etapa 0, el taller. Cuaderno de Python.** Cada tema del curso tiene un cuaderno P, de práctica, y uno C, de ciencia, que explica por qué pasa lo que has visto. Este es un Py, solo de Python, y va en paralelo a P0.1.
-
-## Qué vas a conseguir
-
-Al abrir P0.1 hay una celda, «Preparar el taller», con unas 200 líneas de código. Asusta, y es normal. Este cuaderno existe para que **al terminarlo puedas leer cada una de esas líneas y decir qué hace**. Y para que los cuadernos siguientes no te asusten: las piezas de Python que usan los temas 0.1, 0.2 y 0.3 se enseñan aquí.
-
-Al final serás capaz de:
-
-1. **Leer** código que no has escrito tú, sin saltarte líneas.
-2. **Escribir** programas cortos que cuentan, deciden, repiten y dibujan.
-3. **Arreglar** un programa que falla, leyendo lo que dice el error.
-4. Programar una mano que **busca sola** la postura que le pides, mirándose y probando, y que después **aprende** de esos intentos. Es el proyecto de la parte 4, y cuando llegues entenderás todas sus líneas.
-5. **Reconocer estas mismas herramientas** cuando vuelvan, más complicadas, en los temas siguientes: cómo se escribe un mundo, una red que aprende o un robot que decide por fases.
-
-## Las partes del cuaderno
-
-| Parte | Qué aprendes | ¿Necesita la mano? |
-|---|---|---|
-| 1. Python desde cero | Las piezas del idioma: escribir en pantalla, números, cajas con nombre, textos, listas, diccionarios, decisiones, repeticiones y recetas | No |
-| 2. Las herramientas | Qué es una biblioteca y qué es un objeto; tablas de números, fotos y gráficas | No |
-| 3. El taller, línea a línea | La celda del taller de P0.1 **trozo a trozo**: cada uno se explica línea por línea y se prueba | Sí |
-| 4. Ahora tú | El hito de P0.1, un proyecto en el que la mano aprende, la prueba final y un examen de lectura | Sí |
-| 5. Un escalón más arriba | **Las mismas herramientas, como las usarás en los temas siguientes**: vuelve a cada una y la lleva más lejos. Se lee poco a poco, durante el curso | Sí |
-| 6. Para consultar | La chuleta, las palabras nuevas y el mapa de lo que viene | No |
-'''), md('''
-## Cómo estudiarlo
-
-Programar se aprende como nadar: leer ayuda, pero hay que meterse en el agua.
-
-1. **Antes de empezar**, lee P0.1 por encima, sin preocuparte por el código. Así sabrás adónde vas.
-2. **Adivina antes de ejecutar.** Antes de pulsar ▶, di qué crees que va a salir. Si aciertas, lo has entendido. Si fallas, mejor todavía: acabas de encontrar justo lo que te faltaba por entender.
-3. **Haz los «✏ Tu turno».** Son ejercicios cortos con corrector. Debajo tienes una pista y la solución, escondidas. Inténtalo de verdad antes de mirar: el esfuerzo de buscar es lo que hace que se quede.
-4. **Rompe cosas.** Cambia un número, borra una línea y mira qué pasa. No puedes estropear nada.
-5. **Si una celda no se entiende, ponla a cámara lenta.** Este cuaderno trae una herramienta que ejecuta una celda línea a línea y enseña qué cambia en cada paso. La conocerás en el apartado §variables.
-6. **No memorices.** Quien programa a diario consulta cosas todo el rato. Al final hay una chuleta. Lo que importa es saber leer, y saber qué existe.
-
-## Plan de estudio
-
-Este es el plan de las partes 1 a 4. Cada sesión pide alrededor de una hora. Vale más un rato cada uno o dos días que una paliza de golpe. En total serán unas quince horas; es una estimación, así que no te preocupes si tardas más.
-
-| Sesión | Apartados | Al terminar sabrás |
-|---|---|---|
-| 1 | §celda a §variables | Hacer cuentas y guardar datos en cajas |
-| 2 | §textos a §listas | Manejar textos y listas |
-| 3 | §repartir a §decidir | Usar diccionarios y hacer que el programa decida |
-| 4 | §bucles y §patrones | Repetir, contar, sumar y quedarte con lo mejor |
-| 5 | §enlinea y §anidados | Leer listas en una línea y recorrer un dibujo punto a punto |
-| 6 | §funciones y §equipo | Escribir tus propias órdenes |
-| 7 | §aprender a §repaso | Ver aprender a un programa, leer errores y construir un programa entero |
-| 8 | §bibliotecas a §numpy | Usar herramientas de otros y hacer cuentas con muchos números a la vez |
-| 9 | §foto y §mascaras | Entender una foto por dentro y encontrar un color en ella |
-| 10 | §azar y §graficas | Usar el azar, medir tiempos y dibujar |
-| 11 | §leer a §bloque_e | Leer la primera mitad del taller |
-| 12 | §bloque_f y §bloque_g | Leer la segunda mitad |
-| 13 | §hito y §proyecto | Hacer que la mano busque y aprenda |
-| 14 | §prueba y §examen | Comprobar que ya sabes leer lo que viene |
-
-**Si tienes prisa por volver a P0.1**, haz las sesiones 1 a 6, 8, 9, 11 y 12, y además el apartado §graficas hasta «Un adelanto del tema 3.11». Lo demás te hará falta antes del tema 0.2.
-
-**La parte 5 no entra en este plan.** Se abre por apartados, según avance el curso: cada uno dice antes de qué tema conviene leerlo, y la tabla del apartado §segunda los pone en orden. Así tendrás este cuaderno al lado durante años, y no solo estas semanas.
-'''), md('''
-## Por qué Python, y por qué tan a fondo
-
-Python es el idioma en el que hoy se investiga y se enseña a aprender a los robots. El simulador MuJoCo, las bibliotecas de redes neuronales y casi todos los ejemplos que encontrarás en internet se usan desde Python. En este curso no vas a escribir programas enormes. Vas a escribir muchos programas cortos para mover la mano, mirarla, medir lo que pasa y dejar que aprenda. Para eso hace falta leer y escribir Python con soltura, igual que hace falta leer con soltura para estudiar cualquier otra cosa.
-
-Por eso casi todos los apartados empiezan con un recuadro **«Para qué te servirá»**. Cuenta la idea de fondo de esa herramienta y los temas del curso donde volverás a usarla, con su número del índice. No hace falta que entiendas ahora todo lo que nombra: está para que sepas **por qué** merece la pena aprender cada pieza, y para que la reconozcas cuando llegue. En varios sitios hay además **un adelanto**: un trocito de un tema futuro que ya puedes ejecutar con lo que sabes.
-'''), md('''
 ## §celda. Cómo funciona una celda
 
 Este cuaderno está hecho de **celdas**. Las de texto, como esta, se leen. Las de código se ejecutan: al pulsar el botón ▶ de su izquierda, el ordenador hace lo que hay escrito dentro y pone el resultado debajo. También puedes pulsar **Mayúsculas + Intro** con el cursor dentro de la celda.
 
-Si usas VS Code, la primera vez te pedirá que elijas un *kernel*, que es el motor de Python que ejecuta las celdas. Elige **Curso robótica (mano LEAP)**.
+Si usas VS Code, la primera vez te pedirá que elijas un *kernel*, que es el motor de Python que ejecuta las celdas. Elige **Curso robótica (mano LEAP)**, como en P0.1.
 
 Prueba con esta. Es la única que se entrega sin resultado: la vas a estrenar tú.
 '''), code('''print("Hola. Soy tu primer programa.")'''), md('''
@@ -97,7 +28,7 @@ De ahí salen cuatro reglas que ahorran muchos disgustos:
 
 - **Escribir no es ejecutar.** Si cambias una celda y no pulsas ▶, la memoria no se entera.
 - **El orden que cuenta es el de ejecución**, no el de la página. Ejecuta de arriba abajo; si te saltas una celda, las de después pueden fallar.
-- **El número entre corchetes**, `[1]`, `[2]`…, dice en qué orden se han ejecutado. Mientras una celda trabaja, VS Code enseña debajo del código un icono que da vueltas y los segundos que lleva; Jupyter pone un asterisco, `[*]`, en lugar del número.
+- **El número entre corchetes**, `[1]`, `[2]`…, dice en qué orden se han ejecutado. Un asterisco `[*]` significa «estoy trabajando».
 - **Si todo se lía, reinicia.** La memoria se vacía, la página se queda como está y puedes empezar de arriba.
 
 ### Los botones que necesitas
@@ -120,20 +51,14 @@ La celda siguiente es distinta de todas las demás: **no es para leerla**. Guard
 - `comprueba`, el corrector de los ejercicios.
 - La **cámara lenta**, que enseña cómo trabaja Python por dentro.
 
-Sí, es larga y parece un jeroglífico. No importa: pulsa ▶ y sigue bajando. Usar una herramienta sin saber cómo está hecha es normal; lo haces cada día con el teléfono. En el último apartado, el §ayudantes, la abriremos trozo a trozo, y para entonces reconocerás casi todas sus piezas.
+Sí, es larga y parece un jeroglífico. No importa: pulsa ▶ y sigue bajando. Usar una herramienta sin saber cómo está hecha es normal; lo haces cada día con el teléfono. Al final de la etapa (apartado §ayudantes) la abriremos trozo a trozo, y para entonces reconocerás casi todas sus piezas.
 '''), code(AYUDANTES, True), md('''
 ### Cuando vuelvas otro día
 
-Al cerrar el cuaderno, la memoria se borra y la página se queda. Para seguir donde lo dejaste:
-
-- **Partes 1 y 2:** ejecuta la celda de los ayudantes, la de aquí arriba, y sigue por el apartado que te toque. Cada apartado crea todo lo que necesita.
-- **Partes 3 y 4:** cada trozo usa lo que crearon los anteriores. Ejecuta los ayudantes y después la parte 3 desde su principio; tarda muy poco.
-- **Parte 5:** ejecuta los ayudantes y la celda del taller entero, que está en el apartado §segunda. Después puedes ir directamente al apartado que quieras.
+Al cerrar el cuaderno, la memoria se borra y la página se queda. Para seguir donde lo dejaste, ejecuta la celda de los ayudantes, la de aquí arriba, y continúa por el apartado que te toque. Cada apartado crea todo lo que necesita.
 
 > **Para recordar:** la página es lo escrito; la memoria, lo ejecutado. Si algo no cuadra, reinicia y ejecuta de arriba abajo.
 '''), md('''
-# Parte 1. Python desde cero
-
 ## §print. Escribir en pantalla: `print`
 
 `print` significa «imprimir»: escribe en pantalla lo que pongas entre los paréntesis. Es la orden que más vas a ver, porque es la manera que tiene el programa de contarte cosas.
@@ -247,7 +172,7 @@ print(round(abs(59.1 - 60), 1))'''), md('''
 
 En la celda anterior no ha salido `-0.9`, sino `-0.8999999999999986`. Los ordenadores guardan los decimales en binario, y muchos no caben exactos, igual que 1/3 no cabe exacto en 0,3333. Por eso a veces aparece una cola de cifras inesperada. El caso más famoso:
 '''), code('''print(0.1 + 0.2)'''), md('''
-No es un fallo de tu programa: pasa en casi todos los lenguajes. La diferencia es ridícula, pero tiene dos consecuencias. Los resultados se **redondean** al escribirlos, y dos decimales **no se comparan esperando que sean idénticos**, sino con un margen. C0.2, el cuaderno de ciencia del tema 0.2, lo explica más despacio.
+No es un fallo de tu programa: pasa en casi todos los lenguajes. La diferencia es ridícula, pero tiene dos consecuencias. Los resultados se **redondean** al escribirlos, y dos decimales **no se comparan esperando que sean idénticos**, sino con un margen. C0.2 lo explica más despacio.
 
 ### Números con una `e` dentro
 
@@ -261,11 +186,11 @@ print(2.5e6)'''), md('''
 '''), *turno('''
 ¿Cuántos pasos de 2 milésimas hay en 3 segundos? Escribe la cuenta detrás del signo `=`, en lugar de los tres puntos. Una cuenta, no el resultado.
 
-La línea `pasos = ...` guarda tu respuesta con el nombre `pasos`; cómo funciona eso es justo el tema del apartado siguiente. La de `comprueba` es el corrector: no la toques.
+La primera línea guarda tu respuesta con el nombre `pasos`; cómo funciona eso es justo el tema del apartado siguiente. La de `comprueba` es el corrector: no la toques.
 ''', '''pasos = ...
 comprueba(pasos, 1500)''', ['''pasos = 3 / 0.002'''],
     "Es la misma cuenta que «pasos en un segundo», pero con 3 segundos.",
-    "Sale `1500.0`, con decimales, porque `/` siempre los da. Para Python, `1500.0` y `1500` son iguales. Con `round(3 / 0.002)` saldría `1500` a secas. Si has usado `//`, sale `1499.0`: 0,002 es uno de esos decimales que no caben exactos y, por un pelo, el último paso no entra entero. Con decimales, usa `/`."), *turno('''
+    "Sale `1500.0`, con decimales, porque `/` siempre los da. Para Python, `1500.0` y `1500` son iguales. Con `round(3 / 0.002)` saldría `1500` a secas."), *turno('''
 ¿De qué dedo es el motor 14, y qué puesto ocupa en él? Que lo calcule Python con `//` y `%`.
 ''', '''dedo = ...
 puesto = ...
@@ -294,7 +219,7 @@ Una **variable** es una caja con una etiqueta en la que se guarda un dato para u
 print(angulo)
 print(angulo + 10)
 print(angulo)'''), md('''
-Fíjate en la última línea: sigue diciendo 60. `angulo + 10` calcula 70 y lo escribe, pero no cambia la caja. **De momento, una caja solo cambia cuando hay un `=`.** En los apartados §listas y §bucles verás otras dos maneras: las listas, que se cambian por dentro, y el bucle `for`.
+Fíjate en la última línea: sigue diciendo 60. `angulo + 10` calcula 70 y lo escribe, pero no cambia la caja. **Una caja solo cambia cuando hay un `=`.**
 
 ### El `=` no significa «es igual a»
 
@@ -323,7 +248,7 @@ Léela fila a fila:
 - **Paso 3.** La misma línea, pero ahora `fallos` vale 1: 1 + 1 = 2.
 - **Paso 4.** `print` lee la caja, sin cambiarla.
 
-Puedes poner `%%camara_lenta` en cualquier celda de la parte 1, también en tus ejercicios. Es la mejor respuesta a «no entiendo qué hace esto». Si la celda da muchas vueltas, la tabla enseña los 60 primeros pasos, y debajo sale lo que se escribió después.
+Puedes poner `%%camara_lenta` en cualquier celda de este cuaderno y de los tres siguientes, también en tus ejercicios. Es la mejor respuesta a «no entiendo qué hace esto».
 
 En internet verás a menudo `fallos += 1`. Es una forma corta de escribir `fallos = fallos + 1`: hace exactamente lo mismo.
 
@@ -424,7 +349,6 @@ Detrás de dos puntos, dentro de las llaves, se dice **cómo** escribir el dato.
 |---|---|---|---|
 | `{x:.2f}` | Con 2 decimales | `f"{3.14159:.2f}"` | `3.14` |
 | `{x:3d}` | Un entero, ocupando 3 caracteres | `f"{7:3d}"` | `  7` |
-| `{x:5.1f}` | Las dos cosas a la vez: 5 caracteres en total y 1 decimal | `f"{59.1234:5.1f}"` | ` 59.1` |
 | `{x:>8}` | Ocupar 8 caracteres, pegado a la derecha | `f"{'hola':>8}"` | `    hola` |
 | `{x:8s}` | Un texto ocupando 8 caracteres, pegado a la izquierda | `f"{'hola':8s}"` | `hola    ` |
 | `{x:04d}` | Un entero de 4 cifras, rellenando con ceros | `f"{7:04d}"` | `0007` |
@@ -434,7 +358,7 @@ Todos sirven para lo mismo: que las tablas salgan con las columnas alineadas. La
 print()
 print(f"{'índice':>8}: fila {284:3d}")
 print(f"{'pulgar':>8}: fila {61:3d}")'''), md('''
-Un detalle de esa celda: dentro de una f-string que empieza con comillas dobles, los textos de los huecos van con comillas **simples**, `'índice'`. Las versiones antiguas de Python lo exigían; la de ahora no, pero así se lee mejor.
+Un detalle de esa celda: dentro de una f-string que empieza con comillas dobles, los textos de los huecos van con comillas **simples**, `'índice'`. Así Python no confunde dónde acaba el texto grande.
 
 > **Para recordar:** `+` pega textos y `str()` convierte un número en texto. Los métodos van detrás de un punto y devuelven un texto nuevo. Con `f"...{caja}..."` se rellenan huecos.
 '''), *turno('''
@@ -491,7 +415,7 @@ Por dentro, `True` cuenta como 1 y `False` como 0, así que se pueden sumar. Par
 '''), code('''print(True + True + False)'''), md('''
 > **Para recordar:** `int` cuenta, `float` mide, `str` es texto, `bool` contesta sí o no y `None` es «no hay dato». `"60"` no es `60`.
 '''), *turno('''
-La medida del sensor ha llegado como texto. Calcula el doble de ese ángulo.
+El sensor te ha llegado como texto. Calcula el doble de ese ángulo.
 ''', '''lectura = "59.1"
 doble = ...
 comprueba(doble, 118.2)''', ['''doble = float(lectura) * 2'''],
@@ -535,7 +459,7 @@ fotos.extend(["foto 3", "foto 4"])
 fotos = fotos + ["foto 5"]
 fotos[0] = "foto nueva"
 fotos.clear()'''), md('''
-`append` añade **un** dato; `extend`, **todos los de otra lista**. Si en el paso 4 pusieras `append` en lugar de `extend`, la lista entera entraría como un solo dato, metida dentro de la otra.
+`append` añade **un** dato; `extend`, **todos los de otra lista**. Si en la cuarta línea pusieras `append`, la lista entera entraría como un solo dato, metida dentro de la otra.
 
 Todas las operaciones con listas que salen en los primeros cuadernos:
 
@@ -690,7 +614,7 @@ Una lista se consulta por **posición**. Un **diccionario** se consulta por **no
 '''), code('''TOPES = {"indice": 90, "corazon": 90, "anular": 90, "pulgar": 75}
 print(TOPES["pulgar"])
 print(TOPES["indice"])'''), md('''
-`TOPES["pulgar"]` se entiende solo; `topes[3]` obligaría a recordar que el 3 es el pulgar. Por eso el taller de P0.1 usa diccionarios que traducen el nombre de un dedo a otra cosa. Los cinco principales:
+`TOPES["pulgar"]` se entiende solo; `topes[3]` obligaría a recordar que el 3 es el pulgar. Por eso el taller de P0.1 tiene cinco diccionarios, y todos traducen el nombre de un dedo a otra cosa:
 
 | Diccionario | Traduce el dedo a… | Ejemplo |
 |---|---|---|
@@ -719,7 +643,7 @@ En el taller aparece también `dict(color="white", lw=1.5)`. Es otra forma de es
 
 > **Para recordar:** una lista se consulta por posición; un diccionario, por nombre: `TOPES["pulgar"]`. `in` pregunta si la clave existe.
 '''), *turno('''
-Usando el diccionario, construye el nombre del motor del dedo que haya en la caja `dedo`: el de su articulación más `"_act"`. Es la primera mitad de `ordenar`, una de las órdenes del taller.
+Usando el diccionario, construye el nombre del motor del dedo que haya en la caja `dedo`: el de su articulación más `"_act"`. Es la primera mitad de la función `ordenar` del taller.
 ''', '''MOTORES = {"indice": "if_mcp", "corazon": "mf_mcp", "anular": "rf_mcp", "pulgar": "th_mcp"}
 dedo = "anular"
 nombre = ...
@@ -814,7 +738,7 @@ if angulo > tope:
 else:
     print("El ángulo vale")
 print("Orden final:", angulo)'''), md('''
-Mira la columna «Qué pasa»: la respuesta es sí, así que entra en las dos líneas del `if` y se salta la del `else`. La última línea se ejecuta siempre. Cambia el 120 por un 45 y vuelve a ejecutarla: el camino será el otro.
+Mira la columna «Qué pasa»: la respuesta es sí, así que entra en las dos líneas del `if` y se salta las del `else`. La última línea se ejecuta siempre. Cambia el 120 por un 45 y vuelve a ejecutarla: el camino será el otro.
 
 ### El sangrado: la regla más importante de Python
 
@@ -837,7 +761,7 @@ elif dedo == "anular":
     print("regla del magenta")
 else:
     print("regla del amarillo")'''), md('''
-`es_del_color`, en el taller, también tiene una regla distinta para cada dedo. Allí está escrita con varios `if` seguidos, sin `elif`; en el apartado §funciones verás por qué funciona.
+Es la estructura de `es_del_color`, en el taller, que tiene una regla distinta para cada dedo.
 
 ### Preguntas sin comparación
 
@@ -845,7 +769,7 @@ A veces verás un `if` con una caja sola, sin signo: `if punto:`. Python decide 
 
 | Cuenta como falso | Cuenta como verdadero |
 |---|---|
-| `False`, `None`, el cero (`0`, `0.0`) y lo que está vacío: `""`, `[]`, `{}` | Todo lo demás, por ejemplo `[336, 284]` |
+| `None`, `0`, `""` (texto vacío), `[]` (lista vacía) | Todo lo demás, por ejemplo `[336, 284]` |
 
 Por eso `marcar` puede escribir `if punto:`. Si `buscar_yema` ha devuelto un punto, se dibuja la cruz; si ha devuelto `None` porque no ve la yema, no se dibuja nada.
 '''), code('''punto = None
@@ -861,7 +785,7 @@ Cuando solo se trata de elegir entre dos valores, hay una forma corta. Se lee ca
 '''), code('''diferencia = 0.9
 estado = "ha llegado" if diferencia < 2 else "se ha quedado lejos"
 print("El dedo", estado)'''), md('''
-C0.1 y C0.2, los cuadernos de ciencia de los dos primeros temas, la usan para escribir mensajes. Hace lo mismo que un `if` y un `else` de cuatro líneas.
+C0.1 y C0.2 la usan para escribir mensajes. Hace lo mismo que un `if` y un `else` de cuatro líneas.
 
 ### Recortar un número con `min` y `max`
 
@@ -889,4 +813,4 @@ Con un `if` en una sola línea, guarda en `mensaje` el texto `"la veo"` si hay p
 mensaje = ...
 comprueba(mensaje, "la veo")''', ['''mensaje = "la veo" if punto is not None else "no la veo"'''],
     "La forma es `valor_si_sí if pregunta else valor_si_no`.",
-    "También vale `\"la veo\" if punto else \"no la veo\"`. Cambia el punto por `None` para probar el otro camino: tiene que salir `no la veo`, aunque el corrector diga ✘, porque él espera `la veo`.")]
+    "También vale `\"la veo\" if punto else \"no la veo\"`. Cambia el punto por `None` para probar el otro camino.")]

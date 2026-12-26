@@ -1,8 +1,7 @@
 """Py0.1, parte 4: el hito, el proyecto, la prueba final, el examen de lectura y las tablas de consulta."""
 from textwrap import dedent
 
-from .parte_5d import CHULETA2, PALABRAS2
-from .piezas import CARPETA, FUENTE_01, code, md, turno
+from .piezas import ETAPA, FUENTE_01, code, md, turno
 
 HITO = '''mi_angulo = 45
 
@@ -49,7 +48,7 @@ EXAMEN = [
     ('        nueva.append(round(min(max(postura[i] + cambio, MINIMOS[i]), MAXIMOS[i]), 1))', "P0.2",
      "Cinco pasos, de dentro hacia fuera: al ángulo le suma un cambio; `max` impide que baje del mínimo de ese motor; `min`, que pase del máximo; `round` deja un decimal; y `append` lo guarda (apartado §decidir)."),
     ('    return float(np.abs(una.astype(int) - otra.astype(int)).mean())', "P0.2",
-     "Cuánto se **diferencian** dos fotos: las pasa a enteros normales para que no den la vuelta como un cuentakilómetros, las resta píxel a píxel, quita los signos, hace la media y entrega un decimal normal (apartado §azar)."),
+     "Lo que se parecen dos fotos: las pasa a enteros normales para que no den la vuelta como un cuentakilómetros, las resta píxel a píxel, quita los signos, hace la media y entrega un decimal normal (apartado §azar)."),
     ('TECNICOS = [modelo.actuator(i).name.replace("_act", "") for i in range(modelo.nu)]', "P0.2",
      "Para cada número de motor, del 0 al 15: del modelo, ese motor; de él, su nombre; y del nombre quita `_act`. Sale la lista con los nombres de las 16 articulaciones (apartados §objetos y §enlinea)."),
     ('                bien = tuyo is not None and abs(tuyo[0] - del_curso[0]) < 2 and abs(tuyo[1] - del_curso[1]) < 2', "P0.3",
@@ -62,7 +61,8 @@ EXAMEN = [
     return nombres[mejor]''', "P0.2",
      "El patrón de quedarse con lo mejor, con fotos. `memoria` es una lista de fotos recordadas. `mejor` guarda **la posición** de la más parecida hasta ahora, y empieza en la primera. Si otra se parece más, ocupa su sitio. Al final entrega el nombre que está en esa posición. **Son seis líneas, y con ellas la mano reconoce qué postura tiene mirándose** (apartado §patrones)."),
 ]
-SIGUIENTES = "".join((CARPETA.parents[1] / t / "generar_cuadernos.py").read_text(encoding="utf-8") for t in ("0.2", "0.3"))
+SIGUIENTES = "".join(r.read_text(encoding="utf-8") for r in (
+    ETAPA / "0.2" / "generar_cuadernos.py", ETAPA / "0.3" / "generar_cuadernos.py", ETAPA.parent / "herramientas" / "cuaderno.py"))
 for linea, _, _ in EXAMEN:
     if linea not in SIGUIENTES:
         raise SystemExit(f"Esta línea del examen ya no está en los cuadernos 0.2 ni 0.3:\n{linea}")
@@ -76,8 +76,6 @@ def examen():
 
 
 CELDAS = [md('''
-# Parte 4. Ahora tú
-
 ## §hito. El hito de P0.1, línea a línea
 
 La celda del hito de P0.1 ya no tiene nada nuevo para ti. **Léela entera antes de mirar la tabla** y di en voz alta qué hace cada línea. Después ejecútala.
@@ -101,7 +99,9 @@ La celda del hito de P0.1 ya no tiene nada nuevo para ti. **Léela entera antes 
 '''), md('''
 ## §proyecto. Proyecto: la mano busca, y después aprende
 
-Es el momento de juntarlo todo. Le vamos a pedir a la mano algo que nadie le ha explicado: **«pon la yema del índice en la fila 150 de tu foto»**. La mano no sabe qué ángulo hace falta. Solo puede dar órdenes, mirar y recordar.
+Es el momento de juntarlo todo. En P0.1 viste a la mano aprender: practicó 20 veces y después acertaba filas que nadie le había enseñado. Aquello estaba escondido en la celda del taller. **Hoy lo programas tú.**
+
+La petición es la misma: **«pon la yema del índice en la fila 150 de tu foto»**. La mano no sabe qué ángulo hace falta. Solo puede dar órdenes, mirar y recordar.
 
 Primero lo hará **a ciegas**, probando al azar. Después usará esos mismos intentos para **aprender**.
 
@@ -121,7 +121,7 @@ Son los números de siempre, 205 y 115. La meta, la 150, está en algún sitio e
 
 ### Paso 2. Buscar a ciegas
 
-Veinte órdenes al azar entre 15 y 60 grados, quedándose con la mejor. Reconocerás el patrón del apartado §patrones y la máquina de dados del apartado §azar. Y algo más: **se guardan todos los intentos** en la lista `experiencia`, también los malos. (Los paréntesis dobles de `append((orden, fila))` no son una errata: los de dentro forman la pareja, una tupla.)
+Veinte órdenes al azar entre 15 y 60 grados, quedándose con la mejor. Reconocerás el patrón del apartado §patrones y la máquina de dados del apartado §azar. Y algo más: **se guardan todos los intentos** en la lista `experiencia`, también los malos.
 '''), code('''META = 150
 azar = np.random.default_rng(1)
 
@@ -163,10 +163,7 @@ Los puntos no están desperdigados: **caen casi en una línea recta**. Eso signi
 
 ### Paso 4. Aprender de esos mismos intentos
 
-Es el programa del apartado §aprender, con experiencia de verdad. Hay dos novedades:
-
-- **Se mide todo respecto a la media.** En lugar de «la fila 121», «66 filas por encima de lo normal». Así basta con aprender un número.
-- **El paso es diez veces menor**, `0.00002`. En el apartado §graficas ese paso era «muy lento», pero allí había tres observaciones y aquí hay veinte, con subidas de hasta 66 filas: cada vuelta corrige mucho más.
+Es el programa del apartado §aprender, con experiencia de verdad. Solo hay una novedad: se mide todo **respecto a la media**. En lugar de «la fila 121», «66 filas por encima de lo normal». Así basta con aprender un número.
 '''), code('''orden_media = sum(ordenes_dadas) / len(ordenes_dadas)
 fila_media = sum(filas_vistas) / len(filas_vistas)
 print("Lo normal en estos intentos: orden", round(orden_media, 1), "y fila", round(fila_media, 1))
@@ -194,7 +191,7 @@ Baja y se aplana cerca de cero: **ha aprendido**. Y `k` sale 0,33 grados por fil
 
 ### Paso 5. Usar lo aprendido
 
-Ahora la regla sirve **para mandar**. En los intentos, la mano daba una orden y miraba en qué fila acababa la yema. La regla que ha aprendido va en sentido contrario: le dices la fila que quieres y te contesta qué orden dar.
+Ahora la regla se usa **al revés**: de la fila que quiero a la orden que tengo que dar.
 '''), code('''def orden_para(fila_deseada):
     """La orden que, según lo aprendido, lleva la yema a esa fila."""
     return orden_media + k * (fila_media - fila_deseada)
@@ -221,7 +218,7 @@ Solo ha practicado con órdenes de entre 15 y 60 grados. ¿Y si le pedimos filas
     orden = orden_para(meta)
     fila = probar(orden)
     print(f"Meta {meta}: orden {orden:.1f} grados, fila {fila}, fallo {abs(fila - meta)}")'''), md('''
-Falla bastante más: 11 y 6 filas. Fuera de lo que ha practicado, los puntos ya no caen en esa línea recta, y la mano no lo sabe: contesta con la misma seguridad que antes. **Un sistema que aprende solo es de fiar en lo que se parece a su experiencia.** Es una de las ideas más importantes del curso, y acabas de medirla.
+Falla bastante más: 11 y 6 filas. Fuera de lo que ha practicado, la línea recta deja de ser recta, y la mano no lo sabe: contesta con la misma seguridad que antes. **Un sistema que aprende solo es de fiar en lo que se parece a su experiencia.** Es una de las ideas más importantes del curso, y acabas de medirla.
 
 ### Qué has hecho, en realidad
 
@@ -314,39 +311,17 @@ comprueba(gesto({"indice": 30, "corazon": 50, "anular": 70}), 3)''', ['''    muj
     return llegados'''],
     "Dos bucles sobre `ordenes.items()`: uno antes de dejar pasar el tiempo, para ordenar, y otro después, para contar.",
     "¿Por qué dos bucles y no uno? Porque primero hay que ordenar **todo** y después esperar. Con uno solo, los dedos se moverían de uno en uno."), md(f'''
-## §examen. Examen de lectura: líneas de los próximos cuadernos
+## §examen. Examen de lectura: líneas que ya has usado
 
-Estas líneas no me las he inventado: están sacadas, letra por letra, de los cuadernos de los temas 0.2 y 0.3. Solo les he quitado el sangrado. **Tapa la respuesta, lee la línea y di en voz alta qué hace.** No hace falta que conozcas todas las cajas que nombra; basta con entender qué se hace con ellas.
+Estas líneas no me las he inventado: están sacadas, letra por letra, de los cuadernos de los temas 0.2 y 0.3. Cuando los hiciste, funcionaban sin que supieras cómo. Solo les he quitado el sangrado. **Tapa la respuesta, lee la línea y di en voz alta qué hace.** No hace falta que conozcas todas las cajas que nombra; basta con entender qué se hace con ellas.
 
 {examen()}
 
 **¿Cuántas has sabido leer?** Con ocho o más, vas de sobra para lo que viene. Con menos, vuelve a los apartados que señalan las respuestas; esa es precisamente su utilidad.
-
-### ¿Puedes volver ya a P0.1?
-
-Contesta de memoria. Si alguna se te resiste, ahí tienes el apartado que conviene repasar.
-
-- ¿Qué hace un `=`, y en qué orden? (apartado §variables)
-- ¿Qué diferencia hay entre `print` y `return`? (apartado §funciones)
-- ¿Por qué `otra = lista` no hace una copia? (apartado §listas)
-- ¿Cómo se lee una línea con muchos paréntesis? (apartado §numeros)
-- ¿Qué es una máscara y para qué sirve `&`? (apartado §mascaras)
-- ¿Por qué `imagen[f, c]` va al revés que `[c, f]`? (apartado §foto)
-- ¿Qué diferencia hay entre `modelo` y `datos`? (apartado §bloque_c)
-- ¿Por qué `ordenar` no mueve el dedo? (apartado §bloque_e)
-
-**Ahora vuelve a P0.1** y léelo otra vez, celda a celda. Esta vez entenderás cada línea del taller.
-
-Con eso tienes el Python de los temas 0.1, 0.2 y 0.3. Cuando vayas a empezar el **0.4**, vuelve aquí y abre la parte 5.
-''')]
-
-# Las tablas de consulta van al final del cuaderno, detrás de la parte 5
-CONSULTA = [md('''
-# Parte 6. Para consultar
-
+'''), md('''
 ## §chuleta. Chuleta
 
-Lo principal de este cuaderno, en una tabla. Tenla a mano cuando leas P0.1 y los cuadernos siguientes.
+Todo el Python de la etapa 0, en una tabla. Tenla a mano en los cuadernos siguientes.
 
 | Escribes | Significa | Apartado |
 |---|---|---|
@@ -365,7 +340,7 @@ Lo principal de este cuaderno, en una tabla. Tenla a mano cuando leas P0.1 y los
 | `len(lista)`, `sum(lista)`, `x in lista` | Cuántos, la suma, ¿está? | §listas |
 | `[0] * 16`, `lista.copy()` | Repetir una lista, copiarla de verdad | §listas |
 | `c, f = punto` | Repartir en varias cajas | §repartir |
-| `{"clave": valor}`, `d["clave"]`, `d.items()` | Diccionario, consulta, parejas | §diccionarios y §bucles |
+| `{"clave": valor}`, `d["clave"]`, `d.items()` | Diccionario, consulta, parejas | §diccionarios |
 | `== != < > <= >=`, `and or not`, `is None` | Preguntas | §preguntas |
 | `if ...:`, `elif ...:`, `else:` | Decidir | §decidir |
 | `a if pregunta else b` | Elegir entre dos valores | §decidir |
@@ -375,7 +350,7 @@ Lo principal de este cuaderno, en una tabla. Tenla a mano cuando leas P0.1 y los
 | `all(...)`, `any(...)` | ¿Todos?, ¿alguno? | §enlinea |
 | `def nombre(a, b=1):`, `return x` | Receta, con valor por defecto, y lo que entrega | §funciones |
 | `return a, b` | Entregar dos cosas | §equipo |
-| `import x as y`, `from x import y`, `!pip install` | Abrir e instalar bibliotecas | §bibliotecas |
+| `import x as y`, `from x import y`, `!... pip install` | Abrir e instalar bibliotecas | §bibliotecas |
 | `objeto.dato`, `objeto.orden()` | Lo que hay dentro de un objeto | §objetos |
 | `np.array`, `.shape`, `tabla[fila, columna]`, `tabla[:, 0]` | Tablas de NumPy | §numpy |
 | `np.abs`, `.max()`, `.mean()`, `.sum()`, `.round(1)` | Cuentas con la tabla entera | §numpy |
@@ -390,8 +365,8 @@ Lo principal de este cuaderno, en una tabla. Tenla a mano cuando leas P0.1 y los
 | `mujoco.mj_step(modelo, datos, nstep=500)` | Que pasen 500 pasos | §bloque_e |
 | `mujoco.mj_forward(modelo, datos)` | Calcular dónde está todo, sin que pase el tiempo | §bloque_e |
 | `mediapy.show_image`, `show_images`, `show_video` | Enseñar fotos y vídeos | §bloque_e |
-| `%%camara_lenta` | Ejecutar la celda línea a línea (solo en este cuaderno) | §variables |
-''' + CHULETA2 + '''
+| `%%camara_lenta` | Ejecutar la celda línea a línea (solo en los cuadernos Py) | §variables |
+
 ### Si te atascas
 
 1. ¿Hay error? Última línea y flecha (apartado §errores).
@@ -431,30 +406,45 @@ Lo principal de este cuaderno, en una tabla. Tenla a mano cuando leas P0.1 y los
 | Tamaño del paso | Cuánto se corrige cada vez al aprender |
 | Curva de aprendizaje | La gráfica del error frente a las vueltas: dice si algo está aprendiendo |
 | Terminal | Donde se escriben órdenes al ordenador; en un cuaderno, las líneas con `!` |
-''' + PALABRAS2 + ''''''), md('''
+'''), md('''
 ## §mapa. El mapa: adónde te lleva cada pieza
 
-Lo que has aprendido no es Python «para practicar»: son las piezas con las que se construye todo el curso. Esta tabla resume los recuadros «Para qué te servirá». La última columna es el apartado de la parte 5 donde sigue cada pieza.
+Lo que has aprendido en estos cuadernos no es Python «para practicar»: son las piezas con las que se construye todo el curso. Esta tabla resume los recuadros «Para qué te servirá».
 
-| Pieza | Hoy, en P0.1 | Lo que hará en el curso | Sigue en |
-|---|---|---|---|
-| Cuentas y `abs` | Diferencia entre orden y sensor | El control PD (2.2), los errores de los modelos (3.2) y los márgenes de todos los hitos | §mas_numeros |
-| `x = x + cambio` | Contar fallos | Simular paso a paso (1.2) y aprender corrigiendo números (3.3) | §mas_numeros |
-| Textos y *f-strings* | Nombres de motores, mensajes | Nombres de miles de archivos (2.5), informes (5.8) y órdenes con una frase (10.8) | §mas_textos |
-| `None` | «No veo la yema» | Un robot que sabe decir «no lo sé» | §defensas |
-| Listas | Un vídeo: fotos una detrás de otra | Balbuceo (2.5), memoria de experiencia (5.7), demostraciones (10.1) | §mas_listas |
-| Diccionarios | Traducir el nombre del dedo | Ajustes de cada experimento (5.8) y datos de cada demostración (10.1) | §mas_diccionarios |
-| `if` | ¿Ha llegado el dedo? | Seguridad (14.3), máquinas de estados (8.5), y la comparación entre reglas y aprendizaje (13.3) | §mas_decidir |
-| `for` | Doblar los cuatro dedos | El bucle de simular, controlar, entrenar y evaluar: en todos los temas | §mas_bucles |
-| Quedarse con lo mejor | Lo has usado en tu proyecto | Pulsar un botón a base de probar (5.1) | §mas_listas |
-| Funciones | `mover`, `foto`, `buscar_yema` | Redes (3.4), políticas (5.5) y recompensas (5.10): todo lo que aprende es una función | §mas_funciones |
-| Objetos | `modelo`, `datos`, `camara` | Redes de PyTorch (3.5) y entornos de aprendizaje (5.3) | §clases |
-| NumPy | La foto como tabla; máscaras | Geometría de la mano (3.6), proyección (2.4), visión de objetos (7.6) y la base de PyTorch | §formas y §matrices |
-| Azar con semilla | Los 20 intentos de tu proyecto | Balbuceo (2.5), aleatorización (6.3) y comparar sin engañarse (5.8) | §mas_azar |
-| matplotlib | La gráfica del sensor y la cámara | Curvas de aprendizaje (3.11) e informes (15.7) | §mas_graficas |
-| `modelo` y `datos` | La mano y su estado | Cambiar el cuerpo en secreto (3.9) y variar el mundo para que lo aprendido sirva en la realidad (6.3) | §mas_mujoco |
-| `ordenar`, `angulo_real`, `foto` | Actuar, sentir, ver | Los tres verbos de cualquier robot; el resto del curso los combina | §entorno |
-| Buscar el color | Encontrar las yemas | Tu buscador (0.3), y una red que aprende a ver sin reglas (3.8) | §mirar_mas |
+| Pieza | Hoy, en P0.1 | Lo que hará en el curso |
+|---|---|---|
+| Cuentas y `abs` | Diferencia entre orden y sensor | El control PD (2.2), los errores de los modelos (3.2) y los márgenes de todos los hitos |
+| `x = x + cambio` | Contar fallos | Simular paso a paso (1.2) y aprender corrigiendo números (3.3) |
+| Textos y *f-strings* | Nombres de motores, mensajes | Nombres de miles de archivos (2.5), informes (5.8) y órdenes con una frase (10.8) |
+| `None` | «No veo la yema» | Un robot que sabe decir «no lo sé» |
+| Listas | Un vídeo: fotos una detrás de otra | Balbuceo (2.5), memoria de experiencia (5.7), demostraciones (10.1) |
+| Diccionarios | Traducir el nombre del dedo | Ajustes de cada experimento (5.8) y datos de cada demostración (10.1) |
+| `if` | ¿Ha llegado el dedo? | Seguridad (14.3), máquinas de estados (8.5), y la comparación entre reglas y aprendizaje (13.3) |
+| `for` | Doblar los cuatro dedos | El bucle de simular, controlar, entrenar y evaluar: en todos los temas |
+| Quedarse con lo mejor | Lo has usado en tu proyecto | Pulsar un botón a base de probar (5.1) |
+| Funciones | `mover`, `foto`, `buscar_yema` | Redes (3.4), políticas (5.5) y recompensas (5.10): todo lo que aprende es una función |
+| Objetos | `modelo`, `datos`, `camara` | Redes de PyTorch (3.5) y entornos de aprendizaje (5.3) |
+| NumPy | La foto como tabla; máscaras | Geometría de la mano (3.6), proyección (2.4), visión de objetos (7.6) y la base de PyTorch |
+| Azar con semilla | Los 20 intentos de tu proyecto | Balbuceo (2.5), aleatorización (6.3) y comparar sin engañarse (5.8) |
+| matplotlib | La gráfica de orden y sensor | Curvas de aprendizaje (3.11) e informes (15.7) |
+| `modelo` y `datos` | La mano y su estado | Cambiar el cuerpo en secreto (3.9) y variar el mundo para que lo aprendido sirva en la realidad (6.3) |
+| `ordenar`, `angulo_real`, `foto` | Actuar, sentir, ver | Los tres verbos de cualquier robot; el resto del curso los combina |
+| Buscar el color | Encontrar las yemas | Tu buscador (0.3), y una red que aprende a ver sin reglas (3.8) |
+
+### ¿Se te ha quedado?
+
+Contesta de memoria. Si alguna se te resiste, ahí tienes el apartado que conviene repasar.
+
+- ¿Qué hace un `=`, y en qué orden? (apartado §variables)
+- ¿Qué diferencia hay entre `print` y `return`? (apartado §funciones)
+- ¿Por qué `otra = lista` no hace una copia? (apartado §listas)
+- ¿Cómo se lee una línea con muchos paréntesis? (apartado §numeros)
+- ¿Qué es una máscara y para qué sirve `&`? (apartado §mascaras)
+- ¿Por qué `imagen[f, c]` va al revés que `[c, f]`? (apartado §foto)
+- ¿Qué diferencia hay entre `modelo` y `datos`? (apartado §bloque_c)
+- ¿Por qué `ordenar` no mueve el dedo? (apartado §bloque_e)
+
+**Ahora vuelve a P0.1** y abre la celda del taller. El primer día era un jeroglífico; hoy la lees.
 '''), md('''
 ## §ayudantes. Para curiosos: los ayudantes por dentro
 
@@ -492,5 +482,5 @@ La versión grande hace esto mismo y, en lugar de escribir cada paso, lo **añad
 | `espia(...)` | La que Python llama en cada línea. También sabe cuándo se entra en una función y cuándo se sale: de ahí las flechas ↳ |
 | Las últimas líneas | Dibujan la tabla en HTML, el idioma de las páginas web |
 
-No hace falta entenderla entera. Pero fíjate en lo que ves ahora: listas, diccionarios, bucles, `if`, funciones y textos. **Casi todas son las piezas que has aprendido en este cuaderno.** Las que no te suenen, como `try`, `with` o la línea que empieza por `@`, no las necesitas todavía.
+No hace falta entenderla entera. Pero fíjate en lo que ves ahora: listas, diccionarios, bucles, `if`, funciones y textos. **Son las mismas piezas que has aprendido en esta etapa.** No hay otras.
 ''')]

@@ -1,109 +1,14 @@
-"""Genera los cuadernos P0.1 y C0.1.
-Uso, desde la carpeta del curso:  python etapa-0/0.1/generar_cuadernos.py etapa-0/0.1"""
-import json, sys
-OUT = sys.argv[1]
+"""Genera los cuadernos P0.1 y C0.1. Uso, desde la carpeta del curso y con el entorno activado:
 
-TALLER = '''#@title 1. Preparar el taller  { display-mode: "form" }
-# --- A. Traer las herramientas ---
-!pip install -q --disable-pip-version-check mujoco==4.2.0 mediapy==1.2.7
-!test -d menagerie || git clone -q --filter=blob:none --sparse https://github.com/google-deepmind/mujoco_menagerie menagerie 2>/dev/null
-!cd menagerie && git sparse-checkout set leap_hand 2>/dev/null && git checkout -q 0b8773ab17a2472e819ac366cd9f73d4df352435 2>/dev/null
+    python etapa-0/0.1/generar_cuadernos.py --entregar           los ejecuta resueltos, comprueba y escribe
+    python etapa-0/0.1/generar_cuadernos.py --entregar P0.1      solo uno
+    python etapa-0/0.1/generar_cuadernos.py --huecos             comprueba que sin resolver no dan errores"""
+import sys
+from pathlib import Path
 
-# --- B. Abrir las herramientas ---
-import os
-os.environ["MUJOCO_GL"] = "egl"
-import time
-import mujoco
-import mediapy
-import numpy as np
-import matplotlib.pyplot as plt
-
-# --- C. Construir la mano y pegar una pegatina de color en cada yema ---
-modelo = mujoco.MjModel.from_xml_path("menagerie/leap_hand/scene_right.xml")
-datos = mujoco.MjData(modelo)
-modelo.mat("black").rgba = [0.45, 0.50, 0.58, 1]
-COLORES = {"indice": [1.0, 0.05, 0.05], "corazon": [0.05, 0.9, 0.05],
-           "anular": [0.9, 0.05, 0.9], "pulgar": [1.0, 0.85, 0.0]}
-YEMAS = {"indice": "if_tip", "corazon": "mf_tip", "anular": "rf_tip", "pulgar": "th_tip"}
-for dedo in YEMAS:
-    modelo.geom(YEMAS[dedo]).matid = -1
-    modelo.geom(YEMAS[dedo]).rgba = COLORES[dedo] + [1]
-
-# --- D. Colocar el ojo de la mano: la cámara ---
-fotografo = mujoco.Renderer(modelo, height=360, width=480)
-fotografo.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = False
-fotografo.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = False
-camara = mujoco.MjvCamera()
-camara.lookat = [-0.03, -0.03, 0.12]
-camara.distance = 0.42
-camara.azimuth = 160
-camara.elevation = -35
-
-# --- E. Poner nombre a los motores ---
-MOTORES = {"indice": "if_mcp", "corazon": "mf_mcp", "anular": "rf_mcp", "pulgar": "th_mcp"}
-TOPES = {"indice": 90, "corazon": 90, "anular": 90, "pulgar": 75}
-PASOS_POR_FOTO = 20
-
-def con_coma(numero, decimales=1):
-    texto = f"{numero:.{decimales}f}"
-    if float(texto) == 0:
-        texto = f"{0:.{decimales}f}"
-    return texto.replace(".", ",")
-
-def foto():
-    fotografo.update_scene(datos, camara)
-    return fotografo.render()
-
-def angulo_real(dedo):
-    return float(np.degrees(datos.joint(MOTORES[dedo]).qpos[0]))
-
-def ordenar(dedo, angulo):
-    datos.actuator(MOTORES[dedo] + "_act").ctrl[0] = np.radians(angulo)
-
-def dejar_pasar(segundos):
-    fotos = []
-    for _ in range(round(segundos * 25)):
-        mujoco.mj_step(modelo, datos, nstep=PASOS_POR_FOTO)
-        fotos.append(foto())
-    return fotos
-
-# --- F. Lo que ve el ojo: buscar cada yema por su color ---
-def es_del_color(imagen, dedo):
-    rojo = imagen[:, :, 0].astype(int)
-    verde = imagen[:, :, 1].astype(int)
-    azul = imagen[:, :, 2].astype(int)
-    if dedo == "indice":
-        return (rojo > 100) & (verde * 3 < rojo) & (azul * 3 < rojo)
-    if dedo == "corazon":
-        return (verde > 100) & (rojo * 2 < verde) & (azul * 2 < verde)
-    if dedo == "anular":
-        return (rojo > 100) & (azul * 3 > rojo * 2) & (verde * 3 < rojo)
-    return (rojo > 100) & (verde * 3 > rojo * 2) & (azul * 3 < rojo)
-
-def buscar_yema(imagen, dedo):
-    filas, columnas = np.nonzero(es_del_color(imagen, dedo))
-    if len(filas) < 5:
-        return None
-    return [round(float(columnas.mean())), round(float(filas.mean()))]
-
-def marcar(imagen, dedos):
-    copia = imagen.copy()
-    for dedo in dedos:
-        punto = buscar_yema(imagen, dedo)
-        if punto:
-            c, f = punto
-            copia[max(f - 1, 0):f + 2, max(c - 14, 0):c + 15] = 255
-            copia[max(f - 14, 0):f + 15, max(c - 1, 0):c + 2] = 255
-    return copia
-
-def lupa(imagen, punto, lado=8, aumento=20):
-    c, f = punto
-    trozo = imagen[f - lado:f + lado, c - lado:c + lado]
-    grande = np.repeat(np.repeat(trozo, aumento, axis=0), aumento, axis=1).copy()
-    grande[::aumento, :] = 30
-    grande[:, ::aumento] = 30
-    return grande
-'''
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parents[1] / "herramientas"))
+from cuaderno import CORRECTOR, TALLER, code, md, recuerda, terminar, turno  # noqa: E402
 
 P_EXTRA = '''
 # --- G. Las órdenes que vas a usar ---
@@ -127,7 +32,7 @@ def presentar_mano():
     plt.figure(figsize=(8, 6))
     plt.imshow(imagen)
     plt.axis("off")
-    sitio_del_letrero = {"indice": (-120, 50), "corazon": (-10, 75), "anular": (-30, 85), "pulgar": (-60, -70)}
+    sitio_del_letrero = {"indice": (-120, 50), "corazon": (-60, 75), "anular": (-30, 85), "pulgar": (-60, -70)}
     for dedo in YEMAS:
         c, f = buscar_yema(imagen, dedo)
         dc, df = sitio_del_letrero[dedo]
@@ -218,33 +123,77 @@ def seguir_con_la_camara():
 
 print("Taller listo. La mano tiene", modelo.nu, "motores y una pegatina de color en cada yema.")
 '''
+FINAL = "\n" + P_EXTRA.strip("\n").splitlines()[-1] + "\n"
 
 
-def md(s):
-    return dict(cell_type='markdown', metadata={}, source=s.strip('\n').splitlines(True))
+P_APRENDE = '''
+# --- H. La mano aprende ---
+experiencia = []
 
+def probar(orden):
+    mujoco.mj_resetData(modelo, datos)
+    ordenar("indice", orden)
+    mujoco.mj_step(modelo, datos, nstep=1000)
+    return buscar_yema(foto(), "indice")[1]
 
-def code(s, form=False, falla=False):
-    meta = {}
-    if form:
-        meta['cellView'] = 'form'
-    if falla:
-        meta['tags'] = ['raises-exception']
-    return dict(cell_type='code', metadata=meta, execution_count=None, outputs=[], source=s.strip('\n').splitlines(True))
+def practicar(intentos):
+    azar = np.random.default_rng(1)
+    experiencia.clear()
+    diario = []
+    for intento in range(intentos):
+        orden = round(float(azar.uniform(15, 60)), 1)
+        fila = probar(orden)
+        experiencia.append((orden, fila))
+        diario.append(marcar(foto(), ["indice"]))
+        if intento < 5:
+            print("Intento", intento + 1, ": ordena", con_coma(orden), "grados y se ve en la fila", fila)
+    print("Intentos guardados en su memoria:", len(experiencia))
+    mediapy.show_video(diario, fps=4)
 
+def sacar_la_regla():
+    orden_media = sum(orden for orden, fila in experiencia) / len(experiencia)
+    fila_media = sum(fila for orden, fila in experiencia) / len(experiencia)
+    k = 0.0
+    for vuelta in range(200):
+        for orden, fila in experiencia:
+            subida = fila_media - fila
+            error = k * subida - (orden - orden_media)
+            k = k - 0.00002 * error * subida
+    return orden_media, fila_media, k
 
-def save(name, cells):
-    for i, c in enumerate(cells):
-        c['id'] = f'c{i:02d}'
-    nb = dict(cells=cells, metadata=dict(colab=dict(name=name, provenance=[], toc_visible=True),
-                                         kernelspec=dict(name='python3', display_name='Python 3'),
-                                         language_info=dict(name='python')), nbformat=4, nbformat_minor=5)
-    json.dump(nb, open(f'{OUT}/{name}', 'w'), ensure_ascii=False, indent=1)
+def elegir_orden(meta, azar):
+    if len(experiencia) == 0:
+        return float(azar.uniform(15, 60))
+    orden_media, fila_media, k = sacar_la_regla()
+    return min(max(orden_media + k * (fila_media - meta), 0), 90)
+
+def examinar():
+    azar = np.random.default_rng(1)
+    fallos = []
+    print("Intentos que recuerda la mano:", len(experiencia))
+    print(" le pides la fila | elige la orden | se ve en la fila | fallo, en filas")
+    for meta in [130, 150, 170, 190, 220]:
+        orden = elegir_orden(meta, azar)
+        fila = probar(orden)
+        fallos.append(abs(fila - meta))
+        print(f"{meta:17d} | {con_coma(orden):>14} | {fila:16d} | {abs(fila - meta):15d}")
+    print("Fallo medio, en filas:", con_coma(sum(fallos) / len(fallos)))
+
+def llevar_a(meta):
+    orden = elegir_orden(meta, np.random.default_rng(1))
+    fila = probar(orden)
+    imagen = marcar(foto(), ["indice"])
+    imagen[meta - 1:meta + 1, :] = [255, 255, 0]
+    mediapy.show_image(imagen, width=480)
+    print("Le has pedido la fila", meta, "(la raya amarilla)")
+    print("La mano ha elegido", con_coma(orden), "grados, y su yema se ve en la fila", fila)
+    print("Fallo, en filas:", abs(fila - meta))
+'''
 
 
 # ============================================================ P0.1
 P = [md('''
-# P0.1 · Ver moverse la mano, y verla con su propio ojo
+# P0.1 · Ver moverse la mano, y verla aprender
 
 **Etapa 0, el taller. Cuaderno de práctica.** Es el primero del curso. No hace falta saber programar ni recordar matemáticas.
 
@@ -253,63 +202,40 @@ P = [md('''
 1. Ver cómo una mano robótica mueve los dedos dentro de un simulador.
 2. Escribir tu primera orden: un ángulo, y un dedo que va hasta él.
 3. Mirar la mano **a través de su ojo**, una cámara, y descubrir qué ve exactamente.
+4. Pedirle algo que no sabe hacer, dejarla practicar y comprobar que **ha aprendido**.
 
-Calcula alrededor de una hora, sin prisa. Puedes parar cuando quieras y seguir otro día.
+Calcula alrededor de una hora y cuarto, sin prisa. Puedes parar cuando quieras y seguir otro día.
 
-> **Si el código te asusta, es normal.** Este cuaderno tiene un compañero, **Py0.1 · Python desde cero**, en la misma carpeta. Enseña Python desde la primera línea y después recorre, trozo a trozo, todo el código de la celda «Preparar el taller». La forma recomendada de usarlos: lee este cuaderno por encima, estudia Py0.1 a fondo y vuelve aquí.
-
-## Los tres protagonistas
-
-Todo el curso gira alrededor de tres personajes. Conviene conocerlos desde el principio:
-
-| Personaje | Qué es | En una persona sería… |
-|---|---|---|
-| **La mano** | Una mano robótica llamada LEAP: tres dedos largos y un pulgar, movidos por 16 motores | El cuerpo |
-| **El simulador** | MuJoCo, un programa que calcula cómo se mueve la mano según las leyes de la física | El mundo en el que vive: su peso, el suelo, los golpes |
-| **La cámara** | Un ojo que mira la mano y le hace fotos | Los ojos |
-
-### Por qué la cámara es tan importante
-
-La idea central del curso es esta: **la mano va a aprender sobre sí misma mirándose**. Igual que un bebé se pasa semanas observando sus propias manos hasta descubrir que son suyas y cómo se mueven, nuestra mano manda órdenes a sus motores, se ve moverse en la cámara y, a base de repetirlo, irá entendiendo su propio cuerpo. Solo después, cuando se conozca bien, aprenderá a tocar y coger cosas del mundo.
-
-```text
-   tú (de momento) ──► orden ──► los motores mueven el dedo
-                                          │
-                                          ▼
-   la mano, algún día ◄── foto ◄── la cámara lo ve
-```
-
-Hoy la orden la das tú y la foto la miras tú. A lo largo del curso, las dos tareas pasarán poco a poco a la mano.
+> **Hoy no tienes que entender el código.** Hoy se mira, se toca y se prueba. En el cuaderno siguiente, Py0.1, empezarás a aprender Python desde la primera línea, a ratos cortos.
 '''), md('''
 ## Cómo funciona esta página
 
-Esto es un **cuaderno**: una página que mezcla texto, como este, con **celdas** de código. Una celda es una caja gris con instrucciones para el ordenador.
+Esto es un **cuaderno**: una página que mezcla texto, como este, con **celdas** de código. Una celda es una caja con instrucciones para el ordenador.
 
-Puedes abrirlo de dos maneras, y las dos dan el mismo resultado:
-
-- **En Google Colab**, por internet. Google presta un ordenador y en el tuyo no se instala nada.
-- **En la Raspberry**, con el programa Jupyter. El ordenador es la propia Raspberry.
-
-Para usar una celda:
-
-1. Haz clic sobre ella.
-2. Pulsa el **triángulo** ▶ que tiene a la izquierda (en Colab) o arriba (en Jupyter). También vale pulsar a la vez las teclas *Mayúsculas* e *Intro*.
-3. Mientras trabaja, en Colab el triángulo se convierte en un círculo que gira, y en Jupyter aparece un asterisco `[*]` a su izquierda. Cuando termina, el resultado aparece debajo y el asterisco se convierte en un número.
+Para usar una celda, haz clic sobre ella y pulsa el **triángulo** ▶ que tiene a la izquierda (en Jupyter está arriba). También vale pulsar a la vez las teclas *Mayúsculas* e *Intro*. Mientras trabaja verás un asterisco `[*]` o un círculo que gira; cuando termina, el resultado aparece debajo.
 
 Ejecuta las celdas **de arriba abajo y sin saltarte ninguna**. Cada una usa lo que dejó preparado la anterior, como en una receta: no se puede batir el huevo antes de cascarlo.
 
-Los vídeos, fotos y cifras que ya aparecen son de una ejecución de prueba. Al pulsar ▶ se sustituyen por los tuyos, que deberían salir iguales.
+**La primera vez, elige el motor.** Un cuaderno necesita un *kernel*, el programa que ejecuta las celdas:
 
-> **Si algo se atasca:** no pasa nada. En el apartado 10 hay una tabla con los problemas más comunes y su arreglo. No puedes estropear nada ejecutando celdas.
+| Dónde lo abres | Qué haces |
+|---|---|
+| **VS Code**, en la Raspberry | Arriba a la derecha, «Seleccionar kernel» → «Kernel de Jupyter» → **Curso robótica (mano LEAP)**. Si salen otros nombres, son de otros proyectos y aquí no sirven |
+| **Jupyter**, en la Raspberry | Nada: ya viene elegido |
+| **Google Colab**, por internet | Nada: Google te presta un ordenador ya preparado |
+
+Los vídeos, fotos y cifras que ya aparecen son de una ejecución de prueba. Al pulsar ▶ se sustituyen por los tuyos.
+
+> **Si algo se atasca,** no pasa nada: en el apartado 11 hay una tabla con los problemas más comunes. No puedes estropear nada ejecutando celdas.
 '''), md('''
 ## 1. Preparar el taller
 
 Esta celda trae el simulador y la mano, pega una pegatina de color en la punta de cada dedo y coloca la cámara. Suele tardar alrededor de un minuto la primera vez.
 
-Su código está plegado porque es la fontanería: hoy basta con pulsar ▶. Si tienes curiosidad, el apartado 9 lo explica línea a línea.
+Su código está plegado porque es la fontanería: hoy basta con pulsar ▶. Si algún día tienes curiosidad, el apartado 10 lo explica.
 
 Ha terminado cuando leas «Taller listo».
-'''), code(TALLER + P_EXTRA, True), md('''
+'''), code(TALLER + P_EXTRA.replace(FINAL, '') + P_APRENDE + FINAL, True), md('''
 ## 2. Ver el resultado
 
 Pulsa ▶. El ordenador calcula el movimiento, le hace fotos y las une en un vídeo. Tarda unos segundos. Si el vídeo no arranca solo, pulsa sobre él.
@@ -317,6 +243,27 @@ Pulsa ▶. El ordenador calcula el movimiento, le hace fotos y las une en un ví
 **Qué acabas de ver.** La mano está tumbada con la palma hacia arriba. Primero levanta los tres dedos largos, uno tras otro, y dobla el pulgar. Después los devuelve a su sitio en orden contrario.
 
 Nada de eso es un dibujo animado. Nadie ha dibujado las posiciones intermedias. Solo se le ha dado una orden a cada motor, y el simulador ha calculado cómo responde un dedo de verdad, con su peso, su motor y su rozamiento. Es como la diferencia entre un dibujo de una pelota que bota y una pelota de verdad que bota: aquí la pelota es «de verdad», aunque sea de números.
+
+### Los tres protagonistas
+
+Acabas de verlos trabajar juntos. Todo el curso gira alrededor de ellos:
+
+| Personaje | Qué es | En una persona sería… |
+|---|---|---|
+| **La mano** | Una mano robótica llamada LEAP: tres dedos largos y un pulgar, movidos por 16 motores | El cuerpo |
+| **El simulador** | MuJoCo, un programa que calcula cómo se mueve la mano según las leyes de la física | El mundo en el que vive: su peso, el suelo, los golpes |
+| **La cámara** | Un ojo que mira la mano y le hace fotos | Los ojos |
+
+La idea central del curso es esta: **la mano va a aprender sobre sí misma mirándose**. Un bebé se pasa semanas observando sus propias manos hasta descubrir que son suyas y cómo se mueven. Nuestra mano hará lo mismo: manda órdenes a sus motores, se ve moverse en la cámara y, a base de repetirlo, va entendiendo su propio cuerpo. Solo después, cuando se conozca bien, aprenderá a tocar y coger cosas del mundo.
+
+```text
+        orden ──► los motores mueven el dedo
+          ▲                    │
+          │                    ▼
+   aprende de lo que ve ◄── foto ◄── la cámara
+```
+
+Al principio de este cuaderno la orden la das tú y la foto la miras tú. En el apartado 7 lo hará ella.
 '''), md('''
 ## 3. Conoce la mano
 
@@ -365,6 +312,8 @@ Haz clic dentro de la celda, borra el `60`, escribe otro número entre 0 y 90 y 
 
 Aquí tienes otra ya escrita, con el pulgar:
 '''), code('mover("pulgar", 40)'), md('''
+**Antes de seguir, adivina.** Con 60 grados, la yema del índice sale en la fila 115. Con 45, ¿saldrá más arriba o más abajo en la foto? Decídelo y compruébalo cambiando el número. Adivinar antes de ver el resultado, aunque falles, es una de las mejores maneras de aprender. Lo harás durante todo el curso, y la mano también.
+
 ## 5. La orden y el sensor no coinciden del todo
 
 Debajo de cada vídeo salen varias cifras. Las dos primeras son la clave de este apartado:
@@ -425,7 +374,9 @@ Cuando aprendas bucles y condiciones, en el tema 0.3, escribirás tú mismo este
 
 Ahora junta las tres. La celda manda el índice a cuatro ángulos distintos y, en cada uno, apunta la orden, lo que dice el sensor y dónde ve la cámara la yema roja.
 '''), code('tres_formas([0, 30, 60, 90])'), md('''
-Mira la tabla con calma, columna por columna. Hay tres cosas que aprender de ella.
+Mira la tabla con calma, columna por columna. En la primera fila el sensor marca **−1,5**: con el dedo estirado, su peso lo hace caer un poco por debajo del cero, hacia el suelo. El signo menos dice solo eso, «al otro lado del cero», como los grados bajo cero de un termómetro.
+
+Hay tres cosas más que aprender de ella.
 
 **Primera: la cámara no ve grados.** No hay ningún número de la foto que diga «60». La cámara solo sabe que hay un grupo de píxeles rojos en la columna 310, fila 115. Que eso signifique «el dedo está a 59 grados» es algo que **hay que aprender**. Nosotros lo sabemos porque tenemos el sensor al lado; la mano, al principio, no lo sabe.
 
@@ -435,7 +386,7 @@ Mira la tabla con calma, columna por columna. Hay tres cosas que aprender de ell
 
 ### 6.5. La cámara también ve el rebote
 
-En el apartado 5 viste que el dedo se pasa y vuelve. La celda repite el movimiento a 60 grados y, durante medio segundo, apunta 125 veces por segundo lo que mide el sensor y dónde ve la cámara la yema.
+En el apartado 5 viste que el dedo se pasa y vuelve. La celda repite el movimiento a 60 grados y, durante un segundo, apunta 125 veces lo que mide el sensor y dónde ve la cámara la yema.
 '''), code('seguir_con_la_camara()'), md('''
 Las dos gráficas cuentan la misma historia con idiomas distintos:
 
@@ -446,22 +397,63 @@ Esta es la primera prueba de algo en lo que se apoya todo el curso: **lo que la 
 
 > **Para recordar:** una foto es una tabla de píxeles; cada píxel tiene una columna, una fila y un color. La cámara no ve ángulos, ve colores en sitios. Aprender qué orden produce qué foto es el corazón del curso.
 '''), md('''
-## 7. Dónde está el aprendizaje
+## 7. La mano aprende por primera vez
 
-De momento, en ningún sitio, y conviene tenerlo claro. **Esta mano no sabe nada.** La decisión de ir a 60 grados la has tomado tú, y quien ha mirado el vídeo has sido tú.
+Hasta aquí, **la mano no sabe nada**. La decisión de ir a 60 grados la has tomado tú, y quien ha mirado el vídeo has sido tú. Vamos a cambiar eso.
 
-Lo que sí hay ya son las piezas de las que saldrá todo lo demás:
+Le vas a pedir algo que nadie le ha explicado: **«pon tu yema roja en esta fila de tu foto»**. No le dirás cuántos grados hacen falta, porque eso es justo lo que tiene que averiguar.
 
-> una orden sale, algo se mueve, un sensor cuenta qué ha pasado y una cámara lo ve.
+### 7.1. El examen, antes de aprender
 
-Un recién nacido empieza igual. Agita el brazo sin saber que es suyo, lo ve pasar por delante de sus ojos y siente el tirón. Hacia los tres meses se queda mirando sus manos con mucha atención. Repetido miles de veces, descubre qué orden produce qué movimiento, y qué movimiento produce qué imagen.
+La celda le pide cinco filas distintas. Como no sabe nada, en cada una elige un ángulo al azar, como quien contesta un examen sin haber estudiado.
+'''), code('''experiencia.clear()
+examinar()'''), md('''
+Un desastre, como era de esperar: falla por unas 44 filas de media, y si alguna le sale bien es por suerte.
+
+### 7.2. Practicar
+
+Ahora la dejamos sola. Hará **20 intentos**: en cada uno se manda una orden al azar, mira su foto y apunta en su memoria dos cosas: *qué ordené* y *dónde me vi*. No le decimos si lo ha hecho bien o mal. El vídeo enseña sus 20 fotos, una detrás de otra.
+'''), code('''practicar(20)'''), md('''
+Parece que mueve el dedo sin ton ni son, y así es. Los bebés hacen lo mismo con los brazos, y tiene nombre: **balbuceo motor**. No es un juego inútil. De esos 20 apuntes la mano saca **una regla**: cuántos grados hay que girar por cada fila que quiere subir.
+
+### 7.3. El mismo examen, después de practicar
+
+Las cinco filas de antes. **Ninguna de las cinco le ha salido mientras practicaba**: son casos nuevos para ella. ¿Cuánto crees que fallará ahora?
+'''), code('''examinar()'''), md('''
+Ahora falla por una fila como mucho. Una fila es un solo píxel.
+
+**Nadie le ha dicho cuántos grados hacen falta. Lo ha descubierto moviéndose y mirándose.** Eso es aprender, y es de lo que trata este curso entero.
+
+### 7.4. Pídele tú algo
+
+Escribe la fila que quieras, entre 120 y 240, y pulsa ▶. La raya amarilla es lo que le pides; la cruz blanca, dónde se ha puesto.
+'''), code('''llevar_a(180)'''), md('''
+### 7.5. ¿Cuánta práctica hace falta?
+
+Prueba con un solo intento, y examínala otra vez:
+'''), code('''practicar(1)
+examinar()'''), md('''
+Con un solo intento elige siempre la misma orden, la única que conoce. No ha podido sacar ninguna regla: para saber cómo cambia algo hay que verlo cambiar. **Cambia el 1** por un 2, un 3 o un 10 y mira a partir de cuántos intentos acierta.
+
+### 7.6. Hasta dónde llega lo que sabe
+
+Vuelve a practicar 20 veces, siempre con órdenes de entre 15 y 60 grados. Después le pedimos la fila 75, a la que nunca se ha acercado:
+'''), code('''practicar(20)
+llevar_a(75)'''), md('''
+Falla por 11 filas, bastante más que antes, y no se ha dado cuenta: ha elegido su orden con la misma seguridad. **Quien aprende solo es de fiar en lo que se parece a lo que ha practicado.** Vale para esta mano, para el robot más caro del mundo y para las personas. Volverá durante todo el curso.
+
+> **Para recordar:** aprender es probar, mirar qué ha pasado, guardarlo y sacar una regla que sirva para casos nuevos. Y toda regla tiene un sitio donde deja de valer.
+
+### 7.7. Qué ha aprendido, y qué no
 
 | | ¿Quién decide la orden? | ¿Quién mira el resultado? |
 |---|---|---|
-| Hoy, en 0.1 | Tú, escribiendo un número | Tú, mirando el vídeo |
-| Cuando la mano aprenda | Ella | Ella, comparando lo que quería con lo que siente y con lo que ve |
+| Apartados 4 a 6 | Tú, escribiendo un número | Tú, mirando el vídeo |
+| Apartado 7 | **Ella** | **Ella**, comparando lo que quería con lo que ve |
 
-Entrenar un robot será pasar la mano de la primera fila a la segunda. Para poder ayudarla, primero hay que entender muy bien estas piezas, y por eso el curso empieza aquí.
+Entrenar un robot es pasar de la primera fila a la segunda. Pero seamos justos con lo que has visto: todavía no es una red neuronal. Es una regla muy sencilla, con unos pocos números, que vale para un solo dedo. Lo que quiere conseguir se lo sigues diciendo tú. El resto del curso hace esto mismo cada vez más grande: con los 16 motores, con tacto, con objetos y con una red que saca reglas que nadie sabría escribir.
+
+En el cuaderno Py0.5b programarás tú esta mano que aprende, línea a línea.
 
 **Dónde falla la comparación con un bebé.** Un bebé tiene tacto, oído, hambre y una familia que le habla. Esta mano solo tiene 16 motores, 16 sensores de ángulo y una cámara, y no siente nada en el sentido humano. La comparación sirve para ordenar qué se aprende primero, no para decir que la mano piense como una persona.
 '''), md('''
@@ -499,7 +491,7 @@ else:
     print("Hito sin superar: comprueba que mi_angulo está entre 0 y 90")'''), md('''
 Junto a cada prueba sale un par de números entre corchetes, como `[326, 158]`: la columna y la fila donde la cámara ve la yema. Fíjate en que cada ángulo da un sitio distinto en la foto.
 
-Las líneas de esta celda, en orden. No hace falta memorizarlas: las palabras `for` e `if` se enseñan despacio en el tema 0.3.
+Las líneas de esta celda, en orden. No hace falta memorizarlas: las palabras `for` e `if` se enseñan despacio más adelante.
 
 | Línea | Qué hace |
 |---|---|
@@ -520,16 +512,34 @@ Las líneas de esta celda, en orden. No hace falta memorizarlas: las palabras `f
 | `if fallos == 0:` y `else:` | Si no hubo fallos, hito superado; si no, avisa |
 
 Las líneas metidas hacia la derecha pertenecen a la línea de arriba que termina en dos puntos. Es como sangrar una lista dentro de otra.
-'''), md('''
-## 9. Por dentro: la celda del taller
 
-Para verla, haz doble clic sobre su título, «1. Preparar el taller». Puedes seguir el curso sin dominar esto: vuelve cuando quieras saber qué hay detrás. Las líneas que empiezan por `#` son notas para personas, y el ordenador las ignora.
+## 9. Antes de cerrar
+
+Tapa la pantalla y contesta con tus palabras. No hay nota: es para que se quede.
+
+1. ¿Qué diferencia hay entre lo que **ordenas** y lo que mide el **sensor**?
+2. La cámara no ve grados. ¿Qué ve?
+3. ¿De dónde sacó la mano la regla del apartado 7?
+
+<details>
+<summary>Respuestas</summary>
+
+1. La orden es lo que pides; el sensor dice lo que ha pasado. Casi nunca son iguales, porque el dedo pesa y el motor cede un poco.
+2. Colores en sitios: la yema es una mancha roja en una columna y una fila. Que eso signifique «45 grados» hay que aprenderlo.
+3. De su experiencia: 20 intentos al azar, apuntando qué ordenó y dónde se vio.
+
+</details>
+'''), md('''
+## 10. Por dentro: la celda del taller
+
+**Este apartado es de consulta: hoy puedes saltártelo entero.** En Py0.5b recorrerás esa celda despacio, trozo a trozo. Para verla ahora, haz doble clic sobre su título, «1. Preparar el taller». Las líneas que empiezan por `#` son notas para personas, y el ordenador las ignora.
 
 **A. Traer las herramientas**
 
 | Línea | Qué hace |
 |---|---|
-| `!pip install ...` | Instala el simulador y el programa de vídeo. `!` significa que la orden es para el ordenador, no para Python; `-q`, que lo haga sin llenar la pantalla. `mujoco==4.2.0` y `mediapy==1.2.7` piden versiones exactas, para que el resultado sea hoy el mismo que dentro de un año |
+| `import sys` | Abre la herramienta que sabe qué Python está ejecutando este cuaderno |
+| `!{sys.executable} -m pip install ...` | Instala, en ese mismo Python, el simulador y el programa de vídeo. `!` significa que la orden es para el ordenador, no para Python; `-q`, que lo haga sin llenar la pantalla. `mujoco==4.2.0` y `mediapy==1.2.7` piden versiones exactas, para que el resultado sea hoy el mismo que dentro de un año |
 | `!test -d menagerie ...` | Si la carpeta `menagerie` no está, la descarga con `git clone`. Es la colección pública de robots de MuJoCo. Las opciones evitan bajar los demás robots |
 | `!cd menagerie && git sparse-checkout ...` | Entra en la carpeta, pide solo la mano LEAP y elige una versión fija, identificada por ese código largo. En las dos líneas, `2>/dev/null` calla los avisos de la descarga |
 
@@ -599,19 +609,33 @@ Para verla, haz doble clic sobre su título, «1. Preparar el taller». Puedes s
 | `donde_ve_cada_yema()` | Una foto con las cuatro cruces y la columna y la fila de cada yema |
 | `tres_formas(angulos)` | Para cada ángulo de la lista: orden, sensor y posición en la foto, más una foto pequeña de cada uno |
 | `seguir_con_la_camara()` | Manda el índice a 60 y, cada 4 pasos, apunta el tiempo, el sensor y la fila de la yema. Después dibuja las dos gráficas |
+
+**H. La mano aprende**
+
+| Orden | Qué hace |
+|---|---|
+| `probar(orden)` | Un intento: da la orden al índice, espera 2 segundos y devuelve la fila donde se ve la yema |
+| `practicar(intentos)` | Vacía la memoria, hace los intentos con órdenes al azar de entre 15 y 60 grados y los guarda en `experiencia` |
+| `sacar_la_regla()` | Empieza sin saber nada (`k = 0`) y repasa 200 veces los intentos, corrigiendo `k` un poquito cada vez que se equivoca. `k` son los grados por cada fila |
+| `elegir_orden(meta, azar)` | Sin experiencia, elige al azar; con ella, usa la regla |
+| `examinar()` | Pide cinco filas y mide el fallo de cada una |
+| `llevar_a(meta)` | Pide una fila, la dibuja en amarillo y enseña dónde ha quedado la yema |
 '''), md('''
-## 10. Si algo no sale
+## 11. Si algo no sale
 
 | Qué ves | Qué pasa y qué hacer |
 |---|---|
 | `NameError: name 'mover' is not defined` | El taller no está preparado. Ejecuta la celda 1 |
-| Vuelves al día siguiente y nada funciona | Colab y Jupyter olvidan lo que había preparado al cerrar o tras un rato sin uso. El texto sigue ahí: ejecuta otra vez la celda 1 |
+| `NameError: name 'indice' is not defined` | Faltan las comillas. Es `mover("indice", 60)`, no `mover(indice, 60)` |
+| `TypeError: mover() takes 2 positional arguments but 3 were given` | Has escrito un decimal con coma. En el código van con punto: `45.5`, no `45,5` |
+| `ModuleNotFoundError`, o un error largo al ejecutar la celda 1 | Casi siempre es el *kernel* de otro proyecto. Elige «Curso robótica (mano LEAP)», como al principio |
+| Vuelves al día siguiente y nada funciona | El cuaderno olvida lo que había preparado al cerrar o tras un rato sin uso. El texto sigue ahí: ejecuta otra vez la celda 1 |
 | `Error opening file 'menagerie/...` | Se cortó la descarga de la mano. Ejecuta otra vez la celda 1 |
 | `SyntaxError` | Falta una comilla, una coma o un paréntesis. Compara con `mover("indice", 60)` |
 | «La cámara no ve la yema» | Algo la tapa, o el dedo ha salido de la foto. Con un solo dedo movido y de 0 a 90 grados no debería pasar |
 | La celda lleva más de dos minutos con el asterisco | Menú *Kernel* en Jupyter, o *Entorno de ejecución* en Colab, opción de reiniciar, y empieza por la celda 1 |
 
-## 11. Palabras nuevas
+## 12. Palabras nuevas
 
 | Palabra | Qué es |
 |---|---|
@@ -625,8 +649,11 @@ Para verla, haz doble clic sobre su título, «1. Preparar el taller». Puedes s
 | Píxel | Cada cuadradito de una foto digital. Tiene un solo color |
 | Columna y fila | La dirección de un píxel: cuántos hay desde la izquierda y cuántos desde arriba |
 | Yema | La punta del dedo. Aquí lleva una pegatina de color |
+| *Kernel* | El programa que ejecuta las celdas y recuerda lo que han hecho |
+| Balbuceo motor | Moverse al azar para descubrir qué hace cada orden |
+| Aprender | Sacar de la experiencia una regla que sirve para casos nuevos |
 
-**Sigue en C0.1**, el cuaderno de ciencia de este tema: qué ha hecho el simulador entre foto y foto para que el dedo se moviera así, y qué hace la cámara mientras tanto.
+**Sigue en Py0.1**: tus primeras líneas de Python, en dos ratos de una hora. Después, en C0.1, verás qué ha hecho el simulador entre foto y foto para que el dedo se moviera así.
 ''')]
 
 # ============================================================ C0.1
@@ -759,12 +786,16 @@ En P0.1 escribiste `mover("indice", 60)` y el dedo se movió, se pasó un poco y
 1. **Cómo calcula el simulador el movimiento.** La respuesta corta: corta el tiempo en trocitos de 2 milésimas de segundo. En cada trocito mira cómo está la mano y calcula cómo estará en el siguiente. Repite eso 500 veces por cada segundo.
 2. **Qué hace la cámara.** La respuesta corta: mira sin tocar. No cambia nada de la física, pero produce muchísimos más números que la propia física, y ninguno de ellos dice directamente dónde está el dedo.
 
-Primero lo verás, después lo entenderás y al final harás la misma cuenta que hace MuJoCo. Solo se usan sumas y multiplicaciones. Las celdas ya están escritas: basta con pulsar ▶, de arriba abajo. Los resultados que ya aparecen son de una ejecución de prueba y se sustituyen por los tuyos.
-'''), md('''
+Primero lo verás, después lo entenderás y al final harás la misma cuenta que hace MuJoCo. Solo se usan sumas y multiplicaciones. Las celdas ya están escritas: basta con pulsar ▶, de arriba abajo. Los resultados que ya aparecen son de una ejecución de prueba y se sustituyen por los tuyos. Hay dos «✏ Tu turno», con corrector, para que hagas tú la cuenta.
+'''), recuerda([
+    ("En P0.1 pediste 60 grados y el sensor marcó 59,1. ¿Por qué no coinciden?", "El motor tira del dedo como una goma elástica. Cerca de la meta ya casi no está estirada, y el peso del dedo le gana el último tramo."),
+    ("Si la yema **sube** en la foto, ¿su número de fila crece o baja?", "Baja: las filas se cuentan desde arriba."),
+    ("Tras practicar 20 veces, la mano acertaba filas que nunca le habías pedido. ¿Qué había aprendido?", "Una regla: cuántos grados hay que girar por cada fila. La sacó de sus propios intentos."),
+]), md('''
 ## 1. Preparar el taller
 
 Igual que en P0.1. Cada cuaderno es independiente, así que hay que prepararlo de nuevo. Espera a leer «Taller listo».
-'''), code(TALLER + C_EXTRA, True), md('''
+'''), code(TALLER + CORRECTOR + C_EXTRA, True), md('''
 ## 2. Verlo: el movimiento es un taco de fotos
 
 ¿Has visto esos taquitos de papel con un dibujo en cada hoja, que al pasarlas deprisa parecen moverse? Se llaman **folioscopios**. Un simulador hace algo parecido, con una diferencia: **no dibuja las hojas, las calcula**.
@@ -822,7 +853,12 @@ Parte un segundo en 1000 trozos iguales. Cada uno es una **milésima**. Coge 2: 
 | 1 hora | 30 000 × 60 | 1 800 000 |
 
 La primera fila explica el `PASOS_POR_FOTO = 20` de P0.1. El vídeo enseña 25 fotos por segundo, suficientes para que el ojo humano vea un movimiento seguido. La física necesita ir mucho más fina: por cada foto que ves hay 20 pasos calculados.
-'''), md('''
+'''), *turno('''
+En P0.1, cada intento de la mano duraba 2 segundos y hacía 20 intentos. ¿Cuántos pasos calculó el simulador en total? Escribe la cuenta en lugar de los tres puntos; multiplicar es `*`.
+''', '''pasos = ...
+comprueba(pasos, 20000)''', ['''pasos = 20 * 2 * 500'''],
+    "En un segundo caben 500 pasos.",
+    "20 intentos × 2 segundos = 40 segundos, y 40 × 500 = 20 000 pasos. Toda esa práctica le costó al ordenador menos de un segundo de cuentas; lo que más tarda son las fotos."), md('''
 ## 5. Un paso, hecho a mano
 
 Dentro de cada paso, la regla $f$ hace dos cosas:
@@ -849,7 +885,13 @@ En la segunda fila, «ángulo antes» es ese 1,531: **el final de un paso es el 
 
 La velocidad crece de fila en fila, porque el motor sigue tirando. Por eso cada avance es mayor que el anterior. Si al sumar una fila te baila la última cifra, es por el redondeo: en pantalla salen tres decimales, pero la cuenta lleva muchos más. El cuaderno C0.2 lo explica.
 
-¿Coinciden solo esos seis pasos? Comprobemos mil.
+'''), *turno('''
+Ahora un paso entero, hecho por ti. El dedo está a 20 grados y va a 500 grados por segundo. ¿A qué ángulo estará en el paso siguiente? En el código, los decimales van con punto: `0.002`.
+''', '''angulo_nuevo = ...
+comprueba(angulo_nuevo, 21)''', ['''angulo_nuevo = 20 + 500 * 0.002'''],
+    "Dónde estarás = dónde estás + velocidad × tiempo.",
+    "Avanza 500 × 0,002 = 1 grado. Acabas de hacer a mano lo que MuJoCo hace 500 veces por segundo."), md('''
+¿Coincide nuestra cuenta con MuJoCo solo en los seis pasos de la tabla? Comprobemos mil.
 '''), code('comprobar_la_regla(1000)'), md('''
 Coinciden todos. Ya sabes con exactitud qué hace MuJoCo con la posición: esa suma, 500 veces por segundo, para cada una de las 16 articulaciones.
 '''), md('''
@@ -958,13 +1000,13 @@ Cuando una mano aprenda, añadiremos azar a propósito, para que explore como un
 - **No es la realidad.** Es una regla escrita por personas, con pesos y rozamientos aproximados. Un dedo de verdad tiene cables, holguras y motores que se calientan.
 - **Su cámara no es una cámara real.** Aquí no hay ruido, ni desenfoque, ni reflejos molestos, ni cambios de luz. Una cámara de verdad añade todo eso, y llevar lo aprendido con fotos perfectas a fotos reales es uno de los grandes retos del final del curso.
 - **No entiende nada.** Hace sumas y multiplicaciones muy deprisa. No sabe qué es un dedo.
-- **No es la mente del robot.** El simulador es el *mundo* en el que vive la mano: su suelo, su peso, su cuerpo. La cámara es su *ojo*. La mente será una red neuronal aparte, que mirará las fotos y decidirá las órdenes. Aquí todavía no está.
+- **No es la mente del robot.** El simulador es el *mundo* en el que vive la mano: su suelo, su peso, su cuerpo. La cámara es su *ojo*. La mente será una red neuronal aparte, que mirará las fotos y decidirá las órdenes. En P0.1 viste su primer esbozo: una regla con unos pocos números, sacada de 20 intentos.
 
 Separar **mundo**, **ojo** y **mente** evita muchas confusiones. En las fórmulas, el mundo es $f$, el ojo es $g$, y la mente será quien mire $o_t$ y elija $a_t$.
 '''), md('''
 ## 11. Por dentro: el código
 
-Los bloques A a F de la celda del taller son los de P0.1 y están explicados allí, en su apartado 9. Aquí va el G. No hace falta dominarlo hoy: `for`, `if` y `def` se enseñan en 0.3.
+Los bloques A a F de la celda del taller son los de P0.1 y están explicados allí, en su apartado 10. Aquí va el G. **Es de consulta: hoy puedes saltártelo.** `for`, `if` y `def` se enseñan en los temas 0.2 y 0.3.
 
 | Línea | Qué hace |
 |---|---|
@@ -1033,9 +1075,10 @@ Los bloques A a F de la celda del taller son los de P0.1 y están explicados all
 | Regla de la cámara ($g$) | Cómo se ve un estado desde donde está el ojo |
 | Determinista | Que con lo mismo de partida da siempre exactamente lo mismo |
 
+**Has terminado el tema 0.1.** Antes de pasar al siguiente, un día de descanso ayuda a que todo se asiente.
+
 **Sigue en P0.2**: guardar posturas enteras de la mano, de los 16 motores a la vez, y descubrir que la mano puede reconocer su postura con solo mirarse.
 ''')]
 
-save('P0.1_ver_moverse_la_mano.ipynb', P)
-save('C0.1_que_es_un_simulador.ipynb', C)
-print('Cuadernos escritos en', OUT)
+terminar([(AQUI, "P0.1_ver_moverse_la_mano.ipynb", P, "HITO 0.1 SUPERADO"),
+          (AQUI, "C0.1_que_es_un_simulador.ipynb", C, "")], sys.argv)

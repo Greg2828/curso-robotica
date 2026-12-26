@@ -1,10 +1,12 @@
 # Cómo se hace un cuaderno del curso
 
-Normas para Claude Code. El modelo que hay que imitar es el tema 0.1: lee sus dos cuadernos y `etapa-0/0.1/generar_cuadernos.py` antes de escribir otro.
+Normas para Claude Code. El modelo que hay que imitar es el tema 0.3: lee sus tres cuadernos y `etapa-0/0.3/generar_cuadernos.py` antes de escribir otro.
 
-## Dos cuadernos por tema
+## Los cuadernos de un tema, en el orden en que se estudian
 
 - **P, práctica:** se ve el resultado, se mueve o entrena la mano y se mide. Al final calcula e imprime el hito.
+- **Py, Python** (en la etapa 0): las piezas de Python que acaban de salir en P, con calma y con muchos ejercicios, en ratos de una hora como mucho. Ver «Cuadernos Py».
+- **El orden depende de qué hace falta antes.** En 0.1, 0.2 y 0.3 se empieza por P. En 0.4 y 0.5 se empieza por Py, porque P se apoya en leer errores y en NumPy.
 - **C, ciencia:** explica qué ha pasado al nivel de un ingeniero, bajando hasta el álgebra o el cálculo más elemental.
 - Los entrenamientos largos van en un cuaderno aparte, conectado al P, que guarda su progreso y se puede reanudar.
 - Nombres: `etapa-N/N.M/PN.M_titulo.ipynb`, `CN.M_titulo.ipynb` y `generar_cuadernos.py`.
@@ -19,7 +21,11 @@ Normas para Claude Code. El modelo que hay que imitar es el tema 0.1: lee sus do
 
 - De arriba abajo: ver el resultado, intuición, matemáticas y código línea a línea.
 - Castellano de España. Cada término y cada símbolo se explica desde cero, con un ejemplo cotidiano, la primera vez que sale.
-- Cuadernos largos y completos, uno por tema. Sin ejercicios ni preguntas al final, salvo que gregori los pida.
+- Cuadernos completos, pero partidos en ratos: di al principio cuánto se tarda y dónde se puede parar.
+- **Ejercicios «✏ Tu turno»**, aprobados por gregori el 26-12-2026: entre 2 y 6 por cuaderno, cortos, con corrector (`comprueba`), pista y solución escondidas, justo después de la idea que practican. El hito tiene que exigir algo hecho por el alumno: que no se supere solo con pulsar ▶. La excepción es P0.1, que no pide programar.
+- **«¿Te acuerdas?»** al empezar cada cuaderno, menos P0.1 y Py0.1: tres preguntas de cuadernos anteriores con la respuesta escondida (`recuerda`).
+- El apartado «Por dentro», con el código de la celda del taller, es de consulta: dilo siempre.
+- No escribas «falla por suerte», «ninguna la ha visto» y frases así sin comprobarlo con los datos.
 - Di qué está simplificado y qué no se ha comprobado.
 - Símbolos ya presentados: `s_{t+1} = f(s_t, a_t)`. El «mundo» es `f`; la «mente» es quien elige `a_t`.
 - **Eje del curso: la relación cámara-mano.** La mano aprende sobre sí misma viéndose, y después usa ese conocimiento para actuar sobre el mundo. Desde el tema 0.1, todo cuaderno P incluye la sección «Lo que ve la mano»: compara orden, sensor y cámara con cifras medidas, y dice qué no ve la cámara (oclusiones, límites del método).
@@ -31,7 +37,9 @@ Normas para Claude Code. El modelo que hay que imitar es el tema 0.1: lee sus do
 
 - Celda 1, «Preparar el taller», plegada: instala, descarga la mano y define las funciones comunes. Las demás son cortas.
 - Al final, una tabla explica el código línea a línea.
-- Se entrega ejecutado, con resultados guardados en todas las celdas menos la 1.
+- Se entrega ejecutado, con resultados guardados en todas las celdas menos la 1 y los ejercicios, que van sin estrenar.
+- **Piezas comunes en `herramientas/cuaderno.py`:** el taller (`TALLER`, y `DIECISEIS` desde 0.2), el corrector (`CORRECTOR`), y las funciones `md`, `code`, `turno`, `con_huecos`, `recuerda` y `terminar`. Cada tema las importa; no copies el taller en cada programa. Si cambias ahí el taller, regenera todos los cuadernos.
+- **Instalar con `!{sys.executable} -m pip`**, no con `!pip`: en VS Code, sin el entorno activado, `!pip` es el del sistema y sale un error rojo (`externally-managed-environment`).
 - Versiones fijas: MuJoCo 4.2.0, mediapy 1.2.7 y Menagerie `0b8773ab17a2472e819ac366cd9f73d4df352435`.
 - Debe funcionar igual en Colab y en la Raspberry. Nada de rutas propias de esta máquina.
 
@@ -62,33 +70,39 @@ Normas para Claude Code. El modelo que hay que imitar es el tema 0.1: lee sus do
 - Buscador de yemas en Python puro (dos bucles, `imagen[fila, columna]` con `int`): unos 130 ms por foto en la Raspberry, frente a 2,6 ms el de NumPy (unas 50 veces más lento). Da exactamente el mismo centro. Con `tolist()` bajaría a unos 14 ms, pero no se enseña aún.
 - Primer paso del índice ordenado a 60: 0 → 1,531183 grados, velocidad 765,59 grados/s, igual que `qvel`. Fotos a los 10 y 20 pasos: filas 212 y 102 (−5500 filas/s; sensor 1558 grados/s).
 - Recta fila → ángulo con los puntos (205; 28,6) y (115; 59,1), 0,339 grados por fila: error menor de 1 grado entre 15 y 60 grados; +3,3 a 0, −4,1 a 75 y −12,4 a 90.
-- Proyección de la cámara del curso: con `lookat`, distancia, acimut, inclinación y 45 grados de campo se predice el píxel de cada yema con 2 píxeles de error como mucho (Py0.1, `§matrices`).
-- Adivinar el ángulo del índice con fotos de 36 × 48 y el recuerdo más parecido: 1,1 grados de error con 48 fotos y 10,2 con 3. Red de 16 neuronas en NumPy, orden → píxel: 0,8 píxeles en el examen con 64 datos; la mejor recta, 7,0.
-- Con orden de 45 grados, el índice se queda en 43,8 (Tierra), 44,8 (Luna), 41,9 (Júpiter) y 45,0 (sin gravedad). El motor hace fuerza = 3 × (orden − ángulo) − 0,01 × velocidad, en radianes.
-- `mediapy.write_image` guarda en PNG aunque el nombre acabe en `.jpg`; para JPG hace falta `fmt="jpeg"`.
 - Sin `astype(int)`, la regla del rojo deja pasar 14.575 píxeles en lugar de 1.510, sin ningún mensaje de error. Con dos yemas rojas, `buscar_yema` da el punto medio entre las dos, que cae en el suelo.
-- Llevar la yema del índice a la fila 150 (proyecto de Py0.1, semilla 1): la mejor de 20 órdenes al azar entre 15 y 60 grados queda a 4 filas. Con la recta aprendida de esos mismos 20 intentos (0,3265 grados por fila), las metas entre 130 y 220 salen a 1 fila como mucho; fuera de lo practicado (75 y 275) falla 11 y 6 filas.
+- Llevar la yema del índice a la fila 150 (P0.1, apartado 7, y proyecto de Py0.5b; semilla 1): la mejor de 20 órdenes al azar entre 15 y 60 grados queda a 4 filas. Con la recta aprendida de esos mismos 20 intentos (0,3265 grados por fila), las metas entre 130 y 220 salen a 1 fila como mucho; fuera de lo practicado (75 y 275) falla 11 y 6 filas. Antes de aprender, con órdenes al azar, falla 44 filas de media en las cinco metas del examen de P0.1. Con 2 o 3 intentos ya acierta a 2 filas; con uno solo, no.
+- **Buscador verde sin `int(...)`** (paciente 3 de P0.4): acepta 15.502 píxeles en lugar de 1.423, porque la piel de la mano, por ejemplo `[167, 185, 214]`, pasa la regla al desbordarse (167 × 2 = 334 → 78). Con la mano abierta da (305, 195) en vez de (390, 268), y en el puño «ve» un corazón que está tapado. Solo avisa con un `RuntimeWarning`.
+- Orden sin pasar a radianes con la postura «victoria»: los motores con orden 0 quedan bien y los demás van al tope o chocan. Con `range(15)`, el único que falla es la punta del pulgar.
+- PNG devuelve la foto idéntica (60 KB). JPG ocupa 16 KB, cambia los colores y quita unos 46 de los 1.510 píxeles rojos. Con `mediapy.write_image` hay que poner `fmt="jpeg"`: la extensión del nombre no basta.
+- **Tamaño y distancia:** con una cámara que mira de frente la yema, píxeles × distancia² es casi constante (3303 a 20 cm, 811 a 40, 197 a 80). Deducir así la distancia falla menos de 1 cm entre 25 y 80 cm. Con la cámara fija del curso falla 4,5 cm con el índice a 45 grados y, en el puño, dice 221 cm en vez de 44, porque la yema está medio tapada.
+- **Retrato de los 16 motores** (barrido de 10 posturas cada uno, con los demás a 0; unos 8 segundos). No llegan 7: los tres «lado» (chocan con el dedo vecino y lo empujan), los tres «medio» (−24 en lugar de −29) y el nudillo del pulgar (84 de 140). Interpolando en esa tabla, 96 de 96 órdenes nuevas salen a 2 píxeles o menos.
+- **El giro del pulgar no se ve** con el pulgar recto (4 píxeles en todo su recorrido). Con el nudillo del pulgar a 60, la yema va de (202, 206) a (164, 81).
+- Pendiente de la fila respecto a la orden (nudillo del índice): −3,1 filas por grado hacia los 40 grados y casi 0 entre 95 y 112. La misma fila, la 57, sale con 95 y con 120 grados; la columna las distingue (269 y 246).
+- Para una meta de fila con 10 recuerdos: buscar el más parecido falla hasta 24 filas; una recta ajustada entre 15 y 60 grados, 13 en los extremos; interpolar, 2 como mucho.
 - Las celdas que fallan a propósito llevan la etiqueta `raises-exception`, para que el ejecutor siga adelante.
 
-## Cuaderno Py (Python)
+## Gráficas
 
-- Py0.1 tiene seis partes: Python desde cero (1), las herramientas (2), el taller de P0.1 partido en trozos (3), «Ahora tú» con hito, proyecto, prueba y examen de lectura (4), **las mismas herramientas un escalón más arriba** (5) y las tablas de consulta (6).
-- **La parte 5 es la segunda vuelta** (gregori, 25-12-2026: que las herramientas se expliquen también con los usos más complejos que tendrán en los temas futuros, para no encontrar huecos al llegar). Cada apartado dice antes de qué tema se lee (`CUANDO` en `contexto.py`) y qué apartado de la primera vuelta continúa (`SIGUE`). Todos funcionan sueltos con dos celdas: los ayudantes y el taller entero.
-- **Ningún cuaderno nuevo puede usar una pieza de Python sin explicar.** Antes de entregarlo, pasa `python herramientas/buscar_huecos.py RUTA.ipynb`: dice qué usa que no está en Py0.1. Lo que salga se explica en ese cuaderno la primera vez que aparece, o se añade a Py0.1 si va a repetirse. Cuando uses una pieza de la parte 5, recuerda en una frase qué hace y di en qué apartado de Py0.1 está.
-- **Dónde está cada cosa.** `etapa-0/0.1/generar_python.py` solo monta el cuaderno. Los textos están en `etapa-0/0.1/textos_python/`: `parte_1a.py`, `parte_1b.py`, `parte_2.py`, `parte_3.py`, `parte_4.py` (también la consulta) y `parte_5a.py` a `parte_5e.py`; los recuadros «Para qué te servirá», en `contexto.py`; los dos ayudantes, en `ayudantes.py`, y las funciones comunes, en `piezas.py`.
-- **Los números se ponen solos.** En los textos, los apartados llevan nombre: el título es `## §bucles. Repetir…` y la referencia, `apartado §bucles`. Los ejercicios llevan `§n`. El programa numera todo en orden y se para si una referencia apunta a un apartado que no existe.
-- **Qué comprueba el programa al montar.** Que cada trozo del taller tiene su explicación y que «Entra» y «Sale» cuadran con su código; que el código de la parte 3 es, letra por letra, el de P0.1; que cada apartado tiene su recuadro, y que las líneas del examen de lectura siguen en los cuadernos 0.2 y 0.3. Si cambia el taller de P0.1, se para hasta que se corrija el texto.
-- **Ejercicios.** Se escriben con `turno(enunciado, codigo, solucion, pista, porque)`. Llevan `...` donde va la respuesta, para que la celda se ejecute sin error y diga «Todavía no». La solución se enseña entera, con su `def` o su `for`, para que se pueda copiar tal cual. Antes de entregar, pasa siempre `python etapa-0/0.1/generar_python.py --comprobar`: ejecuta el cuaderno entero con las soluciones puestas y exige que todas den bien. El corrector no debe depender de un número exacto de píxeles, que puede cambiar en Colab: que lo calcule en el momento.
-- **Ayudantes del cuaderno.** `comprueba(tuyo, esperado)` corrige los ejercicios. `%%camara_lenta`, en la primera línea de una celda, la ejecuta línea a línea y enseña en una tabla cómo cambian las cajas (función `lento` de `piezas.py`).
-- Cada apartado de las partes 1 y 2 tiene que funcionar solo, ejecutando antes nada más que la celda de los ayudantes: quien vuelve otro día no empieza desde el principio. Las partes 3 y 4 sí van en cadena. Lo que va de PyTorch, Gymnasium o ROS 2 está marcado como «solo para leer», porque esas bibliotecas no están instaladas y ese código no se ha ejecutado.
-- Cada apartado numerado lleva un recuadro «Para qué te servirá»: la intuición de para qué sirve la herramienta y los temas concretos del índice donde vuelve a salir. Si se cambia el índice, revisa que esos números de tema sigan siendo ciertos. Los adelantos solo usan lo ya enseñado en el cuaderno.
-- **Defectos conocidos de P0.1, sin corregir:** el apartado 6.5 dice «durante medio segundo», y el bucle de `seguir_con_la_camara` dura un segundo (125 vueltas de 4 pasos). Además, en la foto de `presentar_mano`, los letreros «corazón» y «anular» se pisan. Se arregla con `"corazon": (-60, 75)`. Py0.1 lo usa como ejercicio; si se corrige en el taller, hay que quitar ese ejercicio (el programa avisa).
+- Colores de los dedos en las gráficas: índice `#d42020`, corazón `#0f8a5f`, anular `#8e3bd0`, pulgar `#c08a00`. Recuerdan a las pegatinas y se distinguen también con daltonismo (comprobado con un validador). No uses los colores puros de las pegatinas sobre blanco.
+- Un solo eje vertical por gráfica; si hay dos medidas, dos cuadros. Si se dibujan filas de la foto, `invert_yaxis()`, y se dice.
+- Más de cuatro series: una hoja de cuadros pequeños, como el 4 × 4 de P0.5.
+
+## Cuadernos Py (Python)
+
+- Son seis: Py0.1 a Py0.4, Py0.5a y Py0.5b. Hasta el 26-12-2026 eran uno solo, Py0.1, de unas 15 horas; se repartió para que cada pieza de Python llegue cuando se acaba de usar en P. Py0.5b abre el taller de P0.1 trozo a trozo, y su proyecto es programar la mano que aprendía en P0.1.
+- **Dónde está cada cosa.** `etapa-0/generar_python.py` los monta todos. Los textos están en `etapa-0/textos_python/`: los apartados, en `parte_1a.py`, `parte_1b.py`, `parte_2.py`, `parte_3.py` y `parte_4.py`; **qué apartados lleva cada cuaderno, sus ratos, su principio y su final, en `libros.py`**; los recuadros «Para qué te servirá», en `contexto.py`; los dos ayudantes, en `ayudantes.py`.
+- **Los números se ponen solos.** Los apartados llevan nombre: el título es `## §bucles. Repetir…` y la referencia, `apartado §bucles`. Si el apartado está en otro cuaderno, sale «apartado 3 de Py0.3». Los ejercicios llevan `§n`. El programa se para si una referencia no existe.
+- **Qué comprueba el programa al montar.** Que todos los apartados están repartidos; que cada trozo del taller tiene su explicación y que «Entra» y «Sale» cuadran con su código; que el código es, letra por letra, el de P0.1 (menos el bloque H, «La mano aprende», que es el proyecto); que cada apartado tiene su recuadro, y que las líneas del examen de lectura siguen en los cuadernos 0.2 y 0.3.
+- **Ejercicios.** Se escriben con `turno(enunciado, codigo, solucion, pista, porque)`, con `...` donde va la respuesta, para que la celda se ejecute sin error y diga «Todavía no». El corrector no debe depender de un número exacto de píxeles, que puede cambiar en Colab: que lo calcule en el momento.
+- **Ayudantes.** `comprueba(tuyo, esperado)` corrige. `%%camara_lenta`, en la primera línea de una celda, la ejecuta línea a línea y enseña cómo cambian las cajas (función `lento`).
+- Cada apartado de Py0.1 a Py0.5a tiene que funcionar solo, ejecutando antes nada más que la celda de los ayudantes. Py0.5b va en cadena.
+- Si un tema posterior necesita una pieza nueva de Python, se explica en ese tema. Si se cambia el índice, revisa los números de tema de los recuadros.
 
 ## Comprobar antes de entregar
 
-1. Genera los `.ipynb` con su programa.
-2. Pasa `herramientas/buscar_huecos.py` y explica lo que salga.
-3. Ejecútalos enteros con `herramientas/ejecutar_cuaderno.py` y guarda los resultados con `herramientas/entregar_cuaderno.py`.
-4. Compara cada cifra del texto con la salida real.
-5. Comprueba que el hito se supera con casos no vistos al entrenar. Si no se supera, dilo; no rebajes el hito en silencio.
-6. Actualiza «Estado» en `CLAUDE.md` y, si cambia el índice, rehaz su página con `herramientas/publicar_indice.py` y súbela a su artefacto (ver `CLAUDE.md`).
+1. `python etapa-N/N.M/generar_cuadernos.py --entregar`: ejecuta cada cuaderno con las soluciones puestas, exige que todos los ejercicios den bien y que salga el hito, y solo entonces lo escribe. Para uno solo, añade el principio de su nombre: `--entregar P0.3`. Varios a la vez van más rápido, cada uno en su proceso. Se ejecutan en una carpeta provisional con un enlace a `menagerie`, así que no tocan los archivos que haya guardado el alumno (`guardado/`).
+2. Lo mismo con `--huecos`: comprueba que, sin resolver, ninguna celda da un error que no esté avisado. Prueba también que el hito **suspende** con una respuesta mala. (`herramientas/ejecutar_cuaderno.py` y `entregar_cuaderno.py` siguen sirviendo para un cuaderno suelto sin ejercicios.)
+3. Compara cada cifra del texto con la salida real.
+4. Comprueba que el hito se supera con casos no vistos al entrenar. Si no se supera, dilo; no rebajes el hito en silencio.
+5. Actualiza «Estado» en `CLAUDE.md` y, si cambia el índice, rehaz su página con `herramientas/publicar_indice.py` y súbela a su artefacto (ver `CLAUDE.md`).

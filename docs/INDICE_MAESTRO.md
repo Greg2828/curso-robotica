@@ -20,7 +20,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 
 | Etapa | Temas | Estado | Cuadernos |
 |---|---|---|---|
-| 0. El taller | 5 | En curso: 0.1, 0.2 y 0.3 hechos | [P0.1](https://colab.research.google.com/drive/1hST8Fp78BARzNwQ0W93L8oyqxA_Vy4z9) · [C0.1](https://colab.research.google.com/drive/1IWCl16oN9tcIYzuq8BZs4r0YOj8tZZX4) |
+| 0. El taller | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-0`. En Colab hay una versión antigua: [P0.1](https://colab.research.google.com/drive/1hST8Fp78BARzNwQ0W93L8oyqxA_Vy4z9) · [C0.1](https://colab.research.google.com/drive/1IWCl16oN9tcIYzuq8BZs4r0YOj8tZZX4) |
 | 1. Un mundo con física | 5 | Sin empezar |  |
 | 2. Se mueve y se ve | 5 | Sin empezar |  |
 | 3. Se reconoce | 11 | Sin empezar |  |
@@ -124,19 +124,22 @@ Hablar de tú a tú con un ingeniero exige trabajos que se puedan examinar. Cada
 
 ## Cómo usar este índice
 
-Cada tema tiene un número fijo, dos cuadernos y un hito. El número no cambia nunca: si dentro de un año hablamos del 5.1, seguirá siendo pulsar un botón.
+Cada tema tiene un número fijo, dos cuadernos (tres en la etapa 0) y un hito. El número no cambia nunca: si dentro de un año hablamos del 5.1, seguirá siendo pulsar un botón.
 
 - **Cuaderno P, práctica.** Se ve el resultado, se entrena la mano y se mide. Es el que se ejecuta en Colab. Ejemplo: P5.1.
 - **Cuaderno C, ciencia.** Explica qué ha pasado al nivel de un ingeniero, bajando hasta el álgebra o el cálculo más elemental. Ejemplo: C5.1.
-- **Cuaderno Py, Python.** Solo en el tema 0.1, por ahora: Py0.1 enseña Python desde cero y recorre línea a línea todo el código del taller de P0.1. Se estudia entre una lectura de P0.1 y la siguiente.
-- **Hito.** Una cifra que el propio cuaderno P calcula e imprime al final, siempre con casos que la mano no ha visto al entrenar. No es un ejercicio para ti: es la prueba de que la mano ha aprendido.
+- **Cuaderno Py, Python.** En los temas de la etapa 0: enseña con calma, en ratos de una hora como mucho, las piezas de Python que acaban de salir en P. Al final de la etapa, Py0.5b abre el código del taller y programas tú la mano que aprende.
+- **Hito.** Una cifra que el propio cuaderno P calcula e imprime al final, siempre con casos que la mano no ha visto al entrenar. Es la prueba de que la mano ha aprendido y, desde el 0.2, pide también una parte escrita por ti.
+- **«✏ Tu turno» y «¿Te acuerdas?».** Ejercicios cortos con corrector dentro de cada cuaderno, y tres preguntas de repaso al empezar.
 
 El recorrido de un tema es siempre el mismo:
 
-1. Ver el resultado en P.
-2. Leer la intuición y las matemáticas en C.
-3. Volver a P y recorrer el código línea a línea.
-4. Comprobar el hito y pasar al siguiente tema.
+1. Hacer P entero, hasta el hito: ver la mano, tocarla y medir.
+2. En la etapa 0, hacer Py: practicar el Python que acaba de salir.
+3. Leer C: la intuición y las matemáticas de lo que has visto.
+4. Pasar al siguiente tema, mejor otro día.
+
+Los apartados «Por dentro», con el código de la celda del taller, son de consulta. Se leen cuando hay curiosidad, no antes de seguir.
 
 No se pasa de etapa con algún hito obligatorio sin cumplir, porque la siguiente reutiliza lo aprendido. Los temas marcados como «opcional» se pueden saltar sin romper nada.
 
@@ -148,15 +151,26 @@ Aquí se levantan los cimientos: programación, matemáticas y física desde cer
 
 ### Etapa 0. El taller
 
-Para quien no ha programado nunca. La mano ya se mueve en el primer cuaderno; después se explica cómo.
+Para quien no ha programado nunca. En el primer cuaderno la mano se mueve y **aprende**; en el último, ese aprendizaje lo programas tú. Entre los dos está todo lo que hace falta para entenderlo.
+
+| Cuaderno de Python | Qué enseña | Va después de |
+|---|---|---|
+| Py0.1 | Escribir en pantalla, cuentas, variables y textos | P0.1 |
+| Py0.2 | Tipos de datos, listas y diccionarios | P0.2 |
+| Py0.3 | Decidir, repetir y crear funciones; un programa que aprende | P0.3 |
+| Py0.4 | Leer errores, construir un programa, bibliotecas y objetos | C0.3 |
+| Py0.5a | NumPy, fotos, máscaras, azar y gráficas | C0.4 |
+| Py0.5b | El taller de P0.1 línea a línea, y programar la mano que aprende | C0.5 |
+
+En los temas 0.4 y 0.5 el cuaderno de Python va antes que P, porque P se apoya en él.
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 0.1 | Abrir el cuaderno, ver a la mano mover los dedos y mirarla con su ojo: dónde aparece cada yema en la foto | Qué es un simulador: el tiempo cortado en pasos de 2 milésimas; la cámara observa sin cambiar nada, y una foto tiene muchísimos más números que el estado | Un dedo se mueve al ángulo que tú escribes, y la cámara encuentra su yema | Nada |
-| 0.2 | Variables y listas: guardar una postura, mandarla a los 16 motores y reconocerla en la foto | Números, negativos, decimales, orden de las operaciones y unidades; el color como tres números | La mano adopta tres posturas guardadas con nombre, y se reconoce en ellas viéndose en 9 de cada 10 fotos con los motores algo cambiados | 0.1 |
-| 0.3 | Bucles, condiciones y funciones: una coreografía de dedos, y un buscador de yemas escrito por ti que recorre la foto píxel a píxel | Letras que guardan números: qué es una ecuación y cómo se despeja | Secuencia de 5 posturas escrita por ti; tu buscador encuentra las yemas visibles a menos de 2 píxeles del que trae el curso | 0.2 |
-| 0.4 | Leer un mensaje de error, encontrar el fallo y guardar el trabajo, también las fotos | Potencias, raíces, proporciones y porcentajes | Se arreglan tres programas rotos a propósito, uno de ellos de visión, explicados paso a paso | 0.2, 0.3 |
-| 0.5 | Tablas de números con NumPy: la foto como tabla, y primeras gráficas del ángulo de un dedo frente al sitio donde lo ve la cámara | Funciones, gráficas y la pendiente de una recta | Gráfica del recorrido de los 16 motores y de dónde ve la cámara cada yema | 0.3, 0.4 |
+| 0.1 | Abrir el cuaderno, ver a la mano mover los dedos, mirarla con su ojo y verla aprender: practica 20 veces y acierta sitios nuevos de su foto | Qué es un simulador: el tiempo cortado en pasos de 2 milésimas; la cámara observa sin cambiar nada, y una foto tiene muchísimos más números que el estado | Un dedo se mueve al ángulo que tú escribes, y la cámara encuentra su yema | Nada |
+| 0.2 | Variables y listas: guardar una postura, mandarla a los 16 motores y reconocerla en la foto | Números, negativos, decimales, orden de las operaciones y unidades; el color como tres números | La mano adopta tres posturas guardadas con nombre, una inventada por ti, y se reconoce en ellas viéndose en 9 de cada 10 fotos con los motores algo cambiados | 0.1 |
+| 0.3 | Bucles, condiciones y funciones: una coreografía de dedos, y un buscador de yemas escrito por ti que recorre la foto píxel a píxel | Letras que guardan números: qué es una ecuación y cómo se despeja | Secuencia de 5 posturas, con una tuya; tu buscador, con sus líneas clave escritas por ti, encuentra las yemas visibles a menos de 2 píxeles del que trae el curso | 0.2 |
+| 0.4 | Arreglar tres programas rotos: uno da error, otro mueve mal la mano sin avisar y otro confunde la piel con una yema. Guardar el trabajo y el primer diario de la mano: qué sintió y qué vio | Potencias, raíces, proporciones y porcentajes: la distancia entre dos puntos de la foto, y a qué distancia está una yema según lo que ocupa | Los tres programas, uno de ellos de visión, arreglados por ti y probados con posturas nuevas; el diario se recuerda desde su archivo | 0.2, 0.3 |
+| 0.5 | El retrato de la mano: mover cada motor de punta a punta, guardarlo en una tabla de NumPy y dibujar qué siente y qué ve | Funciones, gráficas y pendientes; la mejor recta para unos datos, y acertar entre dos recuerdos | Gráfica del recorrido de los 16 motores y de dónde ve la cámara cada yema; con ella se predice dónde se verá con órdenes no probadas, a menos de 5 píxeles en 30 de 32 | 0.3, 0.4 |
 
 **Técnica profesional:** cuadernos reproducibles, que dan el mismo resultado a cualquiera.
 
@@ -568,3 +582,7 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 24-12-2026 | Hito 0.2 ampliado: además de adoptar las tres posturas, la mano las reconoce en fotos con los motores cambiados hasta 5 grados | Probado: 30 de 30 aciertos con tres juegos de posturas distintos |
 | 24-12-2026 | El índice pasa a una página propia, generada desde `docs/INDICE_MAESTRO.md`; la tabla del recorrido marca la etapa 0 en curso | El documento original no se puede editar desde la Raspberry |
 | 24-12-2026 | Nuevo cuaderno Py0.1, «Python desde cero», en paralelo a P0.1 | gregori vio que el código de P0.1 intimida sin saber Python, y pidió empezar fuerte con Python desde el primer momento |
+| 26-12-2026 | P0.1 termina con la mano aprendiendo: practica 20 veces, saca una regla y acierta filas nuevas de su foto a una fila como mucho | Es el propósito del curso, y tiene que verse el primer día, sin saber programar |
+| 26-12-2026 | Py0.1, de unas 15 horas, se reparte en seis cuadernos: Py0.1 a Py0.4, Py0.5a y Py0.5b. El recorrido de un tema pasa a ser P, Py y C | Cada pieza de Python llega justo después de usarla. Antes, P0.1 mandaba a un cuaderno larguísimo a mitad del primer día |
+| 26-12-2026 | Ejercicios «✏ Tu turno» y repasos «¿Te acuerdas?» en los cuadernos. Los hitos 0.2 y 0.3 piden una parte escrita por el alumno | Los hitos se superaban solo con pulsar ▶. gregori aprobó los ejercicios y dejó la organización del curso en manos de Claude |
+| 26-12-2026 | Hechos P0.4, C0.4, P0.5 y C0.5. En 0.4 y 0.5 el orden es Py, P y C. El hito 0.4 prueba los arreglos con posturas nuevas y añade el diario; el 0.5 añade que el retrato prediga órdenes no probadas | P0.4 necesita saber leer errores, y P0.5, NumPy. Un hito tiene que medirse con casos que no se han visto |

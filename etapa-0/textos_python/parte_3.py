@@ -6,6 +6,7 @@ import re
 
 from .piezas import P_EXTRA, TALLER, code, md, turno
 
+# Los bloques A a G. El H, «La mano aprende», no va aquí: es el proyecto, y lo escribe el alumno
 CODIGO = "\n".join(l for l in (TALLER + P_EXTRA).splitlines() if not l.startswith("#@title"))
 
 
@@ -72,15 +73,11 @@ def mapa_del_taller():
 MAPA, CUANTAS, LINEAS = mapa_del_taller()
 
 INTRO = [md(f'''
-# Parte 3. El taller de P0.1, línea a línea
-
-Vas a ejecutar la celda «Preparar el taller» de P0.1, pero **partida en trozos**: uno por cada bloque y uno por cada función. El código es el mismo, letra por letra, menos la primera línea, que empieza por `#@title`: es un comentario que Colab usa para poner título a la celda y esconder el código.
-
-Todos los trozos van igual: para qué sirve, **el código**, la explicación de sus líneas y una prueba. Lee el código **antes** que la explicación e intenta adivinarlo. Ya conoces todas sus piezas.
-
-Ejecútalos **en orden**: cada uno usa lo que crearon los anteriores. Si vuelves otro día, empieza por la celda de los ayudantes y después esta parte desde aquí.
-
 ## §leer. Cómo se lee un código largo sin asustarse
+
+Vas a ejecutar la celda «Preparar el taller» de P0.1, pero **partida en trozos**: uno por cada bloque y uno por cada función. El código es el mismo, letra por letra. Solo falta el último bloque, «La mano aprende»: ese lo escribirás tú en el apartado §proyecto.
+
+Todos los trozos van igual: para qué sirve, **el código**, la explicación de sus líneas y una prueba. Lee el código **antes** que la explicación e intenta adivinarlo. Ya conoces todas sus piezas. Ejecútalos **en orden**: cada uno usa lo que crearon los anteriores.
 
 El taller tiene {LINEAS} líneas con algo escrito. Nadie lee {LINEAS} líneas de arriba abajo, tampoco los profesionales. Se hace en capas, de lejos a cerca:
 
@@ -124,13 +121,14 @@ EXPLICA["A"] = '''
 
 | Trozo | Qué significa |
 |---|---|
-| `pip install` | Instala bibliotecas de Python |
+| `import sys` | Abre la biblioteca que sabe cosas del propio Python |
+| `!{sys.executable} -m pip install` | Instala bibliotecas en el mismo Python que ejecuta el cuaderno (apartado §bibliotecas) |
 | `-q` | *quiet*, «en silencio»: sin escribir cientos de líneas de progreso |
 | `--disable-pip-version-check` | No avisar de que hay una versión nueva de pip |
 | `mujoco==4.2.0 mediapy==1.2.7` | Las dos bibliotecas que faltan, en una versión exacta |
 | `test -d menagerie` | ¿Existe ya una carpeta llamada `menagerie`? |
 | <code>&#124;&#124;</code> | «Si no»: lo de la derecha solo se hace si lo de la izquierda falla. Así la carpeta se descarga solo la primera vez |
-| `git clone ... URL menagerie` | Descarga una copia de un repositorio de internet, es decir, de una carpeta con todas las versiones de sus archivos, en la carpeta `menagerie`. Es MuJoCo Menagerie, la colección de robots de Google DeepMind, donde está la mano LEAP |
+| `git clone ... URL menagerie` | Descarga una copia de un repositorio de internet en la carpeta `menagerie`. Es MuJoCo Menagerie, la colección de robots de Google DeepMind, donde está la mano LEAP |
 | `--filter=blob:none --sparse` | Descargar solo lo imprescindible: la colección entera es muy grande |
 | `2>/dev/null` | Tirar los mensajes de error a la papelera, para que no asusten si ya estaba todo |
 | `cd menagerie` | Entrar en la carpeta |
@@ -178,12 +176,12 @@ MuJoCo guarda una simulación en **dos objetos** que conviene distinguir desde y
 | `modelo.geom(YEMAS[dedo]).matid = -1` | …quita a su yema el material que trae (`-1` significa «ninguno»), para que use el color que le pongamos… |
 | `modelo.geom(YEMAS[dedo]).rgba = COLORES[dedo] + [1]` | …y le pone su color. `COLORES[dedo] + [1]` pega a los tres colores un 1 de opacidad: totalmente opaca |
 
-`geom` viene de *geometry*: cada forma con la que se construye el modelo es una geometría. En la celda siguiente verás que hay 89, pero no son 89 piezas sueltas. La mano tiene 17, y cada una lleva varias geometrías: una con el dibujo detallado y otras más sencillas para calcular los choques. El suelo es otra más.
+`geom` viene de *geometry*: cada pieza sólida del modelo es una geometría.
 
 ### Pruébalo: mira dentro de los dos objetos
 '''
 PRUEBA["C"] = [code('''print("Motores:", modelo.nu)
-print("Geometrías:", modelo.ngeom)
+print("Piezas sólidas:", modelo.ngeom)
 print("Duración de un paso:", modelo.opt.timestep, "segundos")
 print("Color de la yema del índice:", modelo.geom("if_tip").rgba)
 print("Reloj de la simulación:", datos.time, "segundos")'''), md('''
@@ -418,11 +416,11 @@ nombres = ["rojo > 100", "verde * 3 < rojo", "azul * 3 < rojo", "las tres a la v
 for i in range(4):
     print(f"{nombres[i]:18s} {preguntas[i].sum():6d} píxeles")
 mediapy.show_images(preguntas, titles=nombres, width=240)'''), md('''
-Cada pregunta deja pasar cosas distintas. La primera, buena parte de la mano y hasta las rayas del suelo. La segunda, también la yema magenta, que no tiene verde. La tercera, también la amarilla, que no tiene azul. **Solo la yema roja contesta que sí a las tres.** Eso es lo que hace el `&`.
+Cada pregunta deja pasar cosas distintas. La primera, casi toda la mano. La segunda, también la yema magenta, que no tiene verde. La tercera, también la amarilla, que no tiene azul. **Solo la yema roja contesta que sí a las tres.** Eso es lo que hace el `&`.
 
 La última imagen es lo que «ve» el programa: ni mano, ni suelo, ni dedos. Una mancha.
 
-La regla usa **proporciones**, «tres veces más que», y no valores exactos. Así funciona también en la parte de la yema a la que llega menos luz, donde los tres números bajan a la vez.
+La regla usa **proporciones**, «tres veces más que», y no valores exactos. Así funciona también en la parte de la yema que está en sombra, donde los tres números bajan a la vez.
 
 ### ⚠️ ¿Y si quito el `astype(int)`?
 
@@ -434,14 +432,14 @@ mal = (r > 100) & (v * 3 < r) & (a * 3 < r)
 print("Con astype(int):", es_del_color(imagen, "indice").sum(), "píxeles")
 print("Sin astype(int):", mal.sum(), "píxeles")
 mediapy.show_images([es_del_color(imagen, "indice"), mal], titles=["con astype(int)", "sin astype(int)"], width=300)'''), md('''
-Trece mil píxeles de más, y **ningún mensaje de error**. El programa seguiría tan contento y pondría el centro de la yema en mitad de otro dedo, el corazón. Quitar una línea y ver qué se rompe es una manera estupenda de entender para qué estaba.
+Trece mil píxeles de más, y **ningún mensaje de error**. El programa seguiría tan contento, buscando la yema en medio de la palma. Quitar una línea y ver qué se rompe es una manera estupenda de entender para qué estaba.
 '''), *turno('''
-La yema roja, por el lado al que llega menos luz, tiene píxeles como `[192, 10, 10]`. Haz tú las tres preguntas de la regla del índice, unidas con `and` (es un solo píxel, así que aquí sí vale).
+La yema roja, en su zona de sombra, tiene píxeles como `[192, 10, 10]`. Haz tú las tres preguntas de la regla del índice, unidas con `and` (es un solo píxel, así que aquí sí vale).
 ''', '''r, v, a = 192, 10, 10
 es_de_la_yema = ...
 comprueba(es_de_la_yema, True)''', ['''es_de_la_yema = r > 100 and v * 3 < r and a * 3 < r'''],
     "Las tres preguntas son `r > 100`, `v * 3 < r` y `a * 3 < r`.",
-    "192 es bastante menos que 255, pero la **proporción** se mantiene: 30 sigue siendo mucho menor que 192. En el tema 0.3 convertirás esta línea en una función.")]
+    "192 es bastante menos que 255, pero la **proporción** se mantiene: 30 sigue siendo mucho menor que 192. En el tema 0.3 escribirás esta función.")]
 
 EXPLICA["buscar_yema"] = '''
 ### `buscar_yema`: el centro de la yema
@@ -522,7 +520,7 @@ EXPLICA["lupa"] = '''
 | `def lupa(imagen, punto, lado=8, aumento=20):` | Dos parámetros con valor por defecto |
 | `c, f = punto` | Columna y fila del centro de la lupa |
 | `trozo = imagen[f - lado:f + lado, c - lado:c + lado]` | Recorta un cuadrado de 16 × 16 píxeles alrededor del punto |
-| `grande = np.repeat(np.repeat(trozo, aumento, axis=0), aumento, axis=1).copy()` | Convierte cada píxel en un cuadrado de 20 × 20. El `.copy()` es solo por precaución: `np.repeat` ya entrega una tabla nueva |
+| `grande = np.repeat(np.repeat(trozo, aumento, axis=0), aumento, axis=1).copy()` | Convierte cada píxel en un cuadrado de 20 × 20 |
 | `grande[::aumento, :] = 30` | Pinta casi de negro (30) una fila de cada 20: las rayas horizontales de la rejilla, para que se distinga cada píxel |
 | `grande[:, ::aumento] = 30` | Y una columna de cada 20: las verticales |
 | `return grande` | Entrega la imagen agrandada |
@@ -554,15 +552,13 @@ EXPLICA["saludar"] = '''
 | `for dedo in ["indice", "corazon", "anular", "pulgar"]:` | Para cada dedo, en este orden… |
 | `ordenar(dedo, 70)` | …la orden de doblarse a 70 grados… |
 | `fotos = fotos + dejar_pasar(0.4)` | …y graba 0,4 segundos más, pegados al vídeo |
-| El segundo `for` | Los estira, en orden contrario, con algo más de 0,3 segundos cada uno |
+| El segundo `for` | Los estira, en orden contrario, con 0,3 segundos cada uno |
 | `mediapy.show_video(fotos, fps=25)` | Enseña el vídeo entero |
 
 **Antes de ejecutar, haz la cuenta:** ¿cuánto durará el vídeo? Son 0,4 segundos, más 4 × 0,4, más 4 × 0,3.
 '''
 PRUEBA["saludar"] = [code('''saludar()
-print("El reloj de la simulación marca", con_coma(datos.time), "segundos")'''), md('''
-A mano salen 3,2 y el reloj marca 3,3. No te has equivocado: 0,3 segundos serían 7,5 fotos, y `dejar_pasar` redondea a 8, que duran 0,32. En los cuatro dedos se van 0,08 segundos de más: 3,28, que con un decimal se escribe 3,3.
-''')]
+print("El reloj de la simulación marca", con_coma(datos.time), "segundos")''')]
 
 EXPLICA["presentar_mano"] = '''
 ### `presentar_mano`
@@ -582,15 +578,15 @@ EXPLICA["presentar_mano"] = '''
 | `plt.show()` | Enseña la hoja |
 '''
 PRUEBA["presentar_mano"] = [code('''presentar_mano()'''), md('''
-Las flechas de los dedos no están puestas a ojo sobre la foto: el programa **ha encontrado** cada yema con la cámara y ha dibujado la flecha hasta allí. (La de la palma sí va en un sitio fijo.)
+Las flechas no están puestas a ojo sobre la foto: el programa **ha encontrado** cada yema con la cámara y ha dibujado la flecha hasta allí.
 
 ### ✏ Tu turno §n
 
-Mira los letreros de abajo: **«corazón» y «anular» se pisan**. No es a propósito. Es un defecto de verdad del taller, y en P0.1 lo verás igual. Ya sabes bastante para arreglarlo tú.
+En la función de arriba, `sitio_del_letrero` dice cuánto se aparta cada letrero de su yema: primero las columnas, después las filas. Las columnas crecen hacia la derecha y las filas, hacia **abajo**. Así, `(-60, 75)` es «60 a la izquierda y 75 más abajo».
 
-En la función de arriba, `sitio_del_letrero` dice cuánto se aparta cada letrero de su yema: primero las columnas, después las filas. Las columnas crecen hacia la derecha y las filas, hacia **abajo**. Así, `(-10, 75)` es «10 a la izquierda y 75 más abajo».
+Pon el letrero de «corazón» **por encima** de su yema.
 
-1. Cambia los números de uno de los dos dedos.
+1. Cambia los números de ese dedo.
 2. Ejecuta esa celda, para que Python guarde la receta nueva.
 3. Vuelve a ejecutar `presentar_mano()`.
 
@@ -599,17 +595,17 @@ Aquí no hay corrector: lo juzgan tus ojos.
 <details>
 <summary>Pista</summary>
 
-Al letrero del corazón le sobra sitio a su izquierda. ¿Qué número lo aparta más hacia ese lado?
+En una foto, subir es bajar de fila. ¿Qué signo tiene que llevar el segundo número?
 
 </details>
 <details>
 <summary>Solución</summary>
 
 ```python
-"corazon": (-60, 75)
+"corazon": (0, -70)
 ```
 
-Hay muchas soluciones buenas. También vale subir el del anular, con `"anular": (-30, 55)`. Si no ves ningún cambio, casi seguro que te has saltado el paso 2: **escribir no es ejecutar** (apartado §celda).
+Vale cualquiera con el segundo número negativo que no tape otra cosa. Si no ves ningún cambio, casi seguro que te has saltado el paso 2: **escribir no es ejecutar** (apartado §celda).
 
 </details>
 ''')]
@@ -710,13 +706,13 @@ EXPLICA["final"] = '''
 
 `modelo.nu` es el número de motores del modelo, 16. Si lees esta frase es que todas las líneas anteriores han ido bien: por eso va la última.
 
-**Ya has ejecutado y entendido el taller completo de P0.1**, las mismas líneas que en la celda «Preparar el taller». Vuelve un momento al principio de esta parte y mira el mapa otra vez: ahora cada nombre te dice algo.
+**Ya has ejecutado y entendido el taller de P0.1**, las mismas líneas que en la celda «Preparar el taller», menos el bloque que vas a escribir tú. Vuelve un momento al mapa del apartado §leer y míralo otra vez: ahora cada nombre te dice algo.
 '''
 
 
 # Lo que se dice antes del código. En las funciones, qué entra y qué sale: el paso 2 de cómo se lee un código largo
 ANTES = {
-    "A": "Tres líneas que empiezan por `!`: son órdenes para la terminal, no Python. Instalan dos bibliotecas y descargan la mano. La primera vez tardan un poco, y al terminar no enseñan nada: es lo normal. Si más abajo, en el bloque C, sale `Error opening file`, la descarga se quedó a medias: vuelve a ejecutar esta celda.",
+    "A": "Casi todo son líneas que empiezan por `!`: órdenes para la terminal, no Python. Instalan dos bibliotecas y descargan la mano. La primera vez tardan un poco, y al terminar no enseñan nada: es buena señal.",
     "B": "Todo son `import`, menos una línea. Tampoco enseña nada: solo deja las bibliotecas abiertas.",
     "C": "Aquí nace la mano. Antes de leer la tabla de debajo, busca en el código los dos diccionarios y el bucle.",
     "D": "La mano ya existe, pero nadie la mira. Para sacar una foto hacen falta dos objetos: el que **dibuja** y el que dice **desde dónde** se mira.",
@@ -756,8 +752,8 @@ def presentar(clave, trozo):
     return f"**Entra:** {entra}. **Sale:** {sale}."
 
 
-if '"corazon": (-10, 75), "anular": (-30, 85)' not in CODIGO:
-    raise SystemExit("El taller ya no pisa los letreros de presentar_mano: quita ese ejercicio de PRUEBA")
+if '"corazon": (-60, 75)' not in CODIGO:
+    raise SystemExit("Han cambiado los letreros de presentar_mano: revisa su ejercicio en PRUEBA")
 
 
 def montar():

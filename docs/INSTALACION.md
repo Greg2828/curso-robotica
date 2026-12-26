@@ -116,7 +116,7 @@ Con `pip install torch` a secas, la versión normal para ARM arrastra también l
 
 ## Qué está probado
 
-A 24 de diciembre de 2026:
+A 24 de diciembre de 2026, antes de montar el taller (lo probado después en la Raspberry está en `MI_RASPBERRY.md`):
 
 - **Probado en un ordenador normal (x86, Ubuntu 24.04):** los programas de `requisitos.txt`, el comprobador completo y los dos cuadernos del tema 0.1, de principio a fin.
 - **Probado en un sistema ARM de 64 bits emulado:** hay versión para ARM de todos los programas, MuJoCo arranca y la mano hace el mismo movimiento (59,1 grados).

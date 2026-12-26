@@ -22,7 +22,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 |---|---|---|---|
 | 0. El taller | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-0`. En Colab hay una versión antigua: [P0.1](https://colab.research.google.com/drive/1hST8Fp78BARzNwQ0W93L8oyqxA_Vy4z9) · [C0.1](https://colab.research.google.com/drive/1IWCl16oN9tcIYzuq8BZs4r0YOj8tZZX4) |
 | 1. Un mundo con física | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-1` |
-| 2. Se mueve y se ve | 5 | Sin empezar |  |
+| 2. Se mueve y se ve | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-2` |
 | 3. Se reconoce | 11 | Sin empezar |  |
 | 4. Se toca | 6 | Sin empezar |  |
 | 5. Mueve cosas | 11 | Sin empezar |  |
@@ -194,11 +194,11 @@ La mano prueba posturas delante de una cámara y guarda lo que ve junto a lo que
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 2.1 | Recorrer el cuerpo de la mano: piezas, articulaciones y motores | Grados de libertad y sistemas de referencia | Se mueve y se nombra cada una de las 16 articulaciones | 1.1, 1.4 |
-| 2.2 | Pedir una postura y ver cómo llega: rápida, lenta o temblando | Control PD: un muelle hacia la meta y un freno contra el rebote | Error menor de 0,05 radianes (unos 3 grados), sin oscilar | 1.5, 2.1 |
-| 2.3 | Hacer los motores más realistas: con límite de fuerza, retraso y ruido | Qué separa un motor real de uno ideal | Se mide cuánto empeora 2.2 y se vuelve a ajustar | 1.3, 2.2 |
-| 2.4 | Montar el ojo dentro del modelo de la mano y grabarla | Cómo un punto del espacio acaba en un píxel: la cámara oscura y la proyección | Se predice el píxel de una yema con menos de 2 píxeles de error | 0.5, 1.4 |
-| 2.5 | Balbuceo motor: 2.000 posturas al azar, guardadas con su imagen | Azar, probabilidad, media, desviación y qué es un buen conjunto de datos | Datos completos y repartidos por todo el recorrido de los dedos | 0.4, 0.5, 2.2, 2.4 |
+| 2.1 | Recorrer el cuerpo de la mano: piezas, articulaciones y motores | Grados de libertad y sistemas de referencia | Se mueve y se nombra cada una de las 16 articulaciones; mirándose, la mano adivina cuál se ha movido | 1.1, 1.4 |
+| 2.2 | Pedir una postura y ver cómo llega: rápida, lenta o temblando | Control PD: un muelle hacia la meta y un freno contra el rebote | Error menor de 0,05 radianes (unos 3 grados), sin oscilar, en posturas que no ha practicado; la mano se ajusta sola y el ojo dice cuándo está quieta | 1.5, 2.1 |
+| 2.3 | Hacer los motores más realistas: con límite de fuerza, retraso y ruido | Qué separa un motor real de uno ideal | Se mide cuánto empeora 2.2 y se vuelve a ajustar; la mano averigua cuánto tarda su ojo | 1.3, 1.5, 2.2 |
+| 2.4 | Montar el ojo dentro del modelo de la mano y grabarla | Cómo un punto del espacio acaba en un píxel: la cámara oscura y la proyección | Se predice el píxel de una yema con menos de 2 píxeles de error, y se distingue si está tapada o fuera de la foto | 0.5, 1.4, 2.1 |
+| 2.5 | Balbuceo motor: 2.000 posturas al azar, guardadas con su imagen | Azar, probabilidad, media, desviación y qué es un buen conjunto de datos | Datos completos y repartidos por todo el recorrido de los dedos; con ellos, la mano lleva sus yemas a donde quiere verlas (2 píxeles) | 0.4, 0.5, 2.2, 2.4 |
 
 **Técnica profesional:** control de motores y registro ordenado de datos.
 
@@ -587,3 +587,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 26-12-2026 | Ejercicios «✏ Tu turno» y repasos «¿Te acuerdas?» en los cuadernos. Los hitos 0.2 y 0.3 piden una parte escrita por el alumno | Los hitos se superaban solo con pulsar ▶. gregori aprobó los ejercicios y dejó la organización del curso en manos de Claude |
 | 26-12-2026 | Hechos P0.4, C0.4, P0.5 y C0.5. En 0.4 y 0.5 el orden es Py, P y C. El hito 0.4 prueba los arreglos con posturas nuevas y añade el diario; el 0.5 añade que el retrato prediga órdenes no probadas | P0.4 necesita saber leer errores, y P0.5, NumPy. Un hito tiene que medirse con casos que no se han visto |
 | 26-12-2026 | Hecha la etapa 1, con P y C en cada tema y sin cuadernos Py. Los cinco hitos añaden una parte en la que la mano aprende mirando: medir una velocidad, la gravedad de un planeta, el peso de un cubo, el sitio de su nudillo y su propio freno. 1.3 se apoya también en 1.2; 1.4, en 0.5; y 1.5, en 1.4 | La cámara es el eje del curso, y los hitos de esta etapa no la mencionaban. Todos están probados con casos al azar, y suspenden con respuestas malas |
+| 26-12-2026 | Hecha la etapa 2, con P y C en cada tema. Los cinco hitos añaden una parte en la que la mano usa su ojo. 2.3 se apoya también en 1.5, y 2.4, en 2.1. Desde 2.4, el ojo va atornillado a la palma y ve la mano en primera persona. P2.5 estrena «La mente del robot» | La cámara es el eje del curso. El ojo en la palma se moverá con la mano cuando haya un brazo. Probado con casos al azar, y los hitos suspenden con respuestas malas |

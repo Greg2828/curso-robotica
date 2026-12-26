@@ -51,6 +51,23 @@ Empiézala cuando hayas acabado la etapa 0. Aquí ya no hay cuadernos Py: el Pyt
 | ☐ | **P1.5** Un muelle con freno | El dedo se quita solo el temblor, mirándose | 2 h |
 | ☐ | **C1.5** Oscilar y frenar | Por qué explota un simulador, y por qué no se frena con los ojos | 1 h 45 min |
 
+## La ruta de la etapa 2: se mueve y se ve
+
+Después de la etapa 1. Al final, la mano tendrá un ojo propio y un álbum de recuerdos hecho por ella. Los tiempos son estimados.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P2.1** El mapa del cuerpo | La mano adivina, mirándose, qué motor se ha movido | 2 h |
+| ☐ | **C2.1** Grados de libertad y sistemas de referencia | Por qué «a la derecha» no significa nada sin decir de quién | 1 h 45 min |
+| ☐ | **P2.2** Dieciséis motores sin temblar | La mano se ajusta sola: mide, corrige y repite | 2 h |
+| ☐ | **C2.2** El control PD | Qué es un lazo cerrado, y un temblor que la cámara no puede ver | 1 h 45 min |
+| ☐ | **P2.3** Motores de verdad | Predices con una resta qué motores van a temblar | 2 h |
+| ☐ | **C2.3** Dentro de un motor | Electricidad desde cero, con los datos del motor real | 1 h 45 min |
+| ☐ | **P2.4** Un ojo en la mano | Dices en qué píxel saldrá la yema antes de hacer la foto | 2 h |
+| ☐ | **C2.4** Cómo un punto acaba en un píxel | Por qué hacen falta dos ojos para saber lo lejos que está algo | 1 h 30 min |
+| ☐ | **P2.5** Balbuceo motor | Dos mil experiencias propias, y el primer gesto a propósito | 2 h |
+| ☐ | **C2.5** El azar y los buenos datos | Por qué dos mil experiencias son una gota en el mar | 1 h 45 min |
+
 ## Cinco consejos
 
 1. **Un rato casi cada día** vale más que una tarde entera a la semana.

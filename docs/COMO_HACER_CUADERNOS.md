@@ -105,6 +105,26 @@ Normas para Claude Code. El modelo que hay que imitar es el tema 0.3: lee sus tr
 - **Frenar el índice con una velocidad vieja:** con 10 ms de retraso llega; con 12 se pasa 4 grados; con 14 se descontrola. Una cámara de 30 fotos por segundo va a 33.
 - Las celdas que fallan a propósito llevan la etiqueta `raises-exception`, para que el ejecutor siga adelante.
 
+### Etapa 2
+
+Piezas comunes en `etapa-2/comun2.py`: `CUERPO` (2.1), `AJUSTE` (2.2), `REALES` (2.3), `OJO` (2.4) y `ALBUM` (2.5). Se llama `comun2` para no chocar con `etapa-1/comun.py`, del que se usa `MUNDOS`.
+
+- **Cuerpo:** 17 piezas, 0,746 kg. Firmas de cada motor (cuánto se mueve su yema en la foto con 15 grados): nudillos 38 a 41 píxeles, lados 15 a 17, medios 21, puntas 9 o 10. Reconocer qué motor se ha movido: 48 de 48 con gestos de 12 a 18 grados; con gestos de 4 a 28, 38 de 48, y siempre falla dentro del mismo dedo.
+- **La yema, vista desde su última pieza,** no se mueve: 33,6 mm a lo largo y 1,3 a través.
+- **Peso que sostiene el nudillo** con el dedo en horizontal: 0,077 N·m; con un dedal de 50 g, 0,134. Error en reposo = peso / rigidez: 4,4 grados con rigidez 1; 1,5 con 3; 0,44 con 10.
+- **Frenos ajustados por separado** (rigidez 3,5): al moverse todos rebotan hasta 5,7 grados, porque están acoplados. Subiendo un 20 % solo a los que rebotan, 13 vueltas bastan. En 18 sorteos, ajustada con 4 posturas rebota hasta 2,3 grados en las nuevas, y con 12, hasta 1,6.
+- **El rebote se mide respecto a hacia dónde se ha movido de verdad** (`final - diario[0]`), no hacia dónde se ordenó. Si no, la bajada por el peso cuenta como rebote y el freno sube sin fin.
+- **Inercias** (mano estirada): nudillo 6,4e-4, lado 1,9e-4, medio 1,1e-4, punta 1,5e-5 kg·m². El freno 2√(k·I) sale casi igual que probando. Un control PD escrito en Python y aplicado como fuerza **explota**: el paso de 2 ms es demasiado para las puntas (menos de 1 ms).
+- **Retraso dentro del control = freno negativo:** freno neto = freno − rigidez × retraso. Con 10 ms y los frenos de 2.2, tiembla 34 grados; devolviéndole `rigidez × retraso`, 0.
+- **Motor real, XC330-M288-T** (hoja de datos de Robotis, consultada el 26-12-2026): 0,93 N·m y 1,80 A bloqueado a 5 V; 81 vueltas por minuto sin carga; 0,517 N·m por amperio; reductora 288,35 a 1; 23 g; 4096 pasos por vuelta; se protege a 70 °C. No da la holgura. De ahí salen 2,78 ohmios y 0,59 V por rad/s, que predicen los datos de 3,7 y 6 V. Girar 60 grados: 60 ms con motor ideal, 122 con tope de fuerza y 238 con la curva completa.
+- **Retraso del ojo:** se averigua comparando cuántos motores se mueven con cuántos píxeles cambian (9 de 9 sin error). Con la suma de grados en vez del recuento, falla una foto.
+- **Posturas al azar:** 3 de cada 100 chocan y un tercio queda a menos de 6 mm. `posturas_al_azar` las descarta con una copia de la mano engordada 3 mm (`se_tocan`).
+- **El ojo de la mano** (desde 2.4): cámara dentro de la palma, en [-0.15, 0, 0.40] del mundo, mirando a [0.02, 0, 0.13], apertura 50 grados, focal 386 píxeles, centro (239,5, 179,5). Ve las cuatro yemas en todas las posturas del balbuceo.
+- **Proyección:** con bolitas de 8 mm que sobresalen de la punta, 0,6 píxeles de fallo típico. Con la yema pintada, hasta 12, porque el centro de lo que se ve no es el centro de la pieza.
+- **Balbuceo:** 2.000 posturas en unos 45 s, 8 MB comprimido, 724 MB de memoria como máximo. **Al guardar una foto recortada, `.copy()`**: sin él, NumPy conserva la foto entera (1 GB).
+- **Llevar la yema a un píxel buscando el recuerdo más parecido:** 15 píxeles de fallo con 5 recuerdos, 2,1 con 300 y 0,8 con 2.000. Con 300 recuerdos tímidos, 17. No sirve para recuperar los ángulos: la misma yema en el mismo píxel sale con [74, 3, 1, 22] y con [24, 3, 65, 2].
+- En los ejercicios, los `...` solo pueden ir en las líneas que se resuelven (o en `is ...` / `is not ...`). Ni en un `print` ni en otra comparación.
+
 ## Gráficas
 
 - Colores de los dedos en las gráficas: índice `#d42020`, corazón `#0f8a5f`, anular `#8e3bd0`, pulgar `#c08a00`. Recuerdan a las pegatinas y se distinguen también con daltonismo (comprobado con un validador). No uses los colores puros de las pegatinas sobre blanco.

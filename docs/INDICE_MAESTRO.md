@@ -25,7 +25,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 2. Se mueve y se ve | 5 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-2` |
 | 3. Se reconoce | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-3` |
 | 4. Se toca | 6 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-4` |
-| 5. Mueve cosas | 11 | Sin empezar |  |
+| 5. Mueve cosas | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-5` |
 | 6. Sujeta | 8 | Sin empezar |  |
 | 7. Coge y deja | 8 | Sin empezar |  |
 | 8. Tiene brazo | 6 | Sin empezar |  |
@@ -247,17 +247,17 @@ El aprendizaje por refuerzo se construye en siete peldaños, de probar al azar a
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 5.1 | Pulsar un botón probando al azar y quedándose con lo mejor | Recompensa: la nota de cada intento; valor esperado | Lo pulsa 95 de cada 100 veces | 2.2, 2.5, 4.1 |
-| 5.2 | Girar un mando hasta un ángulo pedido | Explorar lo nuevo o aprovechar lo que ya funciona | Error medio menor de 5 grados | 5.1 |
-| 5.3 | Empujar un cubo y decidir a cada paso, no de una vez | Estado, acción y recompensa (proceso de decisión de Markov) | Entorno propio, en el formato que usan todas las herramientas | 0.3, 4.4, 5.1 |
+| 5.1 | Pulsar un botón probando al azar y quedándose con lo mejor | Recompensa: la nota de cada intento; valor esperado | Lo pulsa 95 de cada 100 veces, en tres timbres nuevos y empezando sin saber nada | 2.2, 2.5, 4.1 |
+| 5.2 | Girar un mando hasta un ángulo pedido | Explorar lo nuevo o aprovechar lo que ya funciona | Error medio menor de 5 grados, con dos manos que empiezan de cero | 5.1 |
+| 5.3 | Empujar un cubo y decidir a cada paso, no de una vez | Estado, acción y recompensa (proceso de decisión de Markov) | Entorno propio, en el formato que usan todas las herramientas: lo aprueba el examinador oficial, y los premios cuentan la verdad | 0.3, 4.4, 5.1 |
 | 5.4 | El mismo cubo en una mesa de casillas: aprender cuánto vale cada una | Valor, descuento y ecuación de Bellman | Encuentra el camino más corto desde cualquier casilla | 5.1, 5.2, 5.3 |
-| 5.5 | Una red que decide y se corrige con su propia experiencia | Política y gradiente de política | Mejora de forma visible en cinco entrenamientos distintos | 3.3, 3.5, 5.1, 5.3 |
-| 5.6 | Unir 5.4 y 5.5: el algoritmo PPO, pieza a pieza | Ventaja: hacerlo mejor de lo esperado; cambios pequeños y seguros | Deja el cubo a menos de 1 cm, 8 de cada 10 veces | 5.4, 5.5 |
-| 5.7 | No tirar nada: aprender también de los intentos antiguos | Memoria de experiencia y el algoritmo SAC | Iguala a PPO con menos intentos | 2.5, 5.4, 5.6 |
-| 5.8 | Comparar dos entrenamientos sin engañarse y guardar versiones con Git | Suerte o mejora: intervalos de confianza y pruebas quitando piezas | Informe que otra persona puede repetir | 0.4, 2.5, 5.6 |
-| 5.9 | Curiosidad: la mano elige sola qué probar | Recompensa interna: premiar lo que aún no sabe predecir | Descubre más efectos distintos que el azar con los mismos intentos | 3.2, 5.6, 5.8 |
-| 5.10 | La mano hace trampas: consigue la nota sin hacer la tarea | Diseñar recompensas y diagnosticar: ¿falla lo que percibe, lo que explora o lo que se le premia? | Se encuentra y corrige la causa en 4 entrenamientos fallidos | 3.11, 5.1, 5.6, 5.8 |
-| 5.11 | Imaginar antes de actuar: la mano ensaya en su cabeza | Modelo del mundo: aprender qué pasará si hago esto, y cuándo no fiarse | Empuja el cubo hasta la marca con la mitad de intentos reales que 5.7 | 3.4, 4.6, 5.3, 5.7, 5.9 |
+| 5.5 | Una red que decide y se corrige con su propia experiencia | Política y gradiente de política | Cinco entrenamientos distintos superan, los cinco, a la mejor mano que no mira | 3.3, 3.5, 5.1, 5.3 |
+| 5.6 | Unir 5.4 y 5.5: el algoritmo PPO, pieza a pieza | Ventaja: hacerlo mejor de lo esperado; cambios pequeños y seguros | Dos manos dejan el cubo a menos de 1 cm, 8 de cada 10 veces | 5.4, 5.5 |
+| 5.7 | No tirar nada: aprender también de los intentos antiguos | Memoria de experiencia y el algoritmo SAC | Iguala a PPO con la sexta parte de intentos | 2.5, 5.4, 5.6 |
+| 5.8 | Comparar dos entrenamientos sin engañarse y guardar versiones con Git | Suerte o mejora: intervalos de confianza y pruebas quitando piezas | Informe que otra persona puede repetir desde una copia, con un método que no ve diferencias donde no las hay | 0.4, 2.5, 5.6 |
+| 5.9 | Curiosidad: la mano elige sola qué probar | Recompensa interna: premiar lo que aún no sabe predecir | La curiosa que menos descubre supera al azar que más, con los mismos intentos | 3.2, 5.6, 5.8 |
+| 5.10 | La mano hace trampas: consigue la nota sin hacer la tarea | Diseñar recompensas y diagnosticar: ¿falla lo que percibe, lo que explora o lo que se le premia? | Se encuentra y corrige la causa en 4 entrenamientos fallidos, y el mismo médico acierta con 3 nuevos y con una mano sana | 3.11, 5.1, 5.6, 5.8 |
+| 5.11 | Imaginar antes de actuar: la mano ensaya en su cabeza | Modelo del mundo: aprender qué pasará si hago esto, y cuándo no fiarse | Empuja el cubo hasta la marca con la mitad de intentos reales que 5.7, y sabe cuándo no fiarse de lo que imagina | 3.4, 4.6, 5.3, 5.7, 5.9 |
 
 **Técnica profesional:** aprendizaje por refuerzo con PPO y SAC, bien medido.
 
@@ -513,7 +513,7 @@ Tres límites condicionan los cuadernos:
 ## Qué es seguro y qué es suposición
 
 - **El orden sin saltos está comprobado, con un límite.** Un programa ha revisado los 118 temas y ninguno usa una idea sin enseñar. La lista de ideas que necesita cada tema la he hecho yo, así que puede faltar alguna. Si aparece un hueco al preparar un cuaderno, se añade el tema.
-- **Los hitos son una propuesta.** Están apoyados en pruebas propias los de las etapas 0 a 4, y el de 6.1. Los demás se ajustarán al preparar cada cuaderno, y el cambio se anotará aquí.
+- **Los hitos son una propuesta.** Están apoyados en pruebas propias los de las etapas 0 a 5, y el de 6.1. Los demás se ajustarán al preparar cada cuaderno, y el cambio se anotará aquí.
 - **La duración es una estimación mía, sin datos detrás.** Con 6 a 10 horas por tema, la parte simulada pide entre 560 y 930 horas: de 13 a 21 meses a 10 horas por semana. La parte real suma al menos 150 a 250 horas, más compras y averías.
 - **El curso cubre el conocimiento, no sustituye un título.** Algunos clientes o trámites pueden pedir un técnico titulado. Ser experto exige además muchas horas con robots reales y varios proyectos entregados, que ningún cuaderno da.
 - **La mano LEAP sirve para aprender, no para vender tal cual.** El programa que la mueve tiene licencia MIT, pero los planos son CC BY-NC-SA, que no permite uso comercial ([repositorio de LEAP Hand](https://raw.githubusercontent.com/leap-hand/LEAP_Hand_API/main/readme.md)). Para un cliente hará falta permiso de sus autores u otra mano. Los métodos se conservan; las redes habrá que reentrenarlas.
@@ -590,3 +590,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 26-12-2026 | Hecha la etapa 2, con P y C en cada tema. Los cinco hitos añaden una parte en la que la mano usa su ojo. 2.3 se apoya también en 1.5, y 2.4, en 2.1. Desde 2.4, el ojo va atornillado a la palma y ve la mano en primera persona. P2.5 estrena «La mente del robot» | La cámara es el eje del curso. El ojo en la palma se moverá con la mano cuando haya un brazo. Probado con casos al azar, y los hitos suspenden con respuestas malas |
 | 26-12-2026 | Hecha la etapa 3, con P y C en cada uno de sus once temas y «La mente del robot» en cada P. Hitos ampliados: 3.1 incluye «ninguna es la mía»; 3.7, llegar a un píxel solo mirándose; 3.8, aguantar con menos luz; 3.9, cuatro operaciones y una falsa; 3.10, el doble de bien que el mejor control; 3.11, un médico automático. 3.6 se apoya también en 2.4; 3.7, en 2.3 y 2.4; 3.8, en 3.6; 3.9, en 3.1; y 3.11, en 3.4 | El hito de 3.10 se podía aprobar con trampa: leyendo las cuatro órdenes, sin red, ya se acierta con 4,9 mm, y con una red ancha sin entrenar, con 1,4. En 3.8, una red normal acierta igual que una convolucional si el ojo y el fondo no cambian: C3.8 enseña dónde está la diferencia de verdad. Todos los hitos suspenden con respuestas malas |
 | 26-12-2026 | Hecha la etapa 4, con P y C en cada tema. Hitos ampliados: 4.1, el sitio del peso con los ojos cerrados y otra piel; 4.2, a la cuarta parte del ruido en vez de la mitad; 4.3, tras un golpe secreto en el pulgar y casi a oscuras; 4.4, sujetar apretando lo justo; 4.5, contra tres cosas que se mueven; 4.6, acertar por separado cuando toca y cuando no. «Se apoya en» puesto al día | El tacto se cuenta siempre junto a la vista: cada P compara qué sabe el ojo, qué sabe la piel y qué solo saben los dos juntos. En 4.6, decir siempre «no toca» acertaría en 84 de cada 100 yemas, así que un porcentaje suelto no prueba nada |
+| 27-12-2026 | Hecha la etapa 5, con P y C en cada uno de sus once temas. Hitos precisados: 5.1, tres timbres nuevos; 5.2 y 5.6, dos manos y no una; 5.5, superar a la mejor mano que no mira; 5.7, la sexta parte de intentos; 5.8, repetirlo desde una copia; 5.9, la peor curiosa contra el mejor azar; 5.10, un médico que acierta con pacientes que no conoce; 5.11, saber además cuándo no fiarse | Una sola mano puede tener suerte: con las mismas piezas y otra semilla, una acierta 13 veces y otra 183. Medido por el camino: la curiosidad rescata a las manos que se rinden, pero solo si se va apagando (170 aciertos de 200, frente a 127 sin ella y 137 si es fija), y al ensayar en la cabeza casi todo el beneficio viene de cambiar la meta de los recuerdos, no de imaginar acciones |

@@ -118,6 +118,37 @@ Después de la etapa 3. La mano estrena la piel. Ya no solo se ve: **nota**, y a
 | ☐ | **P4.6** Antes de tocar | Predice qué dedo tocará la pelota, y abres el mapa que lleva dentro | 2 h |
 | ☐ | **C4.6** El mapa | Cómo se mide una sorpresa, y qué tira un buen resumen | 1 h 30 min |
 
+## La ruta de la etapa 5: mueve cosas
+
+Después de la etapa 4. Aquí empieza el corazón del curso: nadie le dice a la mano cómo se hacen las cosas. Prueba, cobra o no cobra, y cambia. Los tiempos son estimados.
+
+Varios cuadernos entrenan manos de verdad, y tienen alguna celda que tarda uno o dos minutos. Es normal: espera a que acabe.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P5.1** El timbre | Aprende a pulsar un botón probando, sin que nadie le diga cómo | 2 h |
+| ☐ | **C5.1** La nota | Cuántas veces hay que probar para fiarse de una media | 1 h 30 min |
+| ☐ | **P5.2** El mando | Gira un mando al ángulo que le pidas | 2 h |
+| ☐ | **C5.2** Explorar | Por qué la que nunca prueba cosas raras se queda atascada | 1 h 30 min |
+| ☐ | **P5.3** El cubo bajo el cristal | Decide a cada paso, mirando. Construyes un entorno como los de los laboratorios | 2 h |
+| ☐ | **C5.3** Lo que hace falta saber | Qué tiene que ver la mano para poder decidir bien | 1 h 30 min |
+| ☐ | **P5.4** La mesa de casillas | Sabe cuánto vale estar en cada sitio | 2 h |
+| ☐ | **C5.4** Un paso por delante | La ecuación más famosa del aprendizaje por refuerzo, en una habitación | 1 h 30 min |
+| ☐ | **P5.5** La red que decide | Una red que se corrige con su propia experiencia | 2 h |
+| ☐ | **C5.5** Cuesta arriba y a ciegas | Cómo se sube una cuesta que no se ve | 1 h 30 min |
+| ☐ | **P5.6** La que hace y la que opina | Montas PPO, el algoritmo de medio mundo, pieza a pieza | 2 h |
+| ☐ | **C5.6** Fiarse de una opinión | Por qué los pasos pequeños llegan antes | 1 h 30 min |
+| ☐ | **P5.7** No tirar nada | Aprende seis veces más de cada intento, con memoria | 2 h |
+| ☐ | **C5.7** Aprender de lo viejo | Cuándo un recuerdo antiguo todavía enseña | 1 h 30 min |
+| ☐ | **P5.8** ¿Mejora o suerte? | Un informe que otra persona puede repetir, guardado con Git | 2 h |
+| ☐ | **C5.8** Cuántas veces es suficiente | Cómo no engañarte con tus propios resultados | 1 h 30 min |
+| ☐ | **P5.9** Una mano curiosa | Sin ningún premio de fuera, juega con el cubo para ver qué pasa | 2 h |
+| ☐ | **C5.9** Medir una sorpresa | Por qué una moneda al aire puede hipnotizar a un robot | 1 h 30 min |
+| ☐ | **P5.10** La mano hace trampas | Cuatro manos enfermas, y tú eres el médico | 2 h |
+| ☐ | **C5.10** Premios que no engañan | La única ayuda que nunca se convierte en trampa | 1 h 30 min |
+| ☐ | **P5.11** Ensayar en la cabeza | Practica con los ojos cerrados, y necesita la mitad de intentos | 2 h |
+| ☐ | **C5.11** Sueños cortos | Por qué el plan que mejor pinta casi nunca es el mejor | 1 h 30 min |
+
 ## Cinco consejos
 
 1. **Un rato casi cada día** vale más que una tarde entera a la semana.

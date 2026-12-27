@@ -70,9 +70,9 @@ python herramientas/ejecutar_cuaderno.py RUTA.ipynb   # ejecutar uno suelto en u
   - P6.6: escrito, pero **su hito no se supera** (51 de 100; pide 80). Lo medido y lo que queda por probar, en `docs/COMO_HACER_CUADERNOS.md`.
   - P6.7 (opcional): sin escribir. La mano que ya baila está guardada en `bailarina.npy`, en la carpeta de pruebas.
   - Por probar con respuestas malas: 6.3, 6.4, 6.6 y 6.8.
-- Etapa 7 **a medias** (27-12-2026): entregados P y C de 7.1 a 7.4, y P7.5. C7.5, 7.6, C7.7 y 7.8 están escritos y se estaban entregando: si falta su `.ipynb`, ejecuta su `generar_cuadernos.py --entregar`. Piezas comunes en `etapa-7/comun7.py`.
+- Etapa 7 **a medias** (27-12-2026): entregados todos menos P7.7 (15 cuadernos de 16). Sin resolver, ninguno da errores. Piezas comunes en `etapa-7/comun7.py`.
   - P7.7: escrito, pero **falla la segunda mitad de su hito** (si le mueven el cilindro pierde 18 puntos, y tienen que ser menos de 10).
-  - Por hacer en toda la etapa: `--huecos`, respuestas malas, repasar los hitos en el índice y añadir la ruta en `EMPIEZA_AQUI.md`.
+  - Por hacer en toda la etapa: probar los hitos con respuestas malas, repasar los hitos en el índice y añadir la ruta en `EMPIEZA_AQUI.md`.
 - Etapa 8 **empezada** (27-12-2026): solo el tema 8.1, en borrador y sin entregar. C8.1 funciona. En P8.1 se han cambiado los miradores para ver toda la mesa, y **falta volver a ejecutarlo** y rellenar sus `@@…@@`. No está en GitHub.
 - El brazo UR5e se descarga en `brazos/` (no va a GitHub, como `menagerie`). Herramientas de medida de las etapas 6 a 8 en `copias/banco_de_pruebas_etapas_6_a_8/`: `todo.py TEMA LETRA` ejecuta un cuaderno resuelto y lo enseña entero, y `malas.py` prueba respuestas malas. Llevan escrita la ruta de la carpeta temporal de su sesión.
 - Actualiza estas líneas al terminar cada tema.

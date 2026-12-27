@@ -149,6 +149,31 @@ Varios cuadernos entrenan manos de verdad, y tienen alguna celda que tarda uno o
 | ☐ | **P5.11** Ensayar en la cabeza | Practica con los ojos cerrados, y necesita la mitad de intentos | 2 h |
 | ☐ | **C5.11** Sueños cortos | Por qué el plan que mejor pinta casi nunca es el mejor | 1 h 30 min |
 
+## La ruta de la etapa 6: sujeta
+
+Después de la etapa 5. Hasta aquí las cosas estaban en la mesa. Ahora se pueden **caer**, y la mano tiene que notar lo que la cámara no ve: cuánto pesa algo, y cuánto resbala. Los tiempos son estimados.
+
+**Esta etapa está a medias.** P6.5, P6.6 y P6.7 todavía no están hechos. Puedes saltártelos: los demás no los necesitan para funcionar.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P6.1** Boca abajo | Sujeta un cubo, da la vuelta a la mano y no se le cae | 2 h |
+| ☐ | **C6.1** Que no se caiga y que no gire | Cuándo está algo de verdad quieto | 1 h 30 min |
+| ☐ | **P6.2** ¿Cuál se cae antes? | Predices qué agarre es malo antes de probarlo | 2 h |
+| ☐ | **C6.2** La regla de los dos dedos | Por qué unas cosas resbalan y otras no | 1 h 30 min |
+| ☐ | **P6.3** Nunca dos cubos iguales | Una mano que no se asusta con un cubo raro | 2 h |
+| ☐ | **C6.3** Entrenar con variedad | Lo que se gana y lo que se paga por valer para todo | 1 h 30 min |
+| ☐ | **P6.4** Sopesar | Menea una caja cerrada y sabe si va vacía | 2 h 30 min |
+| ☐ | **C6.4** Una red que se acuerda | De qué está hecha una memoria | 2 h |
+| – | **P6.5** Mil manos a la vez (en preparación) | Cuánto trabajo cabe en tu ordenador, y para qué sirve | 2 h |
+| ☐ | **C6.5** Coches y autobuses | Cuándo compensa una tarjeta gráfica, y cuándo no | 1 h 30 min |
+| – | **P6.6** Una vuelta entera (en preparación) | Gira un cubo sobre la palma con sus propios dedos | 2 h 30 min |
+| ☐ | **C6.6** Cómo se dice «está girado» | Cuaterniones, sin miedo | 2 h |
+| – | **P6.7** Déjalo así (opcional, en preparación) | Lleva el cubo a la postura que le pidas | 2 h |
+| ☐ | **C6.7** Dos premios a la vez (opcional) | Qué pasa cuando quieres dos cosas que se estorban | 1 h 30 min |
+| ☐ | **P6.8** Taparle un sentido | Adivinas en qué se apoya una mano sin abrirla | 2 h |
+| ☐ | **C6.8** Lo que una lesión no dice | Cómo no equivocarte al buscar un culpable | 1 h 30 min |
+
 ## Cinco consejos
 
 1. **Un rato casi cada día** vale más que una tarde entera a la semana.

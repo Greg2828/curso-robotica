@@ -47,6 +47,7 @@ curso-robotica/
 ├── herramientas/           comprobar el taller y ejecutar cuadernos
 ├── etapa-0/0.1/            cuadernos P0.1 y C0.1 y el programa que los genera
 ├── menagerie/              modelos de robots (se descarga en el paso 5)
+├── brazos/                 el brazo UR5e, desde la etapa 8 (lo descarga el propio cuaderno; va aparte porque el taller deja en `menagerie` solo la mano)
 ├── datos/  modelos/        grabaciones y redes entrenadas (se crean cuando hagan falta)
 └── .venv/                  programas de Python (se crea en el paso 4)
 ```

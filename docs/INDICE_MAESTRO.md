@@ -26,8 +26,8 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 3. Se reconoce | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-3` |
 | 4. Se toca | 6 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-4` |
 | 5. Mueve cosas | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-5` |
-| 6. Sujeta | 8 | Sin empezar |  |
-| 7. Coge y deja | 8 | Sin empezar |  |
+| 6. Sujeta | 8 | A medias: faltan P6.5, P6.6 y P6.7 | En la Raspberry, carpeta `etapa-6` |
+| 7. Coge y deja | 8 | A medias: falta P7.7 | En la Raspberry, carpeta `etapa-7` |
 | 8. Tiene brazo | 6 | Sin empezar |  |
 | 9. Usa mecanismos | 5 | Sin empezar |  |
 | 10. Aprende mirando | 9 | Sin empezar |  |
@@ -268,9 +268,9 @@ Ahora el objeto se puede caer, y la mano tiene que notar lo que la cámara no ve
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
 | 6.1 | Sujetar un cubo y poner la mano boca abajo | Par y equilibrio: fuerzas y giros suman cero | Lo sujeta 9 de cada 10 veces | 3.6, 4.4, 5.2 |
-| 6.2 | Comparar agarres buenos y malos | Cierre de fuerza: aguantar empujones desde cualquier lado | La nota teórica del agarre predice cuáles se caen | 4.4, 6.1 |
+| 6.2 | Comparar agarres buenos y malos | Cierre de fuerza: aguantar empujones desde cualquier lado | La nota teórica del agarre acierta cuál aguanta más en 75 de cada 100 parejas claras | 4.4, 6.1 |
 | 6.3 | Entrenar con pesos y roces que cambian en cada intento | Aleatorización de dominio: variar el simulador a propósito | Aguanta empujones con pesos y roces que no ha visto | 4.4, 4.5, 5.6, 5.8 |
-| 6.4 | Una red con memoria que adivina el peso por cómo se mueve | Lo que no se ve se deduce del pasado: redes recurrentes | Supera a la red sin memoria en 6.3 | 3.5, 4.2, 6.3 |
+| 6.4 | Una red con memoria que adivina el peso por cómo se mueve | Lo que no se ve se deduce del pasado: redes recurrentes | Pierde menos de la mitad de euros que la mano sin memoria, y se le escapa como mucho 1 caja vacía de cada 5 | 3.5, 4.2, 6.3 |
 | 6.5 | Repetir 6.1 con miles de manos a la vez | Cómo reparte el trabajo una tarjeta gráfica (GPU) | Mismo acierto que en procesador, en menos tiempo | 0.5, 5.6 |
 | 6.6 | Girar un cubo sobre la palma, sin soltarlo | Orientación en 3D, cuaterniones y dificultad creciente | Una vuelta completa, 8 de cada 10 veces | 3.6, 6.3, 6.5 |
 | 6.7 (opcional) | Llevar el cubo a una orientación pedida | Entrenamientos largos y recompensas compuestas | Supera con claridad a la red de 6.6 en la misma prueba | 6.4, 6.6 |
@@ -591,3 +591,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 26-12-2026 | Hecha la etapa 3, con P y C en cada uno de sus once temas y «La mente del robot» en cada P. Hitos ampliados: 3.1 incluye «ninguna es la mía»; 3.7, llegar a un píxel solo mirándose; 3.8, aguantar con menos luz; 3.9, cuatro operaciones y una falsa; 3.10, el doble de bien que el mejor control; 3.11, un médico automático. 3.6 se apoya también en 2.4; 3.7, en 2.3 y 2.4; 3.8, en 3.6; 3.9, en 3.1; y 3.11, en 3.4 | El hito de 3.10 se podía aprobar con trampa: leyendo las cuatro órdenes, sin red, ya se acierta con 4,9 mm, y con una red ancha sin entrenar, con 1,4. En 3.8, una red normal acierta igual que una convolucional si el ojo y el fondo no cambian: C3.8 enseña dónde está la diferencia de verdad. Todos los hitos suspenden con respuestas malas |
 | 26-12-2026 | Hecha la etapa 4, con P y C en cada tema. Hitos ampliados: 4.1, el sitio del peso con los ojos cerrados y otra piel; 4.2, a la cuarta parte del ruido en vez de la mitad; 4.3, tras un golpe secreto en el pulgar y casi a oscuras; 4.4, sujetar apretando lo justo; 4.5, contra tres cosas que se mueven; 4.6, acertar por separado cuando toca y cuando no. «Se apoya en» puesto al día | El tacto se cuenta siempre junto a la vista: cada P compara qué sabe el ojo, qué sabe la piel y qué solo saben los dos juntos. En 4.6, decir siempre «no toca» acertaría en 84 de cada 100 yemas, así que un porcentaje suelto no prueba nada |
 | 27-12-2026 | Hecha la etapa 5, con P y C en cada uno de sus once temas. Hitos precisados: 5.1, tres timbres nuevos; 5.2 y 5.6, dos manos y no una; 5.5, superar a la mejor mano que no mira; 5.7, la sexta parte de intentos; 5.8, repetirlo desde una copia; 5.9, la peor curiosa contra el mejor azar; 5.10, un médico que acierta con pacientes que no conoce; 5.11, saber además cuándo no fiarse | Una sola mano puede tener suerte: con las mismas piezas y otra semilla, una acierta 13 veces y otra 183. Medido por el camino: la curiosidad rescata a las manos que se rinden, pero solo si se va apagando (170 aciertos de 200, frente a 127 sin ella y 137 si es fija), y al ensayar en la cabeza casi todo el beneficio viene de cambiar la meta de los recuerdos, no de imaginar acciones |
+| 27-12-2026 | Etapas 6 y 7 a medias. Hechos todos los temas menos P6.5, P6.6, P6.7 y P7.7. Precisados los hitos de 6.2 y 6.4 | En 6.4, saber el peso apenas ayuda a elegir cuánto apretar; donde la memoria sí se nota es al buscar cajas vacías. Los hitos de la etapa 7 están sin repasar en este índice, y falta probarlos con respuestas malas |

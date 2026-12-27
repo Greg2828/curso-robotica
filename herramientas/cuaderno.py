@@ -281,12 +281,13 @@ def ejecutar(celdas, resuelto):
         texto = c["_resuelto"] if resuelto and "_resuelto" in c else "".join(c["source"])
         cuaderno.cells.append(nbformat.v4.new_code_cell(texto, metadata=c["metadata"]))
     with tempfile.TemporaryDirectory(prefix="curso_") as provisional:
-        if (CURSO / "menagerie").is_dir():
-            os.symlink(CURSO / "menagerie", Path(provisional) / "menagerie")
+        for robots in ("menagerie", "brazos"):           # la mano, y desde la etapa 8, el brazo
+            if (CURSO / robots).is_dir():
+                os.symlink(CURSO / robots, Path(provisional) / robots)
         if os.environ.get("CURSO_ALBUM"):                # para probar deprisa: una copia ya hecha del álbum de P2.5
             (Path(provisional) / "datos").mkdir()
             shutil.copy(os.environ["CURSO_ALBUM"], Path(provisional) / "datos" / "balbuceo.npz")
-        NotebookClient(cuaderno, timeout=600, kernel_name="python3", allow_errors=True,
+        NotebookClient(cuaderno, timeout=1500, kernel_name="python3", allow_errors=True,
                        resources={"metadata": {"path": provisional}}).execute()
     return list(zip(codigo, cuaderno.cells))
 

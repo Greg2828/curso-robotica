@@ -185,6 +185,36 @@ Piezas en `etapa-5/comun5.py`: `TIMBRE` (5.1), `MANDO` (5.2), `CRISTAL` (5.3 en 
 - **Tiempo de máquina:** varios cuadernos P tardan de 2 a 5 minutos en total. `a_la_vez()` reparte los entrenamientos entre los núcleos, y cada celda larga avisa en el texto.
 - **Cuidado con comparar curados:** si a varias averías se les cambia la pieza mala y se entrenan con la misma semilla, sale el **mismo** número en todas, porque son el mismo entrenamiento. Semillas distintas.
 
+### Etapa 6
+
+Piezas en `etapa-6/comun6.py`: `PALMA` (la mano con un cubo suelto; `girada()` cambia la gravedad en vez de mover la mano), `AGARRES` (6.2), `VARIADAS` (cada mano con su cubo; modelo ligero de 5 MB en vez de 48), `NUBE` (aprender una postura con cubos sorteados), `SOPESAR` (6.4), `GIRO` (el baile de 6.6) y `RECUERDA` (la red con memoria de P6.4, resuelta).
+
+- **Al cambiar el peso de un cuerpo** en un modelo ya compilado hay que llamar a `mj_setConst`. Sin eso, los cubos salen volando.
+- **6.1.** El modelo LEAP trae los motores sin tope y aprieta con 60 N: se le pone 0,5 N·m. La nube tiene que **encogerse**, y el hito lo comprueba; si no, una respuesta mala colaba.
+- **6.2.** Predecir qué agarre aguanta más solo con la geometría acierta 79 de cada 100 parejas; contando lo que aprieta cada dedo, de 82 a 85.
+- **6.3.** Cuatro semillas, empujones de 4 N; de cada 100 cubos de todo tipo aguantan 78 (60 a 96) si practica siempre con el mismo, 94 (79 a 100) con cubos variados y 97 (94 a 99) con variados y empujones. Con una sola semilla la conclusión sale al revés a veces.
+- **6.4.** Saber el peso y el roce **no** sirve para elegir cuánto apretar: con la mano que lo sabe todo la nota sube de 0,51 a 0,54. Por eso el cuaderno busca cajas vacías: por cada 100 cajas, la mano sin memoria pierde unos 75 euros, y con memoria, 24. El peso lo notan los motores; el roce, el ojo; la piel, casi nada con la mano floja. La mano **abre** al final: si no, la última mirada ya chiva la respuesta y la memoria no hace falta. Cada mirada se normaliza con las de su mismo instante.
+- **6.6 (P sin entregar).** Un baile de 48 números (centro, seno y coseno por motor) a ciegas da la vuelta entera 2 de cada 100 veces; con 64 correcciones según lo que ve, 59; entrenado desde cero con los ojos abiertos y dificultad creciente, 92. Mejor 128 bailes distintos por vuelta que 64 repetidos dos veces (92 frente a 76). Marcha atrás el mismo baile casi no gira. Con un freno proporcional a lo que falta, deja el cubo a menos de 10 grados de lo pedido.
+  **Lo que falta:** esas cifras son del banco de pruebas. El cuaderno, con 51 vueltas y la semilla 1, se quedó en 51 de cada 100, y pide 80. Depende mucho de la semilla (94, 70, 84 y 30 con las semillas 1 a 4). Entrenar más lo arregla casi siempre: la semilla 4 pasa de 39 a 84 entre las vueltas 63 y 94; la 2 no pasa de 71. Queda por probar un tope en el premio (`capa=420.` en `rot70.py`) y, según salga, subir a 80-95 vueltas.
+- **6.8.** La cuesta por lo que se aparta (gradiente × entrada) acierta el corte que más daña 28 de 30 veces; mirar el tamaño de los pesos, 12 de 30. Las preguntas sobre el roce reparten bien las respuestas entre los tres sentidos; las del peso, casi siempre motores.
+
+### Etapa 7
+
+Piezas en `etapa-7/comun7.py`: `MUNECA`, `MESAS`, `COGER`, `COGIDAS` y `AGUA`. La mano va en una muñeca invisible de seis motores (`ctrl`: dedos 0 a 15, muñeca 16 a 21).
+
+- **7.2.** Sin cuidado, la mano coge con los nudillos o pellizcando con índice y pulgar: el premio tiene que mirar qué yemas tocan. Que no se cuele el diámetro de verdad en lo que ella «cree».
+- **7.4.** Si practica solo con vasos fáciles se confía: hay que practicar cerca del límite.
+- **7.5.** De 29 mm de error a 1,0. En C7.5, el ajuste que ignora los puntos raros corta a cinco medianas.
+- **7.6.** 900 lecciones; con 600 el hito quedaba justo en 90. Con más de 30 vueltas la red se aprende de memoria la flecha del bloque cuadrado.
+- **7.7 (P sin entregar).** El hito falla en la segunda mitad: con el cilindro quieto, la maestra coge 100 y la alumna 94; si se lo mueven, 92 y 74 (tiene que perder menos de 10). Con 16 viajes mirando y 16 conduciendo no cierra nunca la mano, porque ve muy pocos finales. Idea sin probar, en `dst77e.py`: que la alumna conduzca hasta un momento al azar y la maestra acabe el viaje.
+- **7.8.** Con 2,5 palpadas sabe lo mismo que al azar con 5,5.
+
+### Etapa 8 (empezada)
+
+Piezas en `etapa-8/comun8.py`: `BRAZO`. Orden de `qpos` y `ctrl`: brazo 0 a 5, dedos 6 a 21 (al revés que en la etapa 7). La mano va atornillada por el dorso a un UR5e, que se descarga en `brazos/`: si se pusiera en `menagerie`, la celda del taller lo borraría.
+
+- **8.1.** Ocho posturas por sitio de la mesa, dos sin chocar. El mapa de alcance acierta en 98 de cada 100. Para ver toda la mesa hacen falta dos corros de miradores, (350, 350, 0) y (550, 250, 180): 48 fichas de 48.
+
 ## Gráficas
 
 - Colores de los dedos en las gráficas: índice `#d42020`, corazón `#0f8a5f`, anular `#8e3bd0`, pulgar `#c08a00`. Recuerdan a las pegatinas y se distinguen también con daltonismo (comprobado con un validador). No uses los colores puros de las pegatinas sobre blanco.

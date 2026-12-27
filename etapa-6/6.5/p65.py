@@ -1,0 +1,376 @@
+"""El cuaderno P6.5: repetir 6.1 con cientos o miles de manos a la vez, y ver qué se gana. Lo monta generar_cuadernos.py."""
+from comun import MUNDOS
+from comun2 import AJUSTE, ALBUM, CUERPO, OJO
+from comun3 import ANTORCHA, HECHO, RECTAS
+from comun4 import TACTO
+from comun6 import NUBE, PALMA, VARIADAS
+from cuaderno import CORRECTOR, DIECISEIS, TALLER, code, md, recuerda, turno
+
+EXTRA = '''
+HAY_TARJETA = torch.cuda.is_available()                      # una tarjeta gráfica de NVIDIA, como las de Colab
+APARATO = "cuda" if HAY_TARJETA else "cpu"
+VUELTA = range(30, 181, 30)
+
+def con_hilos(cuantos):
+    """Reparte el trabajo entre ese número de núcleos."""
+    global motor
+    copias[:] = [mujoco.MjData(LIGERA) for _ in range(cuantos)]
+    motor = rollout.Rollout(nthread=cuantos if cuantos > 1 else 0)
+
+def sostener(posturas, semilla, roce=0.8):
+    """Lo de P6.1: cerrar, darse la vuelta y esperar un segundo. Devuelve qué parte del tiempo aguanta cada mano, y si llega al final."""
+    manos, dentro = Variadas(np.full(len(posturas), 60.0), np.full(len(posturas), roce), semilla), []
+    manos.mover(ABIERTA, 0.12)
+    manos.mover(posturas, 0.4)
+    for grados in [*VUELTA, 180, 180, 180, 180]:
+        manos.mover(posturas, 0.1 if grados < 180 or len(dentro) < 6 else 0.25, grados)
+        dentro.append(np.linalg.norm(manos.cubo, axis=1) < 45)
+    return np.mean(dentro, axis=0), dentro[-1]
+
+def de_mil_en_mil(posturas, semilla, roce=0.8):
+    """Lo mismo, en tandas, para no llenar la memoria del ordenador."""
+    partes = [sostener(posturas[a:a + 256], semilla + a, roce) for a in range(0, len(posturas), 256)]
+    return np.concatenate([p[0] for p in partes]), np.concatenate([p[1] for p in partes])
+
+print("Este ordenador tiene", NUCLEOS, "núcleos y", "una tarjeta gráfica" if HAY_TARJETA else "ninguna tarjeta gráfica que sirva para esto")
+print("Taller listo.")
+'''
+
+P = [md(r'''
+# P6.5 · Mil manos a la vez
+
+**Etapa 6, sujeta. Cuaderno de práctica.** Va después de C6.4.
+
+## Qué vas a hacer hoy
+
+En P6.1 la mano aprendió con 768 intentos. En P6.3, con 1280. Las manos robóticas que salen en los vídeos han necesitado **miles de millones**. ¿Cómo caben? No esperando más: haciendo muchos a la vez.
+
+Hoy vas a:
+
+1. Medir cuántas manos por segundo salen de tu ordenador, y qué pasa al repartirlas.
+2. Escribir un simulador diminuto que mueve cien mil cosas con **la misma línea**. Es como trabaja una tarjeta gráfica.
+3. Ver qué se gana con mil manos que no se gana con sesenta y cuatro. No es lo que parece.
+4. Si tienes una tarjeta gráfica, usarla.
+
+Hay cinco «✏ Tu turno». Calcula dos horas; el final del apartado 3 es un buen sitio para parar.
+
+> **¿Raspberry o Colab?** Funciona en los dos. En la Raspberry no hay tarjeta que valga, y el apartado 6 se lo salta solo. Si quieres verla en marcha, abre este cuaderno en Colab y elige *Entorno de ejecución → Cambiar tipo → GPU*.
+'''), recuerda([
+    ("¿Por qué P5.6 usaba 64 dedos a la vez?", "Porque el procesador tiene varios núcleos, y cada uno puede llevar los suyos."),
+    ("¿Qué hacía la nube que se encoge?", "Probar muchas, quedarse con unas pocas y volver a probar alrededor (P6.1)."),
+    ("¿Qué es el cierre de forma?", "Que los dedos rodeen el cubo y no pueda salir, aunque resbale (P6.3)."),
+]), md('''
+## 1. Preparar el taller
+'''), code(TALLER + DIECISEIS + MUNDOS + CUERPO + AJUSTE + OJO + ALBUM + HECHO + RECTAS + ANTORCHA + TACTO + CORRECTOR + PALMA + VARIADAS + NUBE + EXTRA, True), md('''
+## 2. En fila, o a la vez
+
+Un intento dura, dentro del simulador, unos 2 segundos. ¿Cuánto tarda de verdad? Vamos a contar en **segundos de mano por segundo de reloj**. Si sale 100, es que en un segundo tuyo la mano vive 100.
+'''), *turno('''
+Si simulas `manos` manos durante `segundos` cada una, y tardas `reloj`, ¿cuántos segundos de mano salen por cada uno de reloj? `manos * segundos / reloj`.
+''', '''def rapidez(manos, segundos, reloj):
+    return ...
+
+comprueba(limpio(respuesta_de(rapidez, 100, 2.0, 4.0)), 50.0)
+listo_1 = hecho(rapidez, 100, 2.0, 4.0)
+if listo_1:
+    azar = np.random.default_rng(65)
+    unas = np.clip(PUNO + ANCHO * azar.normal(size=(96, 16)), *LIMITES.T)
+    sostener(unas, 0)                                        # la primera vez se monta todo: esa no se mide
+    medidas, notas_por_hilos = {}, {}
+    for hilos in [n for n in [1, 2, 4, 8, 16, 32] if n <= NUCLEOS]:
+        con_hilos(hilos)
+        empieza = time.time()
+        notas_por_hilos[hilos], _ = sostener(unas, 0)
+        medidas[hilos] = rapidez(96, 2.12, time.time() - empieza)
+        print(f"{hilos:>2} núcleo{'s' if hilos > 1 else ' '}: {round(medidas[hilos]):>4} segundos de mano por segundo   ({con_coma(medidas[hilos] / medidas[1])} veces lo de un núcleo)")
+    con_hilos(NUCLEOS)
+    print("¿Sale exactamente lo mismo?", all(np.array_equal(notas, notas_por_hilos[1]) for notas in notas_por_hilos.values()))''', [
+    '''    return manos * segundos / reloj'''],
+    "`manos * segundos / reloj`.",
+    "@@HILOS@@",
+    titulo="Segundos de mano"), md(r'''
+## 3. La misma línea para todos
+
+Una tarjeta gráfica no tiene 4 núcleos: tiene miles. Pero van en fila india: en cada momento, todos hacen **la misma cuenta**, cada uno con sus números. Para usarla hay que escribir de otra manera. En vez de «para cada mano, haz esto», se escribe «haz esto **a todas**».
+
+Eso ya lo sabes hacer: `alturas + 1` suma 1 a toda una lista. Vamos a escribir así un simulador entero. Pequeño: pelotas que caen y botan.
+'''), *turno('''
+Un paso de física para **todas** las pelotas a la vez. La gravedad les quita velocidad: `velocidades - 9.81 * PASO`. Y la velocidad cambia la altura: `alturas + velocidades * PASO`. El bote ya está puesto.
+''', '''PASO = 0.002
+
+def un_paso(alturas, velocidades):
+    velocidades = ...
+    if velocidades is ...:
+        return Ellipsis
+    alturas = ...
+    if alturas is ...:
+        return Ellipsis
+    toca = alturas < 0
+    return torch.where(toca, -alturas, alturas), torch.where(toca, -0.8 * velocidades, velocidades)        # donde toca el suelo, bota
+
+prueba = torch.tensor([1.0, 0.001]), torch.tensor([0.0, -2.0])
+listo_2 = listo_1 and hecho(un_paso, *prueba)
+comprueba([numeros(cosa.numpy(), 2) for cosa in un_paso(*prueba)] if hecho(un_paso, *prueba) else Ellipsis, [[1.0, 0.0], [-0.02, 1.62]])
+if listo_2:
+    print("pelotas     una a una    todas a la vez")
+    for cuantas in [1, 100, 10000, 100000]:
+        alturas, velocidades = torch.rand(cuantas, device=APARATO) + 1, torch.zeros(cuantas, device=APARATO)
+        empieza = time.time()
+        for paso in range(200):
+            alturas, velocidades = un_paso(alturas, velocidades)
+        alturas.sum().item()                                 # obliga a la tarjeta, si la hay, a terminar
+        juntas = time.time() - empieza
+        pocas = min(cuantas, 20)
+        empieza = time.time()
+        for pelota in range(pocas):
+            altura, velocidad = 1.5, 0.0
+            for paso in range(200):
+                velocidad = velocidad - 9.81 * PASO
+                altura = altura + velocidad * PASO
+                if altura < 0:
+                    altura, velocidad = -altura, -0.8 * velocidad
+        una_a_una = (time.time() - empieza) * cuantas / pocas
+        print(f"{cuantas:>7} {con_coma(1000 * una_a_una, 1):>10} ms {con_coma(1000 * juntas, 1):>12} ms    {con_coma(una_a_una / juntas, 1)} veces")''', [
+    '''    velocidades = velocidades - 9.81 * PASO''', '''    alturas = alturas + velocidades * PASO'''],
+    "`velocidades - 9.81 * PASO` y `alturas + velocidades * PASO`.",
+    "@@PELOTAS@@",
+    titulo="Cien mil pelotas"), md('''
+> **Para recordar:** no se programa «para cada una». Se programa «para todas».
+
+**Buen sitio para parar.**
+'''), md('''
+## 4. ¿Para qué quiero mil?
+
+Vale, caben mil manos. ¿Aprende mil veces mejor? Vamos a repetir P6.1 con 64, con 256 y con 1024 manos por vuelta. Solo cinco vueltas.
+'''), *turno('''
+De cada vuelta nos quedamos con **una de cada ocho**, las de mejor nota. `np.argsort(-notas)` las ordena de mejor a peor. Quédate con las primeras `len(notas) // 8`: `np.argsort(-notas)[:len(notas) // 8]`.
+''', '''def la_octava_parte(notas):
+    return ...
+
+comprueba([int(n) for n in respuesta_de(la_octava_parte, np.arange(16))] if hecho(la_octava_parte, np.arange(16)) else Ellipsis, [15, 14])
+listo_3 = listo_2 and hecho(la_octava_parte, np.arange(16))
+
+def aprender_con(manos, semilla, vueltas=5):
+    """La nube de P6.1, con tantas manos por vuelta. Devuelve la postura y cuántas aguantaban en cada vuelta."""
+    azar, centro, ancho, llegan = np.random.default_rng(semilla), PUNO, ANCHO, []
+    for vuelta in range(vueltas):
+        posturas = np.clip(centro + ancho * azar.normal(size=(manos, 16)), *LIMITES.T)
+        notas, bien = de_mil_en_mil(posturas, 10000 * semilla + 2000 * vuelta)
+        mejores = posturas[la_octava_parte(notas)]
+        centro, ancho = mejores.mean(axis=0), np.maximum(mejores.std(axis=0), 3)
+        llegan.append(100 * bien.mean())
+    return centro, llegan
+
+if listo_3:
+    posturas_de, plt_ = {}, plt.figure(figsize=(7, 3))
+    for manos, color in [(64, ROJO), (256, AZUL), (1024, VERDE)]:
+        empieza = time.time()
+        posturas_de[manos], llegan = aprender_con(manos, 1)
+        plt.plot(range(1, 6), llegan, "o-", color=color, label=f"{manos} manos")
+        print(f"{manos:>4} manos por vuelta: tarda {round(time.time() - empieza):>3} segundos. Aguantan, vuelta a vuelta:", " ".join(f"{round(n):>3}" for n in llegan))
+    plt.xlabel("vuelta")
+    plt.ylabel("de cada 100, aguantan")
+    plt.legend()
+    plt.show()''', [
+    '''    return np.argsort(-notas)[:len(notas) // 8]'''],
+    "`np.argsort(-notas)[:len(notas) // 8]`.",
+    "@@CUANTAS@@",
+    titulo="Una de cada ocho"), md('''
+## 5. Lo raro
+
+Entonces, ¿para qué sirven mil manos? Para ver **lo que casi nunca pasa**. En P6.3, el mejor agarre rodeaba el cubo y aguantaba aunque fuera jabón. ¿Cuántas posturas al azar hacen eso? Probemos 1536, con un cubo de roce 0,06.
+'''), *turno('''
+Si algo pasa con probabilidad `p`, ¿qué probabilidad hay de verlo **al menos una vez** con `manos` manos? Todas fallan con probabilidad `(1 - p) ** manos`. Lo contrario es `1 - (1 - p) ** manos`.
+''', '''def lo_vere(p, manos):
+    return ...
+
+comprueba(limpio(respuesta_de(lo_vere, 0.5, 2)), 0.75)
+listo_4 = listo_3 and hecho(lo_vere, 0.5, 2)
+if listo_4:
+    azar = np.random.default_rng(650)
+    muchas = np.clip(PUNO + ANCHO * azar.normal(size=(1536, 16)), *LIMITES.T)
+    _, con_plastico = de_mil_en_mil(muchas, 50000)
+    _, con_jabon = de_mil_en_mil(muchas, 50000, roce=0.06)
+    p = con_jabon.mean()
+    print(f"Con el cubo de siempre aguantan {con_plastico.sum()} de 1536. Con el de jabón, {con_jabon.sum()}: {con_coma(1000 * p)} de cada mil")
+    for manos in [16, 64, 256, 1024]:
+        print(f"   con {manos:>4} manos, la probabilidad de ver aunque sea una es {con_coma(lo_vere(p, manos), 2)}")
+    if con_jabon.any():
+        mano = Variadas([60], [0.8], 3)
+        fotos = {}
+        for nombre, cual in [("una del montón", np.flatnonzero(con_plastico & ~con_jabon)[0]), ("una de las raras", np.flatnonzero(con_jabon)[0])]:
+            mano = Variadas([60], [0.8], 3)
+            mano.mover(ABIERTA, 0.12)
+            mano.mover(muchas[cual], 0.6)
+            fotos[nombre] = mano.mirar(0)
+        mediapy.show_images(fotos, width=330)''', [
+    '''    return 1 - (1 - p) ** manos'''],
+    "`1 - (1 - p) ** manos`.",
+    "@@RARO@@",
+    titulo="Al menos una"), md('''
+## 6. Con tarjeta gráfica
+
+MuJoCo tiene un hermano que corre en tarjetas de NVIDIA: **MuJoCo Warp**. Es la misma mano y el mismo cubo, con miles de copias que avanzan a la vez.
+
+Esta celda solo hace algo si hay tarjeta. **Aviso:** la Raspberry en la que se ha hecho este curso no tiene, así que está escrita con la documentación delante y **no se ha podido probar**. Si te da un error, no pasa nada: el hito no la necesita.
+'''), code('''def en_la_tarjeta(posturas, semilla):
+    """Lo mismo que `sostener`, en la tarjeta gráfica. Devuelve si aguanta cada mano."""
+    import mujoco_warp as mjw
+    import warp as wp
+    cuantas = len(posturas)
+    empezar = Variadas(np.full(cuantas, 60.0), np.full(cuantas, 0.8), semilla).fisica
+    mundo, mesa = mjw.put_model(LIGERA), mjw.make_data(LIGERA, nworld=cuantas, nconmax=60, njmax=300)
+    wp.copy(mesa.qpos, wp.array(empezar[:, 1:1 + LIGERA.nq].astype(np.float32), dtype=float))
+    with wp.ScopedCapture() as pelicula:                     # graba un paso, y luego lo repite sin volver a preparar nada
+        mjw.step(mundo, mesa)
+    antes = np.tile(ABIERTA, (cuantas, 1))
+    for meta, segundos, grados in [(np.tile(ABIERTA, (cuantas, 1)), 0.12, 0), (posturas, 0.4, 0)] + [(posturas, 0.1, g) for g in VUELTA] + [(posturas, 1.0, 180)]:
+        mundo.opt.gravity.assign(gravedad_vista(grados).astype(np.float32)[None])
+        pasos = round(segundos / LIGERA.opt.timestep)
+        for paso in range(pasos):
+            ordenes = np.radians(antes + (meta - antes) * (paso + 1) / pasos)
+            mesa.ctrl.assign(ordenes.astype(np.float32))
+            wp.capture_launch(pelicula.graph)
+        antes = meta
+    donde = mesa.qpos.numpy()[:, DONDE_CUBO:DONDE_CUBO + 3]
+    return np.linalg.norm((donde - HUECO) * 1000, axis=1) < 45
+
+if not HAY_TARJETA:
+    print("Aquí no hay tarjeta gráfica: nada que hacer en este apartado")
+elif listo_4:
+    try:
+        !{sys.executable} -m pip install -q mujoco-warp
+        muestra = np.clip(PUNO + ANCHO * np.random.default_rng(6).normal(size=(4096, 16)), *LIMITES.T)
+        en_la_tarjeta(muestra[:64], 0)                       # la primera vez prepara el programa: esa no se mide
+        empieza = time.time()
+        con_tarjeta = en_la_tarjeta(muestra, 0)
+        reloj = time.time() - empieza
+        _, con_procesador = de_mil_en_mil(muestra[:512], 0)
+        print(f"La tarjeta: {round(rapidez(4096, 2.12, reloj))} segundos de mano por segundo. Tu procesador: {round(max(medidas.values()))}")
+        print(f"Aguantan, de cada 100: en la tarjeta, {round(100 * con_tarjeta.mean())}; en el procesador, {round(100 * con_procesador.mean())}")
+    except Exception as problema:
+        print("La tarjeta no ha querido:", type(problema).__name__, problema)'''), md('''
+## 7. Lo que ve la mano
+
+Falta un sentido por repartir. Mover mil manos es una cuenta. ¿Y hacer mil **fotos**? Vamos a comparar lo que cuesta un paso de física con lo que cuesta una foto del ojo.
+'''), code('''if listo_4:
+    manos = Variadas(np.full(64, 60.0), np.full(64, 0.8), 0)
+    empieza = time.time()
+    manos.mover(PUNO, 0.4)
+    por_paso = (time.time() - empieza) / (64 * 100) * 1000
+    empieza = time.time()
+    for cual in range(64):
+        manos.mirar(cual)
+    por_foto = (time.time() - empieza) / 64 * 1000
+    empieza = time.time()
+    for cual in range(64):
+        a_pixel(manos.fisica[cual, 1 + DONDE_CUBO:4 + DONDE_CUBO] * 1000)
+    por_formula = (time.time() - empieza) / 64 * 1000
+    print(f"Un paso de física: {con_coma(por_paso, 2)} milisegundos")
+    print(f"Una foto del ojo:  {con_coma(por_foto, 1)} milisegundos. Lo mismo que {round(por_foto / por_paso)} pasos de física")
+    print(f"Calcular en qué píxel cae el cubo, con la fórmula de P2.4: {con_coma(por_formula, 3)} milisegundos")'''), md('''
+@@OJO@@
+'''), md('''
+## 8. La mente del robot
+
+¿Se parecen las posturas a las que han llegado con 64, 256 y 1024 manos? Si hubiera **una** solución, las tres irían a la misma. Vamos a compararlas motor a motor.
+'''), code('''if listo_4:
+    nombres = [f"{dedo} {parte}" for dedo in ["índice", "corazón", "anular"] for parte in ["nudillo", "lado", "medio", "punta"]] + [f"pulgar {n}" for n in [1, 2, 3, 4]]
+    plt.figure(figsize=(11, 3))
+    for puesto, (manos, color) in enumerate([(64, ROJO), (256, AZUL), (1024, VERDE)]):
+        plt.bar(np.arange(16) + 0.27 * (puesto - 1), posturas_de[manos], 0.27, color=color, label=f"{manos} manos")
+    plt.xticks(range(16), nombres, rotation=60, ha="right", fontsize=8)
+    plt.ylabel("grados")
+    plt.legend()
+    plt.show()
+    a, b, c = posturas_de[64], posturas_de[256], posturas_de[1024]
+    print(f"Se diferencian, de media: 64 y 1024, {con_coma(np.abs(a - c).mean(), 0)} grados; 256 y 1024, {con_coma(np.abs(b - c).mean(), 0)}")
+    for manos in [64, 256, 1024]:
+        _, bien = de_mil_en_mil(np.tile(posturas_de[manos], (128, 1)), 70000)
+        _, jabon = de_mil_en_mil(np.tile(posturas_de[manos], (128, 1)), 70000, roce=0.15)
+        print(f"La de {manos:>4}: aguanta {round(100 * bien.mean()):>3} de cada 100 con su cubo, y {round(100 * jabon.mean()):>3} con uno resbaladizo que nunca ha visto")'''), md('''
+@@MENTE@@
+'''), md('''
+## 9. Dónde está el aprendizaje
+
+Mil manos no son mil mentes. Son **una**, que se entera de mil cosas a la vez. Todas prueban, y las notas de todas mueven el mismo centro.
+
+**Con una persona.** Nadie puede vivir mil infancias a la vez. Es la mayor diferencia entre cómo aprende un robot simulado y cómo aprende un niño: el niño saca muchísimo de **muy poco**. Los robots de hoy lo compensan a base de cantidad. Lo que vimos en 5.11, imaginar, y en 6.4, acordarse, va en la otra dirección: sacar más de cada intento.
+
+### Para qué te servirá
+
+| Lo de hoy | Dónde vuelve |
+|---|---|
+| Repartir manos entre núcleos | En todo lo que queda de etapa |
+| Escribir «para todas» | En las redes, y en la etapa 10 |
+| Saber lo que cuesta una foto | En 7.7, al aprender mirando |
+'''), md('''
+## 10. Hito 6.5
+
+**Mismo acierto, en menos tiempo.** Las mismas 96 manos, de una en una y repartidas. El resultado tiene que ser **exactamente** el mismo, y repartidas tienen que tardar menos de 7 décimas partes. Además, un agarre aprendido con tu función tiene que aguantar 90 de cada 100.
+'''), code('''fallos = 0
+if not listo_4:
+    print("Faltan ejercicios por hacer: repasa los apartados 2 a 5")
+    fallos = 1
+else:
+    con_hilos(1)
+    empieza = time.time()
+    en_fila = np.concatenate([sostener(unas[n:n + 1], 0)[0] for n in range(0, 96, 4)])
+    reloj_fila = 4 * (time.time() - empieza)                 # se hace una de cada cuatro, para no esperar tanto
+    con_hilos(NUCLEOS)
+    empieza = time.time()
+    a_la_vez, _ = sostener(unas, 0)
+    reloj_vez = time.time() - empieza
+    sola = [sostener(unas[n:n + 1], 0)[0][0] for n in [0, 40]]
+    print(f"De una en una: {con_coma(reloj_fila)} segundos. A la vez: {con_coma(reloj_vez)}. Rapidez: {round(rapidez(96, 2.12, reloj_fila))} y {round(rapidez(96, 2.12, reloj_vez))}")
+    print("Repartidas tardan", con_coma(reloj_vez / reloj_fila, 2), "de lo que tardan en fila (menos de 0,7)", "" if reloj_vez < 0.7 * reloj_fila else "  ← mal")
+    fallos = fallos + (reloj_vez >= 0.7 * reloj_fila)
+    iguales = all(np.array_equal(notas, notas_por_hilos[1]) for notas in notas_por_hilos.values()) and np.array_equal(a_la_vez, notas_por_hilos[1])
+    print("¿El mismo resultado, número a número?", "sí" if iguales else "no  ← mal")
+    fallos = fallos + (not iguales)
+    bien_rapidez = abs(rapidez(96, 2.0, 4.0) - 48) < 0.001
+    fallos = fallos + (not bien_rapidez)
+    postura, _ = aprender_con(256, 65)
+    _, bien = de_mil_en_mil(np.tile(postura, (200, 1)), 80000)
+    print(f"El agarre nuevo aguanta {round(100 * bien.mean())} de cada 100 (hacen falta 90)", "" if bien.mean() >= 0.9 else "  ← mal")
+    fallos = fallos + (bien.mean() < 0.9)
+
+if fallos == 0:
+    print("HITO 6.5 SUPERADO")
+else:
+    print("Hito sin superar:", fallos, "problema(s). Lee los avisos de arriba")'''), md('''
+Las líneas que pueden despistar:
+
+| Línea | Qué hace |
+|---|---|
+| `torch.where(toca, a, b)` | Donde `toca` es verdadero, pone `a`; donde no, `b`. Hace las dos cuentas para todos |
+| `device=APARATO` | Dónde viven los números: en el procesador o en la tarjeta |
+| `rollout.Rollout(nthread=4)` | Reparte los mundos entre 4 núcleos |
+'''), md('''
+## 11. Por dentro: la celda del taller
+
+**Este apartado es de consulta: puedes saltártelo.** Lo nuevo:
+
+| Orden | Qué hace |
+|---|---|
+| `con_hilos(n)` | A partir de ahí, el trabajo se reparte entre `n` núcleos |
+| `sostener(posturas, semilla, roce)` | El intento de P6.1, en corto |
+| `de_mil_en_mil(...)` | Lo mismo, en tandas de 256 |
+
+## 12. Si algo no sale
+
+| Qué ves | Qué pasa y qué hacer |
+|---|---|
+| Repartidas no van más rápido | ¿Tienes otro programa ocupando el procesador? Ciérralo y repite |
+| En Colab gratis solo hay 2 núcleos | Es normal: sale algo menos del doble |
+
+## 13. Palabras nuevas
+
+| Palabra | Qué es |
+|---|---|
+| Núcleo | Cada trabajador del procesador |
+| Vectorizar | Escribir la cuenta para todos a la vez, sin «para cada uno» |
+| GPU | Tarjeta gráfica: miles de trabajadores que hacen la misma cuenta |
+
+**Sigue en C6.5**, el cuaderno de ciencia: por qué el doble de trabajadores no tarda la mitad.
+''')]

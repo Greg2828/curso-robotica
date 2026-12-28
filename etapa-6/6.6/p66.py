@@ -73,7 +73,7 @@ Es de lo más difícil que hace una mano. Hoy lo va a aprender la tuya, desde ce
 3. Empezará por dos segundos. Cuando le salga, un poco más. Y cuando se atasque, la ayudarás a salir del atasco.
 4. Verás si es capaz de hacerlo con lo que ve **su** ojo, y qué pasa si se lo tapas.
 
-Hay cinco «✏ Tu turno». Calcula dos horas y media. Hay una celda que tarda unos @@MINUTOS@@ minutos: es cuando aprende.
+Hay cinco «✏ Tu turno». Calcula dos horas y media. Hay una celda que tarda unos diez minutos: es cuando aprende.
 '''), recuerda([
     ("¿Qué hace el seno de un ángulo que no para de crecer?", "Sube y baja, siempre igual: es un vaivén (C1.4)."),
     ("¿Qué hacía la nube que se encoge?", "Probar muchas, quedarse con las mejores y volver a probar alrededor (P6.1)."),
@@ -203,20 +203,30 @@ if listo_4:
     ensenar(historia)''', [
     '''    return min(12, segundos * 1.25) if giro / segundos > 10 else segundos'''],
     "`min(12, segundos * 1.25) if giro / segundos > 10 else segundos`.",
-    "@@APRENDE@@",
+    """Durante diez vueltas, nada: ni un grado. Luego 10, 23, 36, 67. Va a más, y le pedimos más segundos en cuanto coge velocidad: de 2 pasa a 6.
+
+Pero de la vuelta entera, ninguna de cada 100. Es normal: solo lleva un minuto practicando. Le hace falta mucho más rato.""",
     titulo="Una cuarta parte más"), md('''
 ### El hoyo
 
-@@HOYO@@
+Para no tenerte esperando, aquí tienes un baile **a medias**: el que había aprendido la Raspberry del curso, con este mismo programa, después de unos diez minutos.
+
+Y ahí se quedó atascada. ¿Por qué? Piensa en la nube de pruebas. En cada vuelta se queda con los mejores, y la nube se va haciendo **más pequeña**. Es lo que queremos, para afinar. Pero si se cierra demasiado pronto, todas las pruebas son casi iguales, y ya no descubre nada. Está en el fondo de un hoyo y solo ve sus paredes.
+
+El remedio: **volver a abrir la nube**. Parte de lo que ya sabe, y que vuelva a hacer pruebas atrevidas. Lo hacemos dos veces, y la segunda, un poco menos. Esta es la celda larga.
 '''), code('''if listo_4:
     empieza = time.time()
     print(f"El baile a medias da la vuelta entera a {vueltas_enteras(Baile(A_MEDIAS))} de cada 100")
-    bailarina, historia = aprender_a_girar(@@SEM@@, 20, A_MEDIAS, abre=8, segundos=12.0)
+    bailarina, historia = aprender_a_girar(2, 20, A_MEDIAS, abre=8, segundos=12.0)
     print(f"Tras abrir la nube una vez: {vueltas_enteras(bailarina)} de cada 100")
-    bailarina, mas_historia = aprender_a_girar(@@SEM@@ + 100, 20, bailarina.numeros, abre=6, segundos=12.0)
+    bailarina, mas_historia = aprender_a_girar(102, 20, bailarina.numeros, abre=6, segundos=12.0)
     print(f"Tras abrirla otra vez: {vueltas_enteras(bailarina)} de cada 100. Ha tardado {round((time.time() - empieza) / 60)} minutos")
     ensenar(np.concatenate([historia, mas_historia]))'''), md('''
-@@ABRIR@@
+De 20 a 88, y de 88 a 95 de cada 100.
+
+Mira la gráfica de en medio. En la vuelta 20 hay un bajón: es cuando se abre la nube por segunda vez. Al hacer pruebas más raras, de repente gira menos y se le cae más. Y a las diez vueltas ya va más deprisa que antes. **Para mejorar ha tenido que empeorar un rato.** A quien aprende a nadar otro estilo le pasa lo mismo.
+
+Y no se ha parado en la vuelta entera, que era lo que pedíamos: la media de sus pruebas pasa de una vuelta y media.
 
 Míralo. A la izquierda, desde fuera. A la derecha, lo que ve su ojo.
 '''), code('''if listo_4:
@@ -259,7 +269,9 @@ if listo:
     mediapy.show_images({f"dice {round(float(a_grados(dice[n, 2], dice[n, 3])))}, son {round(float(a_grados(verdad[n - 400, 2], verdad[n - 400, 3])))}": fotos[n - 400] for n in [10, 120, 230, 340]}, width=220)''', [
     '''    return np.degrees(np.arctan2(seno, coseno)) / 4'''],
     "`np.degrees(np.arctan2(seno, coseno)) / 4`.",
-    "@@OJO@@",
+    """Falla 2 milímetros en el sitio y unos 5 grados en el giro. No es perfecto, y las fotos tampoco lo ponen fácil: los dedos tapan medio cubo casi siempre.
+
+Fíjate en de dónde salen las fotos: de **ella misma bailando**, con el baile un poco cambiado cada vez. Aprende a leer justo lo que va a ver.""",
     titulo="Del reloj a los grados"), md('''
 Y ahora, la prueba buena: que baile **mirando por su ojo**, sin que nadie le chive nada. La comparamos con la que lo sabe todo y con una que baila con los ojos cerrados.
 '''), code('''if listo:
@@ -272,7 +284,9 @@ Y ahora, la prueba buena: que baile **mirando por su ojo**, sin que nadie le chi
     for nombre, mira, al_mirar in [("sabe la verdad", en_cuatro_numeros, None), ("mira por su ojo", mira_su_foto, hacer_la_foto), ("con los ojos cerrados", lambda cubo, girado: np.zeros((len(cubo), 4)), None)]:
         giros, _ = bailar([bailarina] * 40, 12, 660, mira=mira, al_mirar=al_mirar)
         print(f"{nombre:<24} {round(100 * np.mean(giros[:, -1] >= 360)):>4} de cada 100 {round(np.median(giros[:, -1])):>12}")'''), md('''
-@@TRES@@
+Mirando por su propio ojo da la vuelta entera a 92 de cada 100, casi igual que cuando le chivábamos la verdad (95). La diferencia, con 40 cubos, es de uno: puede ser suerte.
+
+Y con los ojos cerrados, 28. El baile solo no basta. Cada cubo se va un poco hacia su lado, y si nadie lo corrige, acaba en el suelo.
 '''), md('''
 ## 7. La mente del robot
 
@@ -290,7 +304,13 @@ Son 64 correcciones. ¿Cuáles importan? Le vamos a tapar **una** cosa cada vez,
     plt.colorbar(label="grados")
     plt.grid(False)
     plt.show()'''), md('''
-@@MENTE@@
+Aquí hay una sorpresa. Le tapamos cómo está girado el cubo… y **no pierde nada**: 100 de cada 100. ¡Y se trata justo de girarlo!
+
+Lo que de verdad mira es **dónde** está. Si no ve que se va hacia los dedos, baja a 55. Si no ve que se va de lado, a 66, y se le caen 48 de cada 100. El giro lo pone el baile, que se repite solo. Los ojos sirven para que el cubo no se escape.
+
+Y ojo con el dibujo de abajo. En las filas del giro también hay colores fuertes. Si solo mirásemos los números, diríamos que el giro le importa mucho. Un número grande no demuestra que haga falta. Para saberlo hay que **quitarlo y ver qué pasa**, como hemos hecho. En 6.8 lo harás a fondo.
+
+Que no lo use no quiere decir que no sirva para nada: para **parar** en una postura exacta sí le hará falta. Eso es 6.7.
 '''), md('''
 ## 8. Dónde está el aprendizaje
 

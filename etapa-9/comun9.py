@@ -374,3 +374,152 @@ def ver_pegatinas(alto):
         salen.append(1000 * (ojo - direccion * (ojo[2] - alto / 1000) / direccion[2])[:2])
     return salen
 '''
+
+# ------------------------------------------------------------------ Los cuatro mecanismos con una sola red (desde 9.4). Detrás de CAJON, PUERTA y TARRO
+MECANISMOS = '''
+# --- Los cuatro mecanismos de la etapa: muchos imaginados a la vez, y los del simulador, de uno en uno ---
+NOMBRES = ["cajón", "puerta", "manilla", "tapa"]
+MANERAS = ["hacia atrás", "de lado", "hacia arriba", "ladearse", "girar"]       # las cinco maneras de moverse: tres en milímetros y dos en grados
+HASTA = np.array([180.0, 240.0, 25.0, 120.0])                # cuánto hay que mover cada uno: milímetros, milímetros, grados y grados
+TOPES = [30, 30, 30, 50]                                     # newtons, los de los hitos 9.1 a 9.3
+
+class Imaginados:
+    """Muchos mecanismos de mentira a la vez. Cada uno solo deja ir por un camino, y la mano va atada a él con un muelle."""
+    def __init__(self, cuales, azar):
+        n = len(cuales)
+        self.cuales, self.azar, self.va, self.mayor = cuales, azar, np.zeros(n), np.zeros(n)
+        self.sale, self.lado = np.radians(azar.uniform(-40, 40, n)), azar.choice([-1, 1], n)                      # la guía del cajón, y de qué lado va la puerta o la manilla
+        self.radio, self.barra, self.paso = azar.uniform(240, 340, n), azar.uniform(80, 110, n), azar.uniform(4, 8, n)
+        self.dureza = np.column_stack([azar.uniform(0.8, 2.5, n)] * 3 + [azar.uniform(1, 2, n)] * 2)              # la del brazo de verdad, 2,2 (P9.1)
+        self.roce = np.choose(cuales, [np.full(n, 6.0), np.full(n, 3.0), np.full(n, 2.0), azar.uniform(3, 8, n)])
+        self.muelle = np.where(cuales == 2, 0.35, 0)
+
+    def camino(self, va):
+        """Dónde está la mano, en las cinco maneras, cuando el mecanismo se ha movido `va`."""
+        nada, giro, ladeo = np.zeros(len(va)), va / self.radio, np.radians(va)
+        cajon = [va * np.cos(self.sale), va * np.sin(self.sale), nada, nada, nada]                                # recto, hacia donde salga la guía
+        puerta = [self.radio * np.sin(giro), self.lado * self.radio * (1 - np.cos(giro)), nada, nada, nada]       # un arco, visto desde arriba
+        manilla = [nada, self.lado * self.barra * np.sin(ladeo), -self.barra * (1 - np.cos(ladeo)), self.lado * va, nada]                       # un arco, visto de frente
+        tapa = [nada, nada, self.paso * va / 360, nada, va]                                                       # la hélice
+        return np.choose(self.cuales[:, None], [np.column_stack(cosa) for cosa in (cajon, puerta, manilla, tapa)])
+
+    def mover(self, orden):
+        """La mano quiere ir a `orden`. El mecanismo cede por su camino hasta donde le dejan el roce y su muelle. Devuelve la fuerza que nota la muñeca."""
+        for vez in range(6):
+            cuesta = self.camino(self.va + 0.5) - self.camino(self.va - 0.5)
+            tira = (fuerza_que_nota(self.dureza, orden, self.camino(self.va)) * cuesta).sum(axis=1) - self.muelle * self.va
+            blando = (self.dureza * cuesta**2).sum(axis=1) + self.muelle
+            self.va = np.clip(self.va + np.sign(tira) * np.maximum(0, abs(tira) - self.roce) / blando, 0, 1.2 * HASTA[self.cuales])
+        fuerza = fuerza_que_nota(self.dureza, orden, self.camino(self.va))[:, :3]
+        self.mayor = np.maximum(self.mayor, np.linalg.norm(fuerza, axis=1))
+        return fuerza + self.azar.normal(0, 0.5, fuerza.shape)
+
+# --- Y los del simulador, con el brazo y la mano ---
+def un_cajon(azar):
+    """Un cajón cualquiera, como en P9.1."""
+    x, y = azar.uniform([740, -300], [840, 0])
+    return x, y, np.degrees(np.arctan2(y, x - 150)) + azar.uniform(-10, 10), azar.uniform(-40, 40)
+
+def una_puerta(azar):
+    """Una puerta cualquiera, como en P9.2."""
+    x, y = azar.uniform([660, -250], [720, -50])
+    return x, y, np.degrees(np.arctan2(y, x - 150)) + azar.uniform(-10, 10), azar.uniform(240, 340), int(azar.choice([1, -1])), int(azar.choice([1, -1]))
+
+def montar_mecanismo(cual):
+    """Monta el puesto con ese mecanismo: 0 cajón, 1 puerta, 2 manilla, 3 tapa."""
+    global MIRADOR, MONTADO, DESDE_CERCA
+    pantalla, nada = os.dup(2), os.open(os.devnull, os.O_WRONLY)                # MuJoCo avisa, en inglés, de cosas que no importan: que no las escriba
+    os.dup2(nada, 2)
+    try:
+        montar_puesto([con_cajon, con_puerta, con_puerta, con_tarro][cual])
+    finally:
+        os.dup2(pantalla, 2)
+        os.close(pantalla)
+        os.close(nada)
+    if cual == 0:
+        poner_cajon(3000, 0)
+    elif cual < 3:
+        poner_puerta(3000, 0)
+    MIRADOR, MONTADO = posturas_para([330, -250, 200, -20])[0], cual
+    DESDE_CERCA = [[[1.15, -0.95, 0.75], [0.68, -0.1, 0.1]], DESDE_FUERA, DESDE_FUERA, [[1.0, -0.62, 0.62], [0.46, 0.0, 0.08]]][cual]
+
+def agarrar(azar):
+    """Pone delante uno cualquiera del mecanismo montado, y lo agarra. Deja apuntado desde dónde se cuenta (BASE) y el cero de la muñeca (CERO).
+    Devuelve hacia qué lado gira la manilla (0 si no lo es): en P9.2 aprendió a tantearlo."""
+    global BASE, CERO
+    grosor, lado = GORDO_TIRADOR, 0
+    if MONTADO == 0:
+        cajon = un_cajon(azar)
+        poner_cajon(*cajon)
+        CERO = agarrar_tirador(*cajon[:3], azar)
+    elif MONTADO < 3:
+        puerta = una_puerta(azar)
+        poner_puerta(*puerta)
+        CERO = agarrar_manilla(puerta, azar)
+        if MONTADO == 1:
+            entreabrir(puerta)
+        else:
+            lado = -puerta[5]
+    else:
+        tarro, grosor = un_tarro(azar), ANCHO_TAPA
+        poner_tarro(tarro)
+        desde = natural(*tarro[:2]) - 50
+        acercarse(tarro[:2], desde, ALTO_COGER)
+        CERO = agarrar_tapa(tarro[:2], desde, ALTO_COGER, azar)
+    (x, y, alto), hacia = la_mano()[0], la_mirada_real()
+    corre = lugar_de_coger(0, 0, grosor, 0, 0, hacia)
+    BASE = x - corre[0], y - corre[1], alto, hacia, grosor
+    return lado
+
+def entreabrir(puerta):
+    """Lo de P9.2: gira la manilla, entreabre 4 centímetros y la devuelve a su sitio."""
+    (x, y, alto), mira, gira = la_mano()[0].copy(), puerta[2], -30 * puerta[5]
+    radio, tira, al_lado = alto - EJE_MANILLA, -np.array([np.cos(np.radians(mira)), np.sin(np.radians(mira))]), np.array([-np.sin(np.radians(mira)), np.cos(np.radians(mira))])
+    def en_el_arco(grados, avanza):
+        pasito(*(np.array([x, y]) + radio * np.sin(np.radians(grados)) * al_lado + avanza * tira), EJE_MANILLA + radio * np.cos(np.radians(grados)), mira, -grados)
+    for grados in np.linspace(0, gira, 16)[1:]:
+        en_el_arco(grados, 0)
+    for avanza in range(5, 41, 5):
+        en_el_arco(gira, avanza)
+    for grados in np.linspace(gira, 0, 16)[1:]:
+        en_el_arco(grados, 40)
+
+def la_mirada_real():
+    """Hacia dónde mira la palma de verdad, en grados."""
+    delante = -la_mano()[1][:, 2]
+    return np.degrees(np.arctan2(delante[1], delante[0]))
+
+def mandar(orden, vistas=None):
+    """Lleva la mano a esos cinco números, contados desde donde agarró. Dice si llega."""
+    x, y, alto, hacia, grosor = BASE
+    atras, de_lado, arriba, ladeo, giro = orden
+    sitio = np.array([x, y]) + girar_vector([-atras, de_lado], hacia)
+    def pensar():
+        final, llega = llevar(postura_ahora(), *meta_torcida(*lugar_de_coger(*sitio, grosor, 0, alto + arriba, hacia + giro), 0, -ladeo))
+        return postura_ahora() + vuelta_corta(final - postura_ahora()) if llega else None
+    postura = imaginar(pensar)
+    if postura is not None:
+        ir(postura, segundos=0.08, vistas=vistas)
+    if MONTADO == 3:
+        la_rosca()
+    return postura is not None
+
+def donde_y_fuerza(azar):
+    """Lo que sabe la mano de sí misma: dónde está, en las cinco maneras, y la fuerza que nota en las tres primeras."""
+    x, y, alto, hacia, grosor = BASE
+    sitio, girada = la_mano()
+    mira = la_mirada_real()
+    corre = lugar_de_coger(0, 0, grosor, 0, 0, mira)
+    plano = girar_vector([sitio[0] - corre[0] - x, sitio[1] - corre[1] - y], -hacia)
+    derecha = meta(0, 0, 0, mira)[1]
+    ladeo = -np.degrees(np.arcsin(np.clip((girada @ derecha.T)[2] @ [-np.sin(np.radians(mira)), np.cos(np.radians(mira)), 0], -1, 1)))
+    fuerza = CERO - lo_que_siente(azar)
+    empuja = girar_vector(fuerza[:2], -hacia)
+    return np.array([-plano[0], plano[1], sitio[2] - alto, ladeo, vuelta_corta(mira - hacia)]), np.array([-empuja[0], empuja[1], fuerza[2]])
+
+def cuanto_va(donde):
+    """Cuánto se ha movido de verdad el mecanismo. Es para corregir. En la tapa, lo que ha girado la mano: ya sabes que los dedos resbalan un poco."""
+    if MONTADO == 0:
+        return abierto()
+    return donde[4] if MONTADO == 3 else como_esta_la_puerta()[0] * np.pi / 180 * modelo.geom("puerta").size[1] * 1000 if MONTADO == 1 else como_esta_la_puerta()[1]
+'''

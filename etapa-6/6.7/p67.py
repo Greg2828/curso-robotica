@@ -221,14 +221,16 @@ Míralas moverse. A la izquierda, la de P6.6, que no sabe parar. A la derecha, l
     mediapy.show_videos(pelicula, fps=10, width=330)'''), md('''
 ## 6. Lo que ve la mano
 
-Para frenar a tiempo hay que saber **cómo está girado** el cubo. Hasta ahora se lo ha dicho el simulador, exacto. En P6.6, la red que leía las fotos se equivocaba en unos 3 grados. ¿Basta con eso? Vamos a estropearle la vista poco a poco.
+Para frenar a tiempo hay que saber **cómo está girado** el cubo. Hasta ahora se lo ha dicho el simulador, exacto. En P6.6, la red que leía las fotos se equivocaba en unos 5 grados. ¿Basta con eso? Vamos a estropearle la vista poco a poco.
 '''), code('''if listo_4:
-    for grados in [0, 3, 8, 15, 25]:
+    for grados in [0, 3, 5, 8, 15, 25]:
         azar = np.random.default_rng(67)
         ve_mal = lambda girado: girado + azar.normal(0, max(grados, 0.001), len(girado))
         lejos, siguen = pedir([afinada] * 60, 12, 674, mira=lambda cubo, girado: en_cuatro_numeros(cubo, ve_mal(girado)), cree=ve_mal)
         print(f"Se equivoca unos {grados:>2} grados al mirar: cumple {round(100 * metas_cumplidas(lejos)):>3} metas de cada 100, y pierde el cubo {round(100 * np.mean(~siguen[:, -1])):>2} de cada 100 veces")'''), md('''
-Con el error de su propio ojo, unos 3 grados, baja de 89 a 82: se nota, pero vale. Con 8 grados ya cumple la mitad, y con 15 empieza además a perder el cubo, porque también usa el giro para corregir el baile. Así que, para esta tarea, un ojo que falle 3 grados basta, y uno que falle 8, no. Esa es la forma útil de preguntar por una cámara: no «¿es buena?», sino «¿es buena **para esto**?».
+Con el error de su propio ojo, unos 5 grados, baja de 89 a 69: se nota mucho, y además pierde el cubo el doble de veces. Con 8 ya cumple solo la mitad. Si fallara 3 grados, se quedaría en 82, que está bastante bien.
+
+Y eso que en P6.6, con ese mismo ojo, bailaba casi igual que sabiéndolo todo. Para **dar vueltas** le sobraba; para **parar en un sitio exacto** se le queda corto. Esa es la forma útil de preguntar por una cámara: no «¿es buena?», sino «¿es buena **para esto**?».
 '''), md('''
 ## 7. La mente del robot
 

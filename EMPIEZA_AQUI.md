@@ -167,7 +167,7 @@ El tema 6.7 es opcional: si vas justo de tiempo, sáltalo.
 | ☐ | **C6.4** Una red que se acuerda | De qué está hecha una memoria | 2 h |
 | ☐ | **P6.5** Mil manos a la vez | Cuánto trabajo cabe en tu ordenador, y por qué mil manos no arreglan un mal examen | 2 h |
 | ☐ | **C6.5** Coches y autobuses | Cuándo compensa una tarjeta gráfica, y cuándo no | 1 h 30 min |
-| – | **P6.6** Una vuelta entera (en preparación) | Gira un cubo sobre la palma con sus propios dedos | 2 h 30 min |
+| ☐ | **P6.6** Una vuelta entera | Gira un cubo sobre la palma con sus propios dedos | 2 h 30 min |
 | ☐ | **C6.6** Cómo se dice «está girado» | Cuaterniones, sin miedo | 2 h |
 | ☐ | **P6.7** Déjalo así (opcional) | Lleva el cubo a la postura que le pidas | 1 h 30 min |
 | ☐ | **C6.7** Dos premios a la vez (opcional) | Qué pasa cuando quieres dos cosas que se estorban | 1 h 30 min |
@@ -228,6 +228,8 @@ Después de la etapa 8. Ahora lo que coge la mano está sujeto a algo, y solo se
 | ☐ | **C9.2** La palanca no regala nada | Por qué una llave larga cuesta menos, y qué pagas a cambio | 1 h 30 |
 | ☐ | **P9.3** La tapa que no se ve girar | Abre y cierra tarros agarre a agarre, cuenta las vueltas con el ojo y aprende cómo se le colocan las cosas en la mano | 2 h 30 |
 | ☐ | **C9.3** La rampa enrollada | Por qué un tornillo levanta un coche, por qué no se afloja solo y cómo se miden centésimas | 1 h 30 |
+| ☐ | **P9.4** Una sola cabeza para todo | Una red para el cajón, la puerta, la manilla y la tapa; por qué se olvida, y cómo repasa | 2 h |
+| ☐ | **C9.4** Por qué se olvida | Una red de dos números que cabe en un papel, y cuántas lecciones le caben | 1 h 15 |
 
 ## Cinco consejos
 

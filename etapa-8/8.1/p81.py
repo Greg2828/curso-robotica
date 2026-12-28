@@ -1,50 +1,16 @@
 """El cuaderno P8.1: la mano en el brazo, y hasta dónde llega. Lo monta generar_cuadernos.py."""
 from comun import MUNDOS
 from comun3 import ANTORCHA, HECHO, RECTAS
-from comun8 import BRAZO
+from comun8 import BRAZO, FICHAS
 from cuaderno import CORRECTOR, DIECISEIS, TALLER, code, md, recuerda, turno
 
 EXTRA = '''
 from torch import nn
 
-# --- Seis fichas de colores en la mesa ---
-FICHAS = {"roja": [0.95, 0.05, 0.05], "verde": [0.05, 0.85, 0.05], "azul": [0.05, 0.15, 1.0], "amarilla": [0.95, 0.85, 0.02], "morada": [0.75, 0.05, 0.85], "celeste": [0.05, 0.85, 0.90]}
-
-def con_fichas(plano):
-    for n, (nombre, color) in enumerate(FICHAS.items()):
-        plano.worldbody.add_geom(name=nombre, type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[0.022, 0.004, 0], pos=[0.4, 0.1 * n - 0.25, 0.004], rgba=color + [1], contype=0, conaffinity=0)
-
-def repartir_fichas(semilla):
-    """Pone las fichas al azar, separadas entre sí. Devuelve dónde están, en milímetros. La mano no lo mira."""
-    azar, sitios = np.random.default_rng(semilla), []
-    while len(sitios) < len(FICHAS):
-        nuevo = azur = azar.uniform([-300, -1000], [1150, 1000])
-        if np.linalg.norm(nuevo) > 200 and all(np.linalg.norm(nuevo - otro) > 120 for otro in sitios):
-            sitios.append(nuevo)
-    for nombre, sitio in zip(FICHAS, sitios):
-        modelo.geom_pos[modelo.geom(nombre).id, :2] = sitio / 1000
-    return np.array(sitios)
-
-def ficha_en(imagen, nombre):
-    """Dónde sale esa ficha en la foto: columna y fila. Si no se ve entera, nada."""
-    color, colores = np.array(FICHAS[nombre]), imagen.reshape(-1, 3) / 255
-    tono = colores / np.maximum(np.linalg.norm(colores, axis=1, keepdims=True), 0.01)
-    es = (tono @ (color / np.linalg.norm(color)) > 0.985) & (colores.max(axis=1) - colores.min(axis=1) > 0.35)
-    filas, columnas = np.nonzero(es.reshape(360, 480))
-    if len(filas) < 25 or columnas.min() < 2 or columnas.max() > 477 or filas.min() < 2 or filas.max() > 357:
-        return None
-    return np.array([columnas.mean(), filas.mean()])
-
-def a_la_mesa(pixel):
-    """Del píxel al sitio de la mesa, como en P7.5: sale del ojo en esa dirección y anda hasta la mesa. El brazo sabe dónde está su ojo."""
-    foco, ojo, giro = 180 / np.tan(np.radians(modelo.cam_fovy[OJO_ID] / 2)), datos.cam_xpos[OJO_ID], datos.cam_xmat[OJO_ID].reshape(3, 3)
-    direccion = giro @ np.array([(pixel[0] - 240) / foco, -(pixel[1] - 180) / foco, -1])
-    return None if direccion[2] > -0.1 else 1000 * (ojo - direccion * (ojo[2] - 0.008) / direccion[2])[:2]
-
-montar_brazo(con_fichas)
+''' + FICHAS + '''montar_brazo(con_fichas)
 SALIDAS = np.array([[159, -66, 141, -75, 69, 0], [32, -114, -141, -105, -58, 0], [90, -66, 120, -75, 69, 0], [-60, -114, -120, -105, -58, 0], [170, -32, 65, -33, 81, 0], [10, -140, -65, -147, -77, 0]], float)
 print("Taller listo.")
-'''.replace("nuevo = azur = azar", "nuevo = azar")
+'''
 
 P = [md(r'''
 # P8.1 · ¿Hasta dónde llego?

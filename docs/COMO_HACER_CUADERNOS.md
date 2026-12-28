@@ -217,6 +217,8 @@ Piezas en `etapa-7/comun7.py`: `MUNECA`, `MESAS`, `COGER`, `COGIDAS` y `AGUA`. L
 Piezas en `etapa-8/comun8.py`: `BRAZO`. Orden de `qpos` y `ctrl`: brazo 0 a 5, dedos 6 a 21 (al revés que en la etapa 7). La mano va atornillada por el dorso a un UR5e, que se descarga en `brazos/`: si se pusiera en `menagerie`, la celda del taller lo borraría.
 
 - **8.1.** Ocho posturas por sitio de la mesa, dos sin chocar. El mapa de alcance acierta en 98 de cada 100. Para ver toda la mesa hacen falta dos corros de miradores, (350, 350, 0) y (550, 250, 180): 48 fichas de 48.
+- **8.2.** De viajes al azar, 4 de cada 10 se pueden hacer en línea recta; el resto va por los motores, y 3 de cada 100 pasan antes por una postura recogida (`REPOSO` o `SALIDAS[1]`). Casi todos los viajes rectos que fallan no fallan por correr: la línea pasa por donde el brazo no puede estar, e ir más despacio no los arregla (medido: del 55,2 % al 55,7 % de la mesa). A la red se le cuentan los viajes **vistos desde donde está la mano**: con los mismos 4.000 ensayos falla 7 de cada 100 en vez de 10. El freno, para ir derecho, es mal negocio: con freno 10 sigue pasando del tope y se aparta 77 mm.
+- **Textos de varios párrafos.** En `turno`, el «porque» va entre comillas simples: si el texto nuevo tiene varios párrafos, hacen falta comillas triples. `rellena.py`, en la carpeta de pruebas, lo hace solo y no guarda un archivo que no compile.
 
 ## Gráficas
 

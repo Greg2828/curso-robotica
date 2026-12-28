@@ -199,12 +199,14 @@ Después de la etapa 6. La mano estrena **muñeca**: ya no espera a que las cosa
 
 ## La ruta de la etapa 8: tiene brazo
 
-Después de la etapa 7. La mano se atornilla a un brazo de fábrica, un UR5e. **Esta etapa está a medias:** por ahora solo está el primer tema. La primera vez, la celda del taller descarga el brazo y tarda un poco más.
+Después de la etapa 7. La mano se atornilla a un brazo de fábrica, un UR5e. **Esta etapa está a medias:** por ahora están los dos primeros temas. La primera vez, la celda del taller descarga el brazo y tarda un poco más.
 
 | | Cuaderno | Qué te llevas | Tiempo |
 |---|---|---|---|
 | ☐ | **P8.1** ¿Hasta dónde llego? | La mano sabe a qué llega sin intentarlo | 2 h |
 | ☐ | **C8.1** Dos barras y un codo | Por qué hay ocho maneras de llegar al mismo sitio | 2 h |
+| ☐ | **P8.2** Sin latigazos | Va de un sitio a otro sin dar un tirón, y presiente cuándo va a salir mal | 2 h |
+| ☐ | **C8.2** Los sitios malos | Por qué la maleta se lleva con el brazo estirado | 2 h |
 
 ## Cinco consejos
 

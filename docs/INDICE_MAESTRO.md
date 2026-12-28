@@ -28,7 +28,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 5. Mueve cosas | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-5` |
 | 6. Sujeta | 8 | A medias: falta P6.6 | En la Raspberry, carpeta `etapa-6` |
 | 7. Coge y deja | 8 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-7` |
-| 8. Tiene brazo | 6 | A medias: hecho el tema 8.1 | En la Raspberry, carpeta `etapa-8` |
+| 8. Tiene brazo | 6 | A medias: hechos 8.1 y 8.2 | En la Raspberry, carpeta `etapa-8` |
 | 9. Usa mecanismos | 5 | Sin empezar |  |
 | 10. Aprende mirando | 9 | Sin empezar |  |
 | 11. Desmonta y monta | 5 | Sin empezar |  |
@@ -306,7 +306,7 @@ Usamos el modelo del UR5e, un brazo de seis articulaciones de Universal Robots, 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
 | 8.1 | Montar la mano en el brazo y explorar hasta dónde llega | Espacio de trabajo; varias posturas para un mismo punto | Un mapa aprendido que acierta en 95 de cada 100 sitios; y va bien a todas las fichas a las que dice que llega | 3.6, 7.1 |
-| 8.2 | Llevar la mano a cualquier postura sin sacudidas | Singularidades y cinemática inversa estable | Error menor de 2 mm y sin saltos en 100 recorridos | 3.7, 8.1 |
+| 8.2 | Llevar la mano a cualquier postura sin sacudidas | Singularidades y cinemática inversa estable | Error menor de 2 mm y sin saltos en 100 recorridos, con motores y física; y a la primera elige un lado limpio 20 veces más que al azar, de cada 100 | 3.7, 8.1 |
 | 8.3 | Ir de un punto a otro esquivando obstáculos | Planificación de caminos por muestreo | 95 de 100 recorridos sin choques | 2.5, 7.1, 8.2 |
 | 8.4 | Mover el brazo con carga sin perder precisión | Dinámica: inercia y compensación de la gravedad | Error menor de 5 mm con y sin carga | 1.3, 3.7, 6.1, 7.3 |
 | 8.5 | Coger y colocar piezas en cadena, con reglas y sin red | Máquinas de estados, tiempo de ciclo y tasa de fallos | 20 piezas seguidas; se anotan tiempo y fallos | 7.2, 7.5, 7.6, 8.3, 8.4 |
@@ -492,13 +492,13 @@ Abrir las redes también es útil en la práctica. Un estudio con robots movió 
 
 ## Qué cabe en Colab
 
-Las etapas 0 a 5 están pensadas para Colab gratuito, sin tarjeta gráfica (GPU). Desde la 6.5, varios entrenamientos la necesitan. La etapa 14 pide ya un ordenador propio.
+Las etapas 0 a 5 están pensadas para Colab gratuito, sin tarjeta gráfica (GPU). Las etapas 6 y 7 y el tema 8.1 también se han podido hacer sin ella. Más adelante, varios entrenamientos la necesitarán. La etapa 14 pide ya un ordenador propio.
 
 | Etapas | Qué piden | Qué se sabe |
 |---|---|---|
 | 0 a 4 | Procesador normal | Un solo núcleo simula unos 40.000 pasos por segundo con la mano. Es mi medida, no la de Colab |
 | 5.1 a 6.4 | Procesador normal | Comprobado solo en 6.1, con búsqueda por prueba y error. Falta medir cuánto tardan las redes, desde 5.5 |
-| 6.5 a 6.7 | GPU de NVIDIA | Reorientar un cubo con la mano LEAP costó unos 35 minutos en una RTX 4090 ([MuJoCo Playground](https://arxiv.org/html/2502.08844v1)). En Colab gratuito tardará bastante más |
+| 6.5 a 6.7 | Procesador, con todos sus núcleos | Con el método de la nube, unas 220 manos simuladas a la vez que el reloj en los cuatro núcleos de la Raspberry. Con redes grandes haría falta una GPU: reorientar un cubo con la mano LEAP costó unos 35 minutos en una RTX 4090 ([MuJoCo Playground](https://arxiv.org/html/2502.08844v1)) |
 | 7 a 9 | Procesador; GPU para las redes con cámara | Dos brazos con dos manos: 24.000 pasos por segundo, sin tocar objetos |
 | 10 | GPU | ACT pide de 2 a 6 GB de memoria gráfica; la difusión, de 8 a 14; un modelo pequeño con lenguaje, de 10 a 16 ([guía de LeRobot](https://huggingface.co/docs/lerobot/main/hardware_guide.md)) |
 | 11 a 13 | GPU, quizá de pago | Es la parte simulada con más incertidumbre |
@@ -592,4 +592,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 26-12-2026 | Hecha la etapa 4, con P y C en cada tema. Hitos ampliados: 4.1, el sitio del peso con los ojos cerrados y otra piel; 4.2, a la cuarta parte del ruido en vez de la mitad; 4.3, tras un golpe secreto en el pulgar y casi a oscuras; 4.4, sujetar apretando lo justo; 4.5, contra tres cosas que se mueven; 4.6, acertar por separado cuando toca y cuando no. «Se apoya en» puesto al día | El tacto se cuenta siempre junto a la vista: cada P compara qué sabe el ojo, qué sabe la piel y qué solo saben los dos juntos. En 4.6, decir siempre «no toca» acertaría en 84 de cada 100 yemas, así que un porcentaje suelto no prueba nada |
 | 27-12-2026 | Hecha la etapa 5, con P y C en cada uno de sus once temas. Hitos precisados: 5.1, tres timbres nuevos; 5.2 y 5.6, dos manos y no una; 5.5, superar a la mejor mano que no mira; 5.7, la sexta parte de intentos; 5.8, repetirlo desde una copia; 5.9, la peor curiosa contra el mejor azar; 5.10, un médico que acierta con pacientes que no conoce; 5.11, saber además cuándo no fiarse | Una sola mano puede tener suerte: con las mismas piezas y otra semilla, una acierta 13 veces y otra 183. Medido por el camino: la curiosidad rescata a las manos que se rinden, pero solo si se va apagando (170 aciertos de 200, frente a 127 sin ella y 137 si es fija), y al ensayar en la cabeza casi todo el beneficio viene de cambiar la meta de los recuerdos, no de imaginar acciones |
 | 27-12-2026 | Etapas 6 y 7 a medias. Hechos todos los temas menos P6.5, P6.6, P6.7 y P7.7. Precisados los hitos de 6.2 y 6.4 | En 6.4, saber el peso apenas ayuda a elegir cuánto apretar; donde la memoria sí se nota es al buscar cajas vacías. Los hitos de la etapa 7 están sin repasar en este índice, y falta probarlos con respuestas malas |
-| 28-12-2026 | Hechos P6.5, P6.7, P7.7 y el tema 8.1; completa la etapa 7. Precisados los hitos de 6.5, 6.7, 8.1 y toda la etapa 7. P6.5 y P6.7 se hacen en el procesador, sin tarjeta gráfica | En 6.5, mil manos no aprenden más que 64 si el examen es fácil, porque empatan. En 6.7, afinar 113 números a la vez empeoraba, y tres mandos bastan. En 7.7, la maestra pedía más precisión de la que la alumna puede ver |
+| 28-12-2026 | Hechos P6.5, P6.7, P7.7 y los temas 8.1 y 8.2; completa la etapa 7. Precisados los hitos de 6.5, 6.7, 8.1, 8.2 y toda la etapa 7. P6.5 y P6.7 se hacen en el procesador, sin tarjeta gráfica | En 6.5, mil manos no aprenden más que 64 si el examen es fácil, porque empatan. En 6.7, afinar 113 números a la vez empeoraba, y tres mandos bastan. En 7.7, la maestra pedía más precisión de la que la alumna puede ver |

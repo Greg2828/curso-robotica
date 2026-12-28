@@ -153,7 +153,7 @@ Varios cuadernos entrenan manos de verdad, y tienen alguna celda que tarda uno o
 
 Después de la etapa 5. Hasta aquí las cosas estaban en la mesa. Ahora se pueden **caer**, y la mano tiene que notar lo que la cámara no ve: cuánto pesa algo, y cuánto resbala. Los tiempos son estimados.
 
-**Esta etapa está a medias.** P6.5, P6.6 y P6.7 todavía no están hechos. Puedes saltártelos: los demás no los necesitan para funcionar.
+El tema 6.7 es opcional: si vas justo de tiempo, sáltalo.
 
 | | Cuaderno | Qué te llevas | Tiempo |
 |---|---|---|---|
@@ -165,14 +165,46 @@ Después de la etapa 5. Hasta aquí las cosas estaban en la mesa. Ahora se puede
 | ☐ | **C6.3** Entrenar con variedad | Lo que se gana y lo que se paga por valer para todo | 1 h 30 min |
 | ☐ | **P6.4** Sopesar | Menea una caja cerrada y sabe si va vacía | 2 h 30 min |
 | ☐ | **C6.4** Una red que se acuerda | De qué está hecha una memoria | 2 h |
-| – | **P6.5** Mil manos a la vez (en preparación) | Cuánto trabajo cabe en tu ordenador, y para qué sirve | 2 h |
+| ☐ | **P6.5** Mil manos a la vez | Cuánto trabajo cabe en tu ordenador, y por qué mil manos no arreglan un mal examen | 2 h |
 | ☐ | **C6.5** Coches y autobuses | Cuándo compensa una tarjeta gráfica, y cuándo no | 1 h 30 min |
 | – | **P6.6** Una vuelta entera (en preparación) | Gira un cubo sobre la palma con sus propios dedos | 2 h 30 min |
 | ☐ | **C6.6** Cómo se dice «está girado» | Cuaterniones, sin miedo | 2 h |
-| – | **P6.7** Déjalo así (opcional, en preparación) | Lleva el cubo a la postura que le pidas | 2 h |
+| ☐ | **P6.7** Déjalo así (opcional) | Lleva el cubo a la postura que le pidas | 1 h 30 min |
 | ☐ | **C6.7** Dos premios a la vez (opcional) | Qué pasa cuando quieres dos cosas que se estorban | 1 h 30 min |
 | ☐ | **P6.8** Taparle un sentido | Adivinas en qué se apoya una mano sin abrirla | 2 h |
 | ☐ | **C6.8** Lo que una lesión no dice | Cómo no equivocarte al buscar un culpable | 1 h 30 min |
+
+## La ruta de la etapa 7: coge y deja
+
+Después de la etapa 6. La mano estrena **muñeca**: ya no espera a que las cosas vengan, va a por ellas. Aquí está el vaso de agua. Los tiempos son estimados.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P7.1** Llegar sin tocar | Pasa entre los vasos sin tirarlos, porque ha aprendido lo que ocupa ella | 2 h |
+| ☐ | **C7.1** Desde dónde se mira | Una tabla que dice dónde estás y hacia dónde miras | 2 h |
+| ☐ | **P7.2** Coger | Se pone a la medida de cada cosa antes de tocarla | 2 h |
+| ☐ | **C7.2** Las fases de una cogida | Quién avisa de cada paso: el ojo o la piel | 2 h |
+| ☐ | **P7.3** Dejarlo en su sitio | Sabe que ha llegado a la mesa porque la nota, no porque se lo digan | 2 h |
+| ☐ | **C7.3** El golpe | Qué es la energía, y adónde va cuando algo choca | 2 h |
+| ☐ | **P7.4** El vaso de agua | Mira lo lleno que está y decide ella la prisa | 2 h |
+| ☐ | **C7.4** El centro y la ola | Por qué se derrama el café justo cuando andas | 2 h |
+| ☐ | **P7.5** ¿Dónde tengo el ojo? | Le tuercen la cámara, y se da cuenta mirándose los dedos | 2 h |
+| ☐ | **C7.5** Calibrar | Qué hacer con una medida que miente | 2 h |
+| ☐ | **P7.6** Dónde está y cómo está girada | Se hace sus propias fotos para aprender, sin que nadie las apunte | 2 h |
+| ☐ | **C7.6** Dos ojos y una duda | Cómo ven la distancia dos ojos | 2 h |
+| ☐ | **P7.7** La maestra y la alumna | Una mano que lo sabe todo enseña a otra que solo ve y toca | 2 h |
+| ☐ | **C7.7** Lo que un maestro no enseña | Por qué un error pequeño, repetido, se hace grande | 1 h 30 min |
+| ☐ | **P7.8** Palpar para saber | A oscuras, elige qué tocar para salir de dudas | 2 h |
+| ☐ | **C7.8** Medir la duda | Cuánto vale una pregunta antes de hacerla | 2 h |
+
+## La ruta de la etapa 8: tiene brazo
+
+Después de la etapa 7. La mano se atornilla a un brazo de fábrica, un UR5e. **Esta etapa está a medias:** por ahora solo está el primer tema. La primera vez, la celda del taller descarga el brazo y tarda un poco más.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P8.1** ¿Hasta dónde llego? | La mano sabe a qué llega sin intentarlo | 2 h |
+| ☐ | **C8.1** Dos barras y un codo | Por qué hay ocho maneras de llegar al mismo sitio | 2 h |
 
 ## Cinco consejos
 

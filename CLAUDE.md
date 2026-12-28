@@ -65,14 +65,12 @@ python herramientas/ejecutar_cuaderno.py RUTA.ipynb   # ejecutar uno suelto en u
 - El álbum del balbuceo lo crea P2.5 en `datos/balbuceo.npz` (no va a GitHub). Los cuadernos que lo usan lo leen con `leer_album()` y, si no está, lo rehacen con la semilla 0.
 - Etapa 4 **completa** el 26-12-2026: P y C de los temas 4.1 a 4.6 (12 cuadernos). Los seis hitos se superan y suspenden con respuestas malas. Pendiente de que gregori la recorra; sin probar en Colab. Piezas comunes en `etapa-4/comun4.py`. La mano estrena tacto con `montar_tacto()`, y cada P compara lo que sabe el ojo, lo que sabe la piel y lo que solo saben los dos juntos.
 - Etapa 5 **completa** el 27-12-2026: P y C de los temas 5.1 a 5.11 (22 cuadernos). Los once hitos se superan y suspenden con respuestas malas. Pendiente de que gregori la recorra; sin probar en Colab. Piezas comunes en `etapa-5/comun5.py`. Las herramientas de medida están en `copias/banco_de_pruebas_etapa5/` (no va a GitHub); llevan escrita la ruta de la carpeta temporal de su sesión, y hay que cambiarla antes de usarlas.
-- Etapa 6 **a medias** (27-12-2026): entregados todos menos P6.5, P6.6 y P6.7 (13 cuadernos de 16). Piezas comunes en `etapa-6/comun6.py`.
-  - P6.5: escrito en `p65.py`, **sin ejecutar nunca**. Tiene huecos `@@…@@` que se rellenan con lo medido. Mide tiempos: ejecútalo con la máquina libre.
+- Etapa 6 **a medias** (28-12-2026): entregados todos menos P6.6 (15 cuadernos de 16). Piezas comunes en `etapa-6/comun6.py`.
   - P6.6: escrito, pero **su hito no se supera** (51 de 100; pide 80). Lo medido y lo que queda por probar, en `docs/COMO_HACER_CUADERNOS.md`.
-  - P6.7 (opcional): sin escribir. La mano que ya baila está guardada en `bailarina.npy`, en la carpeta de pruebas.
-  - Por probar con respuestas malas: 6.3, 6.4, 6.6 y 6.8.
-- Etapa 7 **a medias** (27-12-2026): entregados todos menos P7.7 (15 cuadernos de 16). Sin resolver, ninguno da errores. Piezas comunes en `etapa-7/comun7.py`.
-  - P7.7: escrito, pero **falla la segunda mitad de su hito** (si le mueven el cilindro pierde 18 puntos, y tienen que ser menos de 10).
-  - Por hacer en toda la etapa: probar los hitos con respuestas malas, repasar los hitos en el índice y añadir la ruta en `EMPIEZA_AQUI.md`.
-- Etapa 8 **empezada** (27-12-2026): solo el tema 8.1, en borrador y sin entregar. C8.1 funciona. En P8.1 se han cambiado los miradores para ver toda la mesa, y **falta volver a ejecutarlo** y rellenar sus `@@…@@`. No está en GitHub.
+  - El apartado 6 de P6.5 (tarjeta gráfica) está **sin probar**: aquí no hay ninguna. El cuaderno lo dice.
+  - Por probar con respuestas malas: 6.3, 6.4, 6.5, 6.6, 6.7 y 6.8.
+- Etapa 7 **completa** (28-12-2026): P y C de los temas 7.1 a 7.8 (16 cuadernos). Los ocho hitos se superan. Pendiente de que gregori la recorra; sin probar en Colab. Piezas comunes en `etapa-7/comun7.py`.
+  - Por hacer: probar los hitos con respuestas malas (lista en `malas67.txt`, en la carpeta de pruebas).
+- Etapa 8 **empezada** (28-12-2026): entregado el tema 8.1. Sigue el 8.2. Piezas comunes en `etapa-8/comun8.py`.
 - El brazo UR5e se descarga en `brazos/` (no va a GitHub, como `menagerie`). Herramientas de medida de las etapas 6 a 8 en `copias/banco_de_pruebas_etapas_6_a_8/`: `todo.py TEMA LETRA` ejecuta un cuaderno resuelto y lo enseña entero, y `malas.py` prueba respuestas malas. Llevan escrita la ruta de la carpeta temporal de su sesión.
 - Actualiza estas líneas al terminar cada tema.

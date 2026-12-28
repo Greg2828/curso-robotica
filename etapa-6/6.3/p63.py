@@ -80,7 +80,7 @@ Hoy vas a:
 3. Y a otra que, además, recibe **empujones** mientras practica.
 4. Averiguar qué hace distinto la que mejor lo hace. No es solo apretar más.
 
-Hay cuatro «✏ Tu turno». Calcula dos horas; el final del apartado 3 es un buen sitio para parar.
+Hay tres «✏ Tu turno». Calcula dos horas; el final del apartado 3 es un buen sitio para parar.
 '''), recuerda([
     ("¿Cómo aprende la nube que se encoge?", "Prueba muchas posturas, se queda con unas pocas y vuelve a probar alrededor (P6.1)."),
     ("¿Cuánto vale un agarre?", "Lo que aguanta en su peor dirección (P6.2)."),

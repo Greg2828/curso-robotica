@@ -42,7 +42,7 @@ Preguntárselo no sirve: son mil y pico números que no hablan. Hoy vas a abrirl
 
 Lo segundo es lo que hace un buen médico. Si aciertas antes de abrir, es que entiendes al paciente. Al final habrá diez pacientes, cada uno con su historia.
 
-Hay cuatro «✏ Tu turno». Calcula dos horas; el final del apartado 4 es un buen sitio para parar.
+Hay tres «✏ Tu turno». Calcula dos horas; el final del apartado 4 es un buen sitio para parar.
 '''), recuerda([
     ("¿Qué es una lesión, en una red?", "Apagar una parte y ver qué deja de saber hacer (P3.10)."),
     ("¿Dónde está el peso del cubo?", "En ninguna mirada: está entre las miradas (P6.4)."),

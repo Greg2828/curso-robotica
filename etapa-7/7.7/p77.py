@@ -28,7 +28,7 @@ def lo_que_ve(mesas, azar):
 
 def viajar(conduce, cuantos, semilla, corrige=None, empujon=0, ojo=True, piel=True):
     """Tantos viajes a la vez: acercarse, cerrar y levantar. En cada mirada, `conduce` da cinco órdenes. Si hay `corrige`, se apunta lo que habría hecho ella.
-    `empujon`: milímetros que alguien corre el cilindro, como mucho, a mitad de camino. Devuelve si lo ha cogido, y las lecciones."""
+    `empujon`: milímetros que alguien corre el cilindro, como mucho, a mitad de camino. Devuelve si lo ha cogido, las lecciones y las mesas."""
     azar = np.random.default_rng(semilla)
     cuales = azar.integers(0, 9, cuantos)
     mesas = mesa_con(cuales, semilla, baile=35)
@@ -120,13 +120,14 @@ prueba = np.array([70.0, 5.0, -33.0])
 comprueba(numeros(respuesta_de(cuanto_avanza, prueba)) if hecho(cuanto_avanza, prueba) else Ellipsis, [20.0, 5.0, -20.0])
 listo_1 = hecho(cuanto_avanza, prueba)
 
+CERCA = 8
 def maestra(mesas, cuales, yemas, cierre, ve, nota):
     """Cinco órdenes por mano, sabiéndolo todo. Las dos primeras, en trozos de 20 mm; el tamaño, en trozos de 20 mm desde 50."""
     donde, _ = el_suyo(mesas, cuales)
     mide = np.array(CILINDROS, float)[cuales]
     falta_x = donde[:, 0] + 25 - mide / 2 - np.array([postura_para(m)[16] for m in mide]) - mesas.muneca[:, 0]
     falta_y = donde[:, 1] - mesas.muneca[:, 1]
-    llega = (np.abs(falta_x) < 3) & (np.abs(falta_y) < 4) | (cierre > 0.05)
+    llega = (np.abs(falta_x) < CERCA) & (np.abs(falta_y) < CERCA) | (cierre > 0.05)     # a menos de 8 mm, cierra
     falta_x = np.where(np.abs(falta_y) > 10, falta_x - 50, falta_x)                    # si está descentrada, primero se centra, y desde lejos
     sube = (cierre > 0.95) & (yemas.max(axis=1) > 1)                                   # solo sube cuando nota que lo tiene
     return np.column_stack([cuanto_avanza(falta_x) / 20 * ~llega, cuanto_avanza(falta_y) / 20 * ~llega, (mide - 50) / 20, llega, sube]).astype(np.float32)
@@ -138,7 +139,7 @@ if listo_1:
     print(f"La maestra coge {round(100 * bien.mean())} de cada 100. Si a mitad de camino alguien le mueve el cilindro, {round(100 * bien_empujada.mean())}")''', [
     '''    return np.clip(falta, -20, 20)'''],
     "`np.clip(falta, -20, 20)`.",
-    "@@MAESTRA@@",
+    "Sabiéndolo todo, no falla ni una. Y si a mitad de camino le mueven el cilindro hasta 7 centímetros, casi siempre rectifica. Ojo a una línea de su código: cierra cuando está a menos de **8 milímetros**. ¿Por qué no a menos de 1, si lo sabe todo? Porque quien tiene que copiarla no lo sabe todo. Volveremos a esto en el apartado 5.",
     titulo="Paso a paso"), md('''
 ## 3. La alumna copia
 
@@ -187,7 +188,7 @@ if listo_2:
     tabla = {"16 viajes mirando": examinar(copiona, "16 viajes mirando a la maestra")}''', [
     '''    return ((dice - haria) ** 2).mean()'''],
     "`((dice - haria) ** 2).mean()`.",
-    "@@COPIA@@",
+    "Con mirar 16 viajes ya coge 86 de cada 100, solo con una foto borrosa y las yemas. Mira las fotos de arriba: esa mancha que se acerca es **todo** lo que ella ve. Pero si alguien le mueve el cilindro a mitad de camino, baja a 53. La maestra, con el mismo empujón, hacía 91.",
     titulo="Parecerse"), md('''
 ## 4. Más de lo mismo
 
@@ -197,7 +198,9 @@ Lo primero que se le ocurre a cualquiera: que mire más. Otros 32 viajes de la m
     empollona, error = estudiar([np.concatenate([a, b]) for a, b in zip(vistas, mas)])
     print(f"Al copiar se aparta {con_coma(error, 3)}")
     tabla["48 viajes mirando"] = examinar(empollona, "48 viajes mirando a la maestra")'''), md('''
-@@EMPOLLONA@@
+El error al copiar ha bajado cuatro veces, de 0,020 a 0,005. Con el cilindro quieto, clava los cien. Cualquiera diría que ha terminado.
+
+Y si se lo mueven, 69. Sigue 22 puntos por debajo de la maestra. No es mala suerte: lo hemos repetido con otras tres semillas, y salen 67, 68 y 69. La maestra siempre va por el camino bueno, así que otros 32 viajes suyos enseñan otra vez **el camino bueno**. De cómo se vuelve cuando algo se tuerce, casi nada.
 
 **Buen sitio para parar.**
 '''), md('''
@@ -205,7 +208,7 @@ Lo primero que se le ocurre a cualquiera: que mire más. Otros 32 viajes de la m
 
 Vamos a cambiar una sola cosa. Conduce **ella**, con lo poco que sabe. La maestra va al lado, y en cada mirada dice: «yo, aquí, habría hecho esto». No toca el volante. Solo lo apunta.
 
-La alumna se torcerá. De eso se trata: así caen lecciones en los sitios donde ella se mete, y no solo por donde va la maestra. Después estudia con todo, lo viejo y lo nuevo. Y otra vez.
+La alumna se torcerá. De eso se trata: así caen lecciones en los sitios donde ella se mete, y no solo por donde va la maestra. Fíjate en que nadie le mueve el cilindro mientras practica: eso se queda para el examen. Después estudia con todo, lo viejo y lo nuevo. Y otra vez.
 '''), *turno('''
 Junta las lecciones de antes con las de ahora, una lista detrás de otra: `np.concatenate([antes, ahora])`.
 ''', '''def juntar(antes, ahora):
@@ -222,18 +225,25 @@ if listo_3:
         alumna, error = estudiar(lecciones)
         nombre = f"16 mirando y {16 * ronda} conduciendo"
         tabla[nombre] = examinar(alumna, nombre)
-    plt.figure(figsize=(8, 3))
+    plt.figure(figsize=(8, 3.6))
     sitio = np.arange(len(tabla))
     plt.bar(sitio - 0.2, [n[0] for n in tabla.values()], width=0.4, color=AZUL, label="tranquilo")
     plt.bar(sitio + 0.2, [n[1] for n in tabla.values()], width=0.4, color=ROJO, label="le mueven el cilindro")
     plt.axhline(100 * bien_empujada.mean(), color=ROJO, linestyle=":", label="la maestra, si se lo mueven")
-    plt.xticks(sitio, tabla.keys(), fontsize=8)
+    plt.xticks(sitio, [nombre.replace(" y ", "\\ny ") for nombre in tabla], fontsize=8)
     plt.ylabel("lo coge, de cada 100")
-    plt.legend(fontsize=7, loc="lower right")
+    plt.legend(fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1), ncol=3)
     plt.show()''', [
     '''    return np.concatenate([antes, ahora])'''],
     "`np.concatenate([antes, ahora])`.",
-    "@@CONDUCE@@",
+    """De 69 a 88 cuando le mueven el cilindro, con los **mismos** 48 viajes. Y nadie le ha movido nada mientras practicaba. Ha aprendido a rectificar porque se ha torcido ella sola.
+
+Dos cosas que no esperábamos:
+
+- **La primera ronda la empeora**, de 86 a 52. Le caen encima lecciones de sitios nuevos, y todavía son pocas para ponerlas de acuerdo con las de antes. Si hubiéramos parado ahí, habríamos dicho que el truco no sirve.
+- **Los 8 milímetros.** Al principio, la maestra cerraba a menos de 3. Y la alumna, después de conducir, no cogía **ninguno**. Su foto no distingue 3 milímetros de 7, así que ante la misma imagen le decían unas veces «cierra» y otras «no cierres». Se quedaba en medio, y no cerraba nunca. La maestra tiene que mandar cosas que la alumna pueda **ver**.
+
+¿Y si le movemos el cilindro a la maestra, mientras la alumna mira? También funciona: de 88 a 93. Pero para eso tienes que haber pensado **tú** en esa avería. Cuando conduce ella, encuentra sus propios líos, también los que a ti no se te ocurren.""",
     titulo="Lo viejo y lo nuevo"), md('''
 ## 6. Lo que ve la mano, y lo que toca
 
@@ -243,7 +253,7 @@ La alumna tiene dos sentidos. ¿Para qué usa cada uno? Le tapamos uno cada vez,
         coge, _, mesas = viajar(alumna, 48, 779, **tapa)
         cerradas = np.degrees(mesas.fisica[:, 7:23])[:, [0, 2, 3, 4, 6, 7]].mean(axis=1) > 35
         print(f"{nombre:<22} coge {round(100 * coge.mean()):>3} de cada 100. Cierra la mano {round(100 * cerradas.mean()):>3}, y sube el brazo {round(100 * np.mean(mesas.muneca[:, 2] > 200)):>3}")'''), md('''
-@@SENTIDOS@@
+Cada sentido tiene su trabajo. Con el ojo tapado no cierra la mano ni una vez: no sabe si ha llegado. Con la piel dormida llega y cierra siempre, los cien, pero no sube **nunca**: se queda esperando a notar que lo tiene. El ojo la lleva; la piel le da permiso. Nadie se lo ha explicado así. Estaba en las órdenes de la maestra, y lo ha copiado.
 '''), md('''
 ## 7. La mente del robot
 
@@ -264,7 +274,9 @@ La maestra tenía un número que decía «mide 45 mm». La alumna, no: tiene una
     cuadros[1].set_xlabel("mirada")
     cuadros[1].set_ylabel("mm que falla")
     plt.show()'''), md('''
-@@MENTE@@
+Lo sabe, y nadie se lo ha dado como dato: lo saca de la foto. En la primera mirada, con el cilindro lejos, falla 2,3 milímetros. En la sexta, menos de 1.
+
+Y luego pasa algo raro: hacia la mirada 12 **empeora**. Vuelve a las fotos del apartado 3. En la mirada 10 los dedos empiezan a cerrarse, y le tapan el cilindro. No le hace daño, porque el tamaño ya lo decidió antes, con la mano abierta. Al final vuelve a acertar. Sospechamos que lo lee en la postura de sus propios dedos, que quedan más abiertos cuanto más gordo es lo que agarran. Es una sospecha: no lo hemos comprobado. ¿Se te ocurre cómo?
 '''), md('''
 ## 8. Dónde está el aprendizaje
 

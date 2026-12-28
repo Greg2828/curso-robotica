@@ -123,6 +123,8 @@ if listo_3:
     titulo="Dos cajas iguales por fuera"), md('''
 Tiene dos salidas, y ya las conoces. Una, **averiguarlo**: levantar un poco y sentir el peso (P6.4). Otra, elegir una maestra que no use datos que la alumna no pueda averiguar de ninguna manera. En 7.7 hemos hecho lo segundo: el sitio y el ancho se ven, y el agarre se siente.
 
+Hay que cuidar hasta el detalle. Al preparar P7.7, la maestra cerraba la mano a menos de 3 milímetros del sitio. La foto de la alumna no distingue 3 milímetros de 7. Así que, cerca del cilindro, unas veces le decían «cierra» y otras «no cierres», ante la **misma** foto. Copió la media, «cierra un poco», que no es cerrar. En una prueba no cogió ni uno de 96. Bastó con que la maestra se conformara con 8 milímetros, que cogen igual de bien.
+
 > **Para recordar:** antes de poner a una red a copiar, pregúntate si con lo que ella ve se podría saber la respuesta. Si no, más ejemplos no lo arreglan.
 '''), md(r'''
 ## 5. ¿Y no sería mejor que aprendiera sola?

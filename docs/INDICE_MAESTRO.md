@@ -26,9 +26,9 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 3. Se reconoce | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-3` |
 | 4. Se toca | 6 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-4` |
 | 5. Mueve cosas | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-5` |
-| 6. Sujeta | 8 | A medias: faltan P6.5, P6.6 y P6.7 | En la Raspberry, carpeta `etapa-6` |
-| 7. Coge y deja | 8 | A medias: falta P7.7 | En la Raspberry, carpeta `etapa-7` |
-| 8. Tiene brazo | 6 | Sin empezar |  |
+| 6. Sujeta | 8 | A medias: falta P6.6 | En la Raspberry, carpeta `etapa-6` |
+| 7. Coge y deja | 8 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-7` |
+| 8. Tiene brazo | 6 | A medias: hecho el tema 8.1 | En la Raspberry, carpeta `etapa-8` |
 | 9. Usa mecanismos | 5 | Sin empezar |  |
 | 10. Aprende mirando | 9 | Sin empezar |  |
 | 11. Desmonta y monta | 5 | Sin empezar |  |
@@ -271,9 +271,9 @@ Ahora el objeto se puede caer, y la mano tiene que notar lo que la cámara no ve
 | 6.2 | Comparar agarres buenos y malos | Cierre de fuerza: aguantar empujones desde cualquier lado | La nota teórica del agarre acierta cuál aguanta más en 75 de cada 100 parejas claras | 4.4, 6.1 |
 | 6.3 | Entrenar con pesos y roces que cambian en cada intento | Aleatorización de dominio: variar el simulador a propósito | Aguanta empujones con pesos y roces que no ha visto | 4.4, 4.5, 5.6, 5.8 |
 | 6.4 | Una red con memoria que adivina el peso por cómo se mueve | Lo que no se ve se deduce del pasado: redes recurrentes | Pierde menos de la mitad de euros que la mano sin memoria, y se le escapa como mucho 1 caja vacía de cada 5 | 3.5, 4.2, 6.3 |
-| 6.5 | Repetir 6.1 con miles de manos a la vez | Cómo reparte el trabajo una tarjeta gráfica (GPU) | Mismo acierto que en procesador, en menos tiempo | 0.5, 5.6 |
+| 6.5 | Repetir 6.1 con miles de manos a la vez | Cómo reparte el trabajo una tarjeta gráfica (GPU) | Repartidas entre los núcleos dan el mismo resultado, número a número, en menos de 7 décimas partes del tiempo | 0.5, 5.6 |
 | 6.6 | Girar un cubo sobre la palma, sin soltarlo | Orientación en 3D, cuaterniones y dificultad creciente | Una vuelta completa, 8 de cada 10 veces | 3.6, 6.3, 6.5 |
-| 6.7 (opcional) | Llevar el cubo a una orientación pedida | Entrenamientos largos y recompensas compuestas | Supera con claridad a la red de 6.6 en la misma prueba | 6.4, 6.6 |
+| 6.7 (opcional) | Llevar el cubo a una orientación pedida | Entrenamientos largos y recompensas compuestas | Cumple 85 metas de cada 100, 40 más que la de 6.6 en la misma prueba, y no menos que un freno puesto a ojo | 6.4, 6.6 |
 | 6.8 | Taparle un sentido o borrarle la memoria mientras sujeta | Abrir una política: en qué sentido se apoya en cada instante | Se predice qué lesión la hará fallar, y se acierta en 8 de cada 10 | 3.10, 4.1, 5.8, 6.4 |
 
 **Técnica profesional:** aleatorización de dominio y entrenamiento en paralelo.
@@ -284,14 +284,14 @@ Una muñeca libre lleva la mano hasta los objetos. Aquí llega el vaso de agua.
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 7.1 | Mover la muñeca y acercar la mano sin chocar | Transformaciones en el espacio y trayectorias suaves | Llega sin tocar nada, 95 de cada 100 veces | 1.1, 3.6, 6.6 |
-| 7.2 | Coger de la mesa cilindros de 30, 50 y 70 mm | Las fases de una cogida | 9 de cada 10 con cada tamaño, en 200 pruebas | 5.6, 5.8, 6.2, 7.1 |
-| 7.3 | Dejar el objeto en su sitio, de pie y sin golpe | Energía, impacto y amortiguación | De pie a menos de 1 cm de la marca, 9 de cada 10 veces | 1.2, 1.3, 4.5, 7.2 |
-| 7.4 | El vaso: vacío, lleno y con un contenido que se mueve | Centro de masas y fuerza mínima para que no resbale | Lo levanta sin inclinarlo más de 10 grados, 9 de cada 10 veces | 6.1, 6.4, 7.2 |
-| 7.5 | Averiguar dónde está la cámara respecto a la mano | Calibración de cámara y calibración mano-ojo | Error menor de 2 mm sobre la mesa | 2.4, 3.7, 7.1 |
-| 7.6 | Encontrar un objeto en la imagen y saber cómo está girado | Separar objeto y fondo, profundidad y estimación de la postura | Error menor de 5 mm y 5 grados | 3.8, 6.6, 7.5 |
+| 7.1 | Mover la muñeca y acercar la mano sin chocar | Transformaciones en el espacio y trayectorias suaves | Llega sin tocar nada, 95 de cada 100 veces, en 200 mesas nuevas | 1.1, 3.6, 6.6 |
+| 7.2 | Coger de la mesa cilindros de 30, 50 y 70 mm | Las fases de una cogida | 9 de cada 10 con cada tamaño, en 200 pruebas, midiéndolos ella; y 8 de cada 10 con dos tamaños que no ha practicado | 5.6, 5.8, 6.2, 7.1 |
+| 7.3 | Dejar el objeto en su sitio, de pie y sin golpe | Energía, impacto y amortiguación | De pie, a menos de 1 cm de la marca y sin golpe, 9 de cada 10 veces, con una mesa que no está donde ella cree | 1.2, 1.3, 4.5, 7.2 |
+| 7.4 | El vaso: vacío, lleno y con un contenido que se mueve | Centro de masas y fuerza mínima para que no resbale | Lo lleva sin inclinarlo más de 10 grados, sin abollarlo y sin derramar, 9 de cada 10 veces, y tarda la cuarta parte menos que yendo siempre despacio | 6.1, 6.4, 7.2 |
+| 7.5 | Averiguar dónde está la cámara respecto a la mano | Calibración de cámara y calibración mano-ojo | Error menor de 2 mm sobre la mesa, con tres ojos colocados de otra manera | 2.4, 3.7, 7.1 |
+| 7.6 | Encontrar un objeto en la imagen y saber cómo está girado | Separar objeto y fondo, profundidad y estimación de la postura | Error menor de 5 mm y 5 grados, las dos cosas a la vez, en 90 de cada 100 piezas nuevas | 3.8, 6.6, 7.5 |
 | 7.7 | Coger mirando: una red que lo sabe todo enseña a otra que solo ve y toca | Maestro y alumno: destilar una política | Pierde menos de 10 puntos de acierto respecto al maestro | 5.6, 6.4, 7.2, 7.6 |
-| 7.8 | Palpar para saber: tocar, girar y levantar un objeto para averiguar cómo es | Percepción activa: moverse para reducir la duda | Reconoce peso y forma con menos toques que una exploración al azar | 5.9, 5.11, 6.4, 7.7 |
+| 7.8 | Palpar para saber: tocar, girar y levantar un objeto para averiguar cómo es | Percepción activa: moverse para reducir la duda | Acierta la pieza 95 de cada 100 veces, con dos tercios de los toques de una exploración al azar, o menos | 5.9, 5.11, 6.4, 7.7 |
 
 **Técnica profesional:** calibrar cámaras y localizar piezas con visión.
 
@@ -305,7 +305,7 @@ Usamos el modelo del UR5e, un brazo de seis articulaciones de Universal Robots, 
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 8.1 | Montar la mano en el brazo y explorar hasta dónde llega | Espacio de trabajo; varias posturas para un mismo punto | Mapa de los puntos de la mesa que alcanza | 3.6, 7.1 |
+| 8.1 | Montar la mano en el brazo y explorar hasta dónde llega | Espacio de trabajo; varias posturas para un mismo punto | Un mapa aprendido que acierta en 95 de cada 100 sitios; y va bien a todas las fichas a las que dice que llega | 3.6, 7.1 |
 | 8.2 | Llevar la mano a cualquier postura sin sacudidas | Singularidades y cinemática inversa estable | Error menor de 2 mm y sin saltos en 100 recorridos | 3.7, 8.1 |
 | 8.3 | Ir de un punto a otro esquivando obstáculos | Planificación de caminos por muestreo | 95 de 100 recorridos sin choques | 2.5, 7.1, 8.2 |
 | 8.4 | Mover el brazo con carga sin perder precisión | Dinámica: inercia y compensación de la gravedad | Error menor de 5 mm con y sin carga | 1.3, 3.7, 6.1, 7.3 |
@@ -592,3 +592,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 26-12-2026 | Hecha la etapa 4, con P y C en cada tema. Hitos ampliados: 4.1, el sitio del peso con los ojos cerrados y otra piel; 4.2, a la cuarta parte del ruido en vez de la mitad; 4.3, tras un golpe secreto en el pulgar y casi a oscuras; 4.4, sujetar apretando lo justo; 4.5, contra tres cosas que se mueven; 4.6, acertar por separado cuando toca y cuando no. «Se apoya en» puesto al día | El tacto se cuenta siempre junto a la vista: cada P compara qué sabe el ojo, qué sabe la piel y qué solo saben los dos juntos. En 4.6, decir siempre «no toca» acertaría en 84 de cada 100 yemas, así que un porcentaje suelto no prueba nada |
 | 27-12-2026 | Hecha la etapa 5, con P y C en cada uno de sus once temas. Hitos precisados: 5.1, tres timbres nuevos; 5.2 y 5.6, dos manos y no una; 5.5, superar a la mejor mano que no mira; 5.7, la sexta parte de intentos; 5.8, repetirlo desde una copia; 5.9, la peor curiosa contra el mejor azar; 5.10, un médico que acierta con pacientes que no conoce; 5.11, saber además cuándo no fiarse | Una sola mano puede tener suerte: con las mismas piezas y otra semilla, una acierta 13 veces y otra 183. Medido por el camino: la curiosidad rescata a las manos que se rinden, pero solo si se va apagando (170 aciertos de 200, frente a 127 sin ella y 137 si es fija), y al ensayar en la cabeza casi todo el beneficio viene de cambiar la meta de los recuerdos, no de imaginar acciones |
 | 27-12-2026 | Etapas 6 y 7 a medias. Hechos todos los temas menos P6.5, P6.6, P6.7 y P7.7. Precisados los hitos de 6.2 y 6.4 | En 6.4, saber el peso apenas ayuda a elegir cuánto apretar; donde la memoria sí se nota es al buscar cajas vacías. Los hitos de la etapa 7 están sin repasar en este índice, y falta probarlos con respuestas malas |
+| 28-12-2026 | Hechos P6.5, P6.7, P7.7 y el tema 8.1; completa la etapa 7. Precisados los hitos de 6.5, 6.7, 8.1 y toda la etapa 7. P6.5 y P6.7 se hacen en el procesador, sin tarjeta gráfica | En 6.5, mil manos no aprenden más que 64 si el examen es fácil, porque empatan. En 6.7, afinar 113 números a la vez empeoraba, y tres mandos bastan. En 7.7, la maestra pedía más precisión de la que la alumna puede ver |

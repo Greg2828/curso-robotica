@@ -87,7 +87,7 @@ Antes de cogerlo hay que **llegar**. En la mesa hay más vasos, y tu mano es gra
 3. Dejar que tropiece mil veces, y que de ahí saque un mapa de **lo que ocupa ella**.
 4. Con ese mapa, elegir por dónde entrar en mesas que no ha visto nunca.
 
-Hay cinco «✏ Tu turno». Calcula dos horas; el final del apartado 3 es un buen sitio para parar.
+Hay cuatro «✏ Tu turno». Calcula dos horas; el final del apartado 3 es un buen sitio para parar.
 '''), recuerda([
     ("¿Qué dicen las columnas de una matriz de giro?", "Dónde acaban las flechas básicas (C3.6)."),
     ("Si una matriz gira, ¿cuál la deshace?", "La misma, con filas y columnas cambiadas: la traspuesta (C3.6)."),

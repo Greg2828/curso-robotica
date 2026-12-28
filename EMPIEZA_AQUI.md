@@ -226,6 +226,8 @@ Después de la etapa 8. Ahora lo que coge la mano está sujeto a algo, y solo se
 | ☐ | **C9.1** Lo que deja hacer | Por qué ceder poco rompe el cajón, y ceder mucho hace temblar | 1 h 30 |
 | ☐ | **P9.2** La bisagra que no se ve | Gira manillas, abre puertas siguiendo el arco, y deduce dónde está la bisagra sin verla | 2 h |
 | ☐ | **C9.2** La palanca no regala nada | Por qué una llave larga cuesta menos, y qué pagas a cambio | 1 h 30 |
+| ☐ | **P9.3** La tapa que no se ve girar | Abre y cierra tarros agarre a agarre, cuenta las vueltas con el ojo y aprende cómo se le colocan las cosas en la mano | 2 h 30 |
+| ☐ | **C9.3** La rampa enrollada | Por qué un tornillo levanta un coche, por qué no se afloja solo y cómo se miden centésimas | 1 h 30 |
 
 ## Cinco consejos
 

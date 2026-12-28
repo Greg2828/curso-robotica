@@ -29,7 +29,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 6. Sujeta | 8 | A medias: falta P6.6 | En la Raspberry, carpeta `etapa-6` |
 | 7. Coge y deja | 8 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-7` |
 | 8. Tiene brazo | 6 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-8` |
-| 9. Usa mecanismos | 5 | A medias: hechos 9.1 y 9.2 | En la Raspberry, carpeta `etapa-9` |
+| 9. Usa mecanismos | 5 | A medias: hechos 9.1 a 9.3 | En la Raspberry, carpeta `etapa-9` |
 | 10. Aprende mirando | 9 | Sin empezar |  |
 | 11. Desmonta y monta | 5 | Sin empezar |  |
 | 12. Tiene dos manos | 4 | Sin empezar |  |
@@ -322,7 +322,7 @@ Cada mecanismo obliga a moverse por un camino concreto, y forzarlo lo rompe.
 |---|---|---|---|---|
 | 9.1 | Abrir y cerrar un cajón | Restricciones: qué movimientos permite un mecanismo | 9 de cada 10 cajones que salen hacia un lado que no se ve: abrir, cerrar y repetir de memoria, sin pasar de 30 newtons | 4.5, 8.4, 8.5 |
 | 9.2 | Accionar una palanca y abrir una puerta con manilla | Brazo de palanca, trabajo y energía | 9 de cada 10 puertas en posiciones nuevas: 50 grados sin pasar de 30 newtons, acertando de qué lado está la bisagra, y de memoria la manilla a la primera | 6.1, 7.3, 8.6, 9.1 |
-| 9.3 | Desenroscar y enroscar la tapa de un tarro | La hélice; soltar y volver a agarrar | Quita la tapa y la vuelve a poner, 8 de cada 10 veces | 4.4, 5.6, 7.2, 9.1 |
+| 9.3 | Desenroscar y enroscar la tapa de un tarro | La hélice; soltar y volver a agarrar | 8 de cada 10 tarros nuevos: quita la tapa, la deja de pie, la vuelve a poner y la aprieta, sin pasar de 50 newtons, y acierta cuántas vueltas tiene la rosca | 4.4, 5.6, 7.2, 9.1 |
 | 9.4 | Una sola red para todos los mecanismos | Aprender con metas y varias tareas; por qué se olvida lo anterior | Iguala a las redes separadas, con 5 puntos de margen | 5.7, 5.8, 9.1, 9.3 |
 | 9.5 | Aprender un mecanismo nuevo a partir de los que ya domina | Transferencia: qué parte de lo aprendido sirve y cuál estorba | Lo aprende con la mitad de intentos que empezando de cero | 4.6, 5.8, 9.4 |
 
@@ -596,3 +596,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 28-12-2026 | Hechos los temas 8.3 y 8.4. Precisados sus hitos: en 8.3, la mano ve las cajas con su ojo y se acuerda de los caminos; en 8.4 averigua lo que pesa su cuerpo y lo que lleva | En 8.3, los viajes que no salían nunca no eran por las cajas: la mano tenía que atravesar su propio antebrazo. En 8.4, quieta se cae 3 cm, pero en marcha va casi 40 cm tarde: hacía falta mirar el camino entero, no solo la llegada |
 | 28-12-2026 | Hechos los temas 8.5, 8.6 y 9.1; completa la etapa 8. Precisados sus hitos. En 9.1, el cajón sale hacia un lado que no se ve desde fuera, para que haya que notarlo con la muñeca | En 8.5, un fallo de cada mil piezas tenía un motivo: los dedos rozaban la zona al volver. En 8.6, imitar los mejores intentos propios es más fiable que buscar los pesos con la nube. En 9.1, si el cajón saliera siempre recto no haría falta sentir nada |
 | 28-12-2026 | Hecho el tema 9.2, y precisado su hito: 50 grados, 30 newtons y acertar el lado de la bisagra | Pasados los 55 grados la fuerza se dispara. La bisagra y el giro de la manilla no se ven desde fuera: la mano los deduce de por dónde la deja ir la puerta |
+| 28-12-2026 | Hecho el tema 9.3, y precisado su hito: también dejarla de pie, apretarla, no pasar de 50 newtons y decir cuántas vueltas tiene la rosca | La mano no nota si la tapa gira o si le resbalan los dedos: lo cuenta con el ojo, por dos pegatinas. Y aprende algo de su propio cuerpo: cuánto se le corre lo que coge |

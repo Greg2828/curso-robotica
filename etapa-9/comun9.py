@@ -185,3 +185,192 @@ def agarrar_manilla(puerta, azar, alto=115.0, vistas=None):
     ir(segundos=0.2)
     return cero
 '''
+
+# ------------------------------------------------------------------ El tarro con tapa de rosca (desde 9.3). Detrás de PIEZAS y CAJON
+TARRO = '''
+# --- Un tarro atornillado a la mesa, con una tapa alta que se enrosca. Encima de la tapa, dos pegatinas: una roja y otra verde ---
+ANCHO_TAPA, ALTO_TAPA, CERRADA = 55.0, 110.0, 82.0           # milímetros. CERRADA: a qué altura está el centro de la tapa con el tarro cerrado
+ALTO_COGER = 110.0                                           # a qué altura la coge la mano
+SITIO_TAPA = np.array([450.0, 150.0])                        # dónde la deja, en la mesa
+ROJA_ES, VERDE_ES = [0.95, 0.05, 0.05], [0.05, 0.85, 0.05]
+
+def con_tarro(plano):
+    con_piezas(plano)
+    redondo, justo = mujoco.mjtGeom.mjGEOM_CYLINDER, [0.99, 0.999, 0.001, 0.5, 2]
+    tarro = plano.worldbody.add_body(name="tarro", pos=[3, 0, 0])
+    tarro.add_geom(name="tarro", type=redondo, pos=[0, 0, 0.0125], size=[0.045, 0.0125, 0], rgba=[0.6, 0.8, 0.85, 1])
+    tarro.add_geom(name="cuello", type=redondo, pos=[0, 0, 0.02], size=[0.018, 0.02, 0], rgba=[0.6, 0.8, 0.85, 1], contype=0, conaffinity=0)
+    hilo = tarro.add_body(name="rosca", pos=[0, 0, CERRADA / 1000])       # el hilo de la rosca: gira y sube, las dos cosas atadas
+    hilo.add_joint(name="sube", type=mujoco.mjtJoint.mjJNT_SLIDE, axis=[0, 0, 1], damping=5, armature=0.1)
+    hilo.add_joint(name="gira", type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1], range=[0, 99], limited=1, frictionloss=0.3, damping=0.01, armature=0.001)
+    hilo.add_geom(type=redondo, size=[0.005, 0.005, 0], mass=0.05, contype=0, conaffinity=0, rgba=[0, 0, 0, 0])
+    tapa = plano.worldbody.add_body(name="tapa", pos=[3, 0, CERRADA / 1000])
+    tapa.add_freejoint(name="tapa")
+    tapa.add_geom(name="tapa", type=redondo, size=[ANCHO_TAPA / 2000, ALTO_TAPA / 2000, 0], mass=0.12, rgba=[0.85, 0.85, 0.88, 1], priority=1, condim=4,
+                  friction=[0.8, 0.005, 0.0001], solref=[0.01, 1], solimp=[0.9, 0.95, 0.001, 0.5, 2])
+    for lado, color in [(0.013, ROJA_ES), (-0.013, VERDE_ES)]:
+        tapa.add_geom(type=redondo, pos=[lado, 0, 0.0552], size=[0.007, 0.0004, 0], mass=0.001, contype=0, conaffinity=0, rgba=color + [1])
+    plano.add_equality(name="hélice", type=mujoco.mjtEq.mjEQ_JOINT, objtype=mujoco.mjtObj.mjOBJ_JOINT, name1="sube", name2="gira", data=[0, 0.001, *[0] * 10], solref=[0.005, 1], solimp=justo)
+    plano.add_equality(name="enroscada", type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1="rosca", name2="tapa", data=[0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0], solref=[0.005, 1], solimp=justo)
+    con_muneca(plano)
+
+def un_tarro(azar):
+    """Un tarro cualquiera: x, y, cuántos milímetros sube la tapa en cada vuelta, cuántas vueltas tiene la rosca y lo dura que va (en newtons por metro)."""
+    return *azar.uniform([500, -200], [560, -80]), azar.uniform(4, 8), azar.uniform(1, 1.5), azar.uniform(0.2, 0.6)
+
+def poner_tarro(tarro, abierto=False):
+    """Pone ese tarro en la mesa, cerrado, y el brazo en su sitio de empezar. Si se pide abierto, con la tapa de pie al lado."""
+    global TARRO, SUELTA
+    TARRO, SUELTA = tarro, False
+    x, y, paso, vueltas, dureza = tarro
+    empezar_en(MIRADOR)
+    modelo.body_pos[modelo.body("tarro").id][:2] = [x / 1000, y / 1000]
+    modelo.dof_frictionloss[modelo.joint("gira").dofadr[0]] = dureza
+    modelo.eq("hélice").data[1] = paso / 1000 / (2 * np.pi)
+    modelo.eq("enroscada").data[3:11] = [0, 0, 0, 1, 0, 0, 0, 1]
+    datos.joint("tapa").qpos[:] = [x / 1000, y / 1000, CERRADA / 1000, 1, 0, 0, 0]
+    datos.eq_active[modelo.eq("enroscada").id] = 1
+    if abierto:
+        datos.eq_active[modelo.eq("enroscada").id], SUELTA = 0, True
+        datos.joint("tapa").qpos[:3] = [*SITIO_TAPA / 1000, ALTO_TAPA / 2000 + 0.0002]
+    mujoco.mj_forward(modelo, datos)
+
+def como_esta_la_tapa():
+    """La verdad, para corregir: cuántos grados le quedan para estar cerrada (nada, si está fuera), dónde está, cuánto ha girado y cuánto está inclinada."""
+    giro = datos.body("tapa").xmat.reshape(3, 3)
+    puesta = datos.eq_active[modelo.eq("enroscada").id]
+    return (np.degrees(datos.joint("gira").qpos[0]) if puesta else None), 1000 * datos.body("tapa").xpos, np.degrees(np.arctan2(giro[1, 0], giro[0, 0])), np.degrees(np.arccos(min(1, giro[2, 2])))
+
+def la_rosca():
+    """Lo que haría una rosca de verdad. Suelta la tapa cuando ha dado todas sus vueltas, y la vuelve a coger si se la ponen encima, derecha y centrada a menos de 4 milímetros."""
+    global SUELTA
+    x, y, paso, vueltas, _ = TARRO
+    quedan, sitio, giro, inclinada = como_esta_la_tapa()
+    if quedan is not None:
+        if quedan > 360 * vueltas:
+            datos.eq_active[modelo.eq("enroscada").id], SUELTA = 0, False
+        return False
+    subida = sitio[2] - CERRADA - paso * vueltas             # milímetros por encima de donde empieza la rosca
+    SUELTA = SUELTA or subida > 8
+    if not SUELTA or np.hypot(sitio[0] - x, sitio[1] - y) > 4 or inclinada > 6 or subida > -0.5:
+        return False
+    entra = 2 * np.pi * vueltas - 0.09
+    datos.joint("gira").qpos[0], datos.joint("gira").qvel[0] = entra, 0
+    datos.joint("sube").qpos[0], datos.joint("sube").qvel[0] = entra * paso / 1000 / (2 * np.pi), 0
+    torcida = (np.radians(giro) - entra) / 2
+    modelo.eq("enroscada").data[6:10] = [np.cos(torcida), 0, 0, np.sin(torcida)]
+    datos.eq_active[modelo.eq("enroscada").id] = 1
+    return True
+
+DESDE_CERCA = [[1.0, -0.62, 0.62], [0.46, 0.0, 0.08]]         # dónde está la cámara de fuera, y a dónde mira (metros)
+
+def foto(desde="fuera"):
+    """Una foto desde fuera, de cerca, o desde el ojo de la mano."""
+    if desde == "fuera":
+        camara, (sitio, mira) = modelo.camera("fuera").id, np.array(DESDE_CERCA)
+        atras = (sitio - mira) / np.linalg.norm(sitio - mira)
+        derecha = np.cross([0, 0, 1], atras) / np.linalg.norm(np.cross([0, 0, 1], atras))
+        modelo.cam_pos[camara] = sitio
+        mujoco.mju_mat2Quat(modelo.cam_quat[camara], np.stack([derecha, np.cross(atras, derecha), atras], axis=1).flatten())
+    mujoco.mj_forward(modelo, datos)
+    fotografo.update_scene(datos, desde)
+    return fotografo.render().copy()
+
+def natural(x, y):
+    """Hacia dónde mira la palma si va derecha a ese sitio."""
+    return np.degrees(np.arctan2(y, x - 150))
+
+def girar_vector(vector, grados):
+    """Ese vector, girado esos grados (P3.6)."""
+    c, s = np.cos(np.radians(grados)), np.sin(np.radians(grados))
+    return np.array([[c, -s], [s, c]]) @ np.asarray(vector, float)
+
+def mano_a(sitio, hacia, alto, lejos=0, corre=(0, 0), segundos=0.08, vistas=None):
+    """La mano alrededor de ese sitio, mirando hacia ahí. `lejos`: milímetros que se queda atrás. `corre`: un retoque, visto desde la mano. Dice si la tapa acaba de entrar en la rosca."""
+    x, y = np.asarray(sitio, float) + girar_vector(corre, hacia)
+    def pensar():
+        final, llega = llevar(postura_ahora(), *meta(*lugar_de_coger(x, y, ANCHO_TAPA, lejos, alto, hacia)))
+        return postura_ahora() + vuelta_corta(final - postura_ahora()) if llega else None
+    postura = imaginar(pensar)
+    if postura is not None:
+        ir(postura, segundos=segundos, vistas=vistas)
+    return la_rosca()
+
+def acercarse(sitio, hacia, alto, vistas=None):
+    """Va hasta quedarse a 10 centímetros de la tapa. Primero por arriba y luego baja, para no barrerla por el camino."""
+    mano_a(sitio, hacia, alto + 150, 100, segundos=1.0, vistas=vistas)
+    mano_a(sitio, hacia, alto, 100, segundos=0.6, vistas=vistas)
+
+def rodear(sitio, desde, hasta, alto, vistas=None):
+    """Con la mano abierta y 6 centímetros apartada, da la vuelta alrededor de la tapa."""
+    for hacia in np.linspace(desde, hasta, max(2, int(abs(hasta - desde) / 30) + 1))[1:]:
+        mano_a(sitio, hacia, alto, 60, segundos=0.2, vistas=vistas)
+
+def agarrar_tapa(sitio, hacia, alto, azar, vistas=None):
+    """Se acerca, cierra los dedos y aprieta. Devuelve el cero de la muñeca."""
+    mano_a(sitio, hacia, alto, 60, segundos=0.4, vistas=vistas)
+    ir(segundos=0.15)
+    cero = np.mean([lo_que_siente(azar) for vez in range(20)], axis=0)
+    mano_a(sitio, hacia, alto, segundos=0.5, vistas=vistas)
+    ir(dedos=postura_para(ANCHO_TAPA)[:16] + 8 * np.array([0, 0, 1, 1] * 4), segundos=0.4, vistas=vistas)
+    ir(segundos=0.1)
+    return cero
+
+def soltar_tapa(sitio, hacia, alto, despacio=False, vistas=None):
+    """Abre y se aparta 6 centímetros. Despacio, si la tapa está suelta en la mesa: deprisa, un dedo la engancha y la tumba."""
+    ir(dedos=ABIERTA, segundos=0.8 if despacio else 0.3, vistas=vistas)
+    ir(segundos=0.2 if despacio else 0.02)
+    mano_a(sitio, hacia, alto, 60, segundos=0.9 if despacio else 0.4, vistas=vistas)
+
+def girar_mano(sitio, desde, hasta, alto, cero, azar, corre=(0, 0), tope=99, prisa=3, vistas=None):
+    """Gira alrededor de la tapa sin soltarla, tantos grados en cada paso como diga `prisa`, y la tercera parte si le pesa. Va cediendo: un poco de lado y, si algo la sube o la baja, también hacia arriba o hacia abajo.
+    Devuelve cuánto se ha apartado (x, y, alto), la fuerza más grande y hacia dónde mira al acabar. Si nota más de `tope` newtons, se para."""
+    cede, hacia, nota, mayor, quieta = np.zeros(3), desde, 0, 0, 0
+    for paso in range(250):
+        if paso >= 6:                                        # los seis primeros, quieta: para colocarse
+            avanza = prisa if nota < 20 else prisa / 3       # si pesa, más despacio (P9.2)
+            hacia = hacia + np.clip(hasta - hacia, -avanza, avanza)
+        mano_a(np.asarray(sitio) + cede[:2], hacia, alto + cede[2], corre=corre, vistas=vistas if paso % 2 else None)
+        fuerza = lo_que_siente(azar) - cero
+        nota = np.linalg.norm(fuerza)
+        mayor, quieta = max(mayor, nota), quieta + (abs(hasta - hacia) < 0.001)
+        if nota > tope or quieta > 6:
+            break
+        fuerza[2] = np.sign(fuerza[2]) * max(0, abs(fuerza[2]) - 2)                       # el peso de la tapa no cuenta
+        cede = np.clip(cede - np.clip(fuerza * [0.06, 0.06, 0.1], -1, 1), -12, 12)
+    return cede, mayor, hacia
+
+def dar_un_tiron(sitio, hacia, alto, azar, vistas=None):
+    """Tira 6 milímetros hacia arriba. Devuelve lo que le cuesta, en newtons: la media de todo el tirón, porque el brazo tiembla y un solo instante engaña."""
+    def esperar(veces):
+        siente = []
+        for vez in range(veces):
+            ir(segundos=0.02, vistas=vistas if vez % 5 == 0 else None)
+            siente.append(lo_que_siente(azar)[2])
+        return siente
+    antes, siente = np.mean(esperar(20)[4:]), []
+    for sube in range(1, 7):
+        mano_a(sitio, hacia, alto + sube, vistas=vistas)
+        siente.append(lo_que_siente(azar)[2])
+    return abs(np.mean(siente + esperar(8)) - antes)
+
+def pegatina(imagen, color):
+    """El centro de esa pegatina en la foto: columna y fila. Nada, si apenas se ve."""
+    color, colores = np.array(color), imagen.reshape(-1, 3) / 255
+    tono = colores / np.maximum(np.linalg.norm(colores, axis=1, keepdims=True), 0.01)
+    es = (tono @ (color / np.linalg.norm(color)) > 0.97) & (colores.max(axis=1) - colores.min(axis=1) > 0.3)
+    filas, columnas = np.nonzero(es.reshape(360, 480))
+    return None if len(filas) < 25 else np.array([columnas.mean(), filas.mean()])
+
+def ver_pegatinas(alto):
+    """Mira con su ojo la tapa, que tiene la parte de arriba a esa altura. Devuelve dónde están la roja y la verde, en milímetros. Nada, si no ve alguna."""
+    imagen, salen = foto("ojo"), []
+    foco, ojo, giro = 180 / np.tan(np.radians(modelo.cam_fovy[OJO_ID] / 2)), datos.cam_xpos[OJO_ID], datos.cam_xmat[OJO_ID].reshape(3, 3)
+    for color in [ROJA_ES, VERDE_ES]:
+        pixel = pegatina(imagen, color)
+        if pixel is None:
+            return None
+        direccion = giro @ np.array([(pixel[0] - 239.5) / foco, -(pixel[1] - 179.5) / foco, -1])                    # como en P7.5, pero sin llegar a la mesa
+        salen.append(1000 * (ojo - direccion * (ojo[2] - alto / 1000) / direccion[2])[:2])
+    return salen
+'''

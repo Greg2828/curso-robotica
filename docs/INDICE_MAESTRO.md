@@ -334,7 +334,7 @@ Probar a ciegas no basta en tareas largas. Ahora la experiencia también llega d
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 10.1 | Crear y guardar 50 demostraciones, con programas y con tu propia mano | Teleoperación: pasar el gesto de una mano humana a la del robot | Un conjunto que cualquiera puede cargar y reproducir | 2.5, 3.7, 7.1, 8.5 |
+| 10.1 | Crear y guardar 50 demostraciones, con programas y con tu propia mano | Teleoperación: pasar el gesto de una mano humana a la del robot | Un conjunto de 50, con al menos tres hechas con el ratón, que se carga solo con el archivo y se repite clavado; y con piezas en sitios nuevos, repetir la que más se parece acierta 12 de 20 | 2.5, 3.7, 7.1, 8.5 |
 | 10.2 | Copiar lo que hizo el experto, sin más | Clonación de conducta y por qué los errores se acumulan | Se mide cuánto cae el acierto al alargar la tarea | 2.5, 3.5, 10.1 |
 | 10.3 | Corregir al robot justo cuando se equivoca | Datos donde hacen falta: el método DAgger | Supera a 10.2 con las mismas horas de demostración | 5.3, 10.2 |
 | 10.4 | Una red que decide a qué instantes hacer caso | Atención y transformadores, desde el producto escalar | Supera a la red con memoria de 6.4 en una tarea larga | 3.6, 6.4, 10.2 |
@@ -601,3 +601,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 28-12-2026 | Entregado P6.6, el que faltaba de la etapa 6 | Se quedaba atascado porque la nube de pruebas se cerraba demasiado pronto. Volver a abrirla dos veces lo arregla |
 | 28-12-2026 | Hecho el tema 9.5 y completa la etapa 9. Precisado su hito: también con la mano, sin golpes y sin olvidar | Lo que más se gana no son intentos. Practicando con la mano, la que empieza de cero da golpes de miles de newtons, y la que ya sabe, ninguno |
 | 28-12-2026 | Rehecho el arco de P9.2, y más exigente su hito: 60 grados en vez de 50, y decir cuánto se ha abierto la puerta | Una respuesta mala superaba el hito. La mano sumaba órdenes en vez de contar desde donde estaba de verdad, y torcer la flecha no servía de nada. Ahora sirve: 53 puertas de 56, contra 43 |
+| 28-12-2026 | Hecho el tema 10.1, y precisado su hito: demostraciones con el ratón, que se repiten clavadas, y un examen con piezas nuevas | La mano se lleva con cuatro números, diez veces por segundo, y eso cabe en un dibujo dentro del cuaderno. Al medir quién enseña mejor, persona o programa, salió que da igual: lo que cuenta es dónde estaba la pieza |

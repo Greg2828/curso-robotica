@@ -233,6 +233,17 @@ Después de la etapa 8. Ahora lo que coge la mano está sujeto a algo, y solo se
 | ☐ | **P9.5** Esto me suena | Abre una máquina que no ha visto nunca, y aprende sin romper nada | 2 h |
 | ☐ | **C9.5** Salir desde más cerca | Cuándo lo que ya sabes te ayuda, cuándo te estorba y qué conviene congelar | 1 h 15 |
 
+## La ruta de la etapa 10: aprende mirando
+
+Después de la etapa 9. Hasta ahora la mano lo aprendía todo probando. Desde aquí también aprende de quien ya sabe: un programa, o tú.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P10.1** Mira cómo lo hago | Llevas el brazo con tu ratón, guardas 50 demostraciones y ves hasta dónde llega un robot que solo repite | 2 h |
+| ☐ | **C10.1** Tu mano no es la suya | Por qué copiar tus ángulos no sirve para coger una moneda, y qué hay que copiar | 1 h |
+
+La etapa se está escribiendo: el siguiente es el 10.2.
+
 ## Cinco consejos
 
 1. **Un rato casi cada día** vale más que una tarde entera a la semana.

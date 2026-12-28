@@ -223,7 +223,7 @@ Piezas en `etapa-8/comun8.py`: `BRAZO`, `FICHAS`, `LLEGAR`, `MIRAR`, `VIAJAR`, `
 - **8.5.** El hito se quedaba en 19 de 20, y cada fallo tenía su motivo. Al volver de dejar una pieza, los dedos rozaban la esquina (530, −160) de la zona y tiraban 7 de cada 1.000: ahora `dejar` se retira **subiendo** (0 de 228 en esa esquina, antes 50). Y el mínimo de 40 puntos se contaba sin la tapa, así que no veía las piezas finas y lejanas. `mirar` exige que lo que ve pase de 100 mm de alto; si no, una pieza tumbada parecía una de pie de 77 mm. Moverle la pieza hacia el lado de los dedos la tira siempre: el gracioso la mueve hacia la izquierda de la mano. Hasta el triple de prisa no falla.
 - **8.6.** Bandeja torcida, piezas de 50 a 65 mm (las finas se caen solas). Las reglas aciertan 100 de 100 hasta 10 grados, 62 a 15 y 42 a 20. La red son 20 pesos, sin capa escondida. Buscarlos con la nube depende de la semilla (100 y 83); imitar los 5 mejores de 24 intentos por pieza da 98 a 100 con tres semillas, en 4 vueltas de 240 intentos. Sin reglas, con los mismos intentos, 60. Una red al azar puede salir mejor que las reglas con la bandeja torcida, por suerte: hay que compararlas en la plana.
 
-### Etapa 9 (empezada)
+### Etapa 9
 
 Piezas en `etapa-9/comun9.py`: `CAJON` (con la muñeca que siente), `PUERTA` y `TARRO`. Antes de pensar posturas hay que apartar el mecanismo (`poner_cajon(3000, 0)`), porque `posturas_para` lo ve como un choque.
 
@@ -254,6 +254,14 @@ Piezas en `etapa-9/comun9.py`: `CAJON` (con la muñeca que siente), `PUERTA` y `
 - **`trozo.py`**, en la carpeta de pruebas, ejecuta un solo apartado de un cuaderno, con las definiciones de los demás y sin sus demostraciones: `python trozo.py 9.3 P 11 'range(10)=>range(3)'`. Permite medirlos a la vez y probar respuestas malas en un minuto. Un hito que sale bien en trozos puede fallar entero, si el azar se arrastra de un caso al siguiente: mejor una semilla por caso (`default_rng(9300 + vez)`), y así se repite suelto el que falle.
 - **No arranques dos `generar_cuadernos.py` en el mismo segundo**: a veces eligen el mismo puerto y uno muere con `Address already in use`. No es fallo del cuaderno.
 - **Textos de varios párrafos.** En `turno`, el «porque» va entre comillas simples: si el texto nuevo tiene varios párrafos, hacen falta comillas triples. `rellena.py`, en la carpeta de pruebas, lo hace solo y no guarda un archivo que no compile.
+
+### Etapa 10 (empezada)
+
+- **Mundo común (`MANDO` y `EXPERTO`, en `etapa-10/comun10.py`):** una sola pieza de 50 mm, en la zona de 8.5. La orden son cuatro números a 10 Hz: x, y, alto y cierra (0 a 1); hacia dónde mira la palma sale solo de x e y. Cuando ve bien, el experto acertó las 96 que se probaron, y con 8 mm de error al ver, 28 de 30. Una demostración suya: de 52 a 74 órdenes, 0,6 s de Raspberry, o 1,3 s guardando fotos de 48 × 64. Aguanta hasta el doble de prisa; a 2,5, ya no.
+- **El agarre perdona mucho.** La pieza a −60 mm (más cerca) o a 50 mm hacia un lado también se coge, y queda descolocada lo mismo que estaba. Por eso el límite de 20 mm hace saltar los resultados de golpe. Un archivo de 50 ocupa 9 MB. Con las órdenes en `float32`, se repite idéntico.
+- **10.1.** Repetir lo que la mano hizo, en vez de lo que se le mandó, también funciona (5 a 12 mm, contra 4): esa lección, que parecía clara, era falsa. Buscar la primera foto más parecida y repetir: en 96 piezas, 44 con una demostración, 49 con cinco del programa, 71 con las cinco de los trazos, 83 con las cincuenta. La ventaja de los trazos es de sus **sitios**: el programa en esos mismos cinco saca 72.
+- **El lienzo** (`LIENZO`): probado con un ratón simulado (por el puerto de depuración de Chromium) y dentro de JupyterLab; en VS Code se ha visto que aparece. Los trazos de `EJEMPLO` salen de ahí. Cada clic congela la mano mientras baja (8 décimas), cierra y levanta (11) o posa y abre (9).
+- **C10.1** (`MANO_HUMANA`): mano de palitos con medidas de adulto. Hueco índice-pulgar, error medio de 0 a 60 mm: 26,5 copiando ángulos, 5,9 agrandando 1,34 veces y 2,3 copiando huecos. La palma de la LEAP está girada 180 grados en su plano: usa los ejes del mundo.
 
 ## Gráficas
 

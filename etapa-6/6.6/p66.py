@@ -43,6 +43,17 @@ class OjoQueLee:
         with torch.no_grad():
             return self.red(self.preparar(fotos)).numpy()
 
+# --- Un baile a medias: los 112 números que había aprendido la Raspberry del curso con este mismo programa, tras unos diez minutos ---
+A_MEDIAS = np.array([
+    52.9, 2.8, 42.5, 66.2, 53.6, 5.1, 37.7, 21.5, 52.6, 2.2, 31.8, 27.2, 68.5, 31.8, 43.2, 30.8,
+    -29.4, -1.1, -11.9, 9.8, -3.6, -4.1, 22.5, -7.0, 9.8, 0.9, 0.4, -8.9, 29.0, -8.9, 7.2, 11.1,
+    8.4, 13.5, -2.7, 22.9, -23.5, -1.5, -16.5, -15.1, -0.4, -2.5, -15.7, -2.3, 13.4, 2.1, -41.5, 13.0,
+    -4.8, -4.4, -3.5, -0.9, -7.8, 1.4, 5.8, -3.6, 2.6, -0.5, 7.4, 2.1, -1.2, -5.7, -3.1, -1.6,
+    0.0, -13.1, 0.5, 4.4, 0.8, -5.6, 1.9, 1.8, 0.7, -1.7, -5.6, 1.0, -1.3, -6.1, 1.7, -4.2,
+    -5.4, 6.6, -0.9, 0.2, -1.8, 5.7, 4.3, -2.2, 0.6, 5.9, 3.0, -7.2, -4.0, -6.5, -3.6, -2.3,
+    3.8, 0.2, 0.2, 2.0, 3.1, -6.5, 3.1, 0.7, -1.0, -3.8, -5.1, -2.0, 1.0, -0.8, 6.9, -4.1,
+])
+
 print("Taller listo.")
 '''
 
@@ -59,7 +70,7 @@ Es de lo más difícil que hace una mano. Hoy lo va a aprender la tuya, desde ce
 
 1. Le darás una manera de moverse que se **repite**: un baile.
 2. Le abrirás los ojos: corregirá cada paso según dónde esté el cubo.
-3. Empezará por dos segundos. Cuando le salga, un poco más. Y un poco más.
+3. Empezará por dos segundos. Cuando le salga, un poco más. Y cuando se atasque, la ayudarás a salir del atasco.
 4. Verás si es capaz de hacerlo con lo que ve **su** ojo, y qué pasa si se lo tapas.
 
 Hay cinco «✏ Tu turno». Calcula dos horas y media. Hay una celda que tarda unos @@MINUTOS@@ minutos: es cuando aprende.
@@ -142,18 +153,22 @@ Una vuelta entera le va a costar unos 9 segundos. Si le pides 12 segundos el pri
 
 ¿Y cómo se sabe que está preparada? Lo primero que se le ocurre a cualquiera es mirar si **aguanta** el cubo. Lo probamos así, y salió fatal: dio la vuelta 2 de cada 100 veces. Piensa por qué. La manera más fácil de no perder un cubo es **no moverlo**. Aguantaba muy bien, le pedíamos más tiempo, y llegó a los 12 segundos sin saber girar. Así que miramos otra cosa: a qué **velocidad** gira.
 '''), *turno('''
-`giro` son los grados que giran de media. Si van a más de 15 grados por segundo, los segundos crecen una cuarta parte, sin pasar de 12: `min(12, segundos * 1.25)`. Si no, se quedan igual. En una línea: `min(12, segundos * 1.25) if giro / segundos > 15 else segundos`.
+`giro` son los grados que giran de media. Si van a más de 10 grados por segundo, los segundos crecen una cuarta parte, sin pasar de 12: `min(12, segundos * 1.25)`. Si no, se quedan igual. En una línea: `min(12, segundos * 1.25) if giro / segundos > 10 else segundos`.
 ''', '''def cuanto_pedir(segundos, giro):
     return ...
 
 comprueba([limpio(respuesta_de(cuanto_pedir, s, a)) for s, a in [(2, 40), (2, 10), (11, 400)]] if hecho(cuanto_pedir, 2, 40) else Ellipsis, [2.5, 2.0, 12.0])
 listo_4 = listo_3 and hecho(cuanto_pedir, 2, 40)
 
-def aprender_a_girar(semilla, vueltas=51):
-    """La nube de siempre, con 112 números. En cada vuelta prueba 128 bailes, y se queda con los 16 mejores."""
-    azar, segundos, historia = np.random.default_rng(semilla), 2.0, []
-    centro = np.append(SUELTA, np.zeros(96))
-    ancho = np.concatenate([[20, 8, 20, 20] * 3 + [25] * 4, ([15, 8, 15, 15] * 3 + [15] * 4) * 2, [5] * 64]).astype(float)
+def aprender_a_girar(semilla, vueltas, centro=None, abre=None, segundos=2.0):
+    """La nube de siempre, con 112 números. En cada vuelta prueba 128 bailes, y se queda con los 16 mejores.
+    Sin `centro`, desde cero. Con `centro` y `abre`, sigue desde ese baile, con la nube otra vez abierta."""
+    azar, historia = np.random.default_rng(semilla), []
+    if centro is None:
+        centro = np.append(SUELTA, np.zeros(96))
+        ancho = np.concatenate([[20, 8, 20, 20] * 3 + [25] * 4, ([15, 8, 15, 15] * 3 + [15] * 4) * 2, [5] * 64]).astype(float)
+    else:
+        ancho = np.concatenate([np.full(48, abre), np.full(64, 0.4 * abre)])
     for vuelta in range(vueltas):
         pruebas = centro + ancho * azar.normal(size=(128, 112))
         giros, siguen = bailar([Baile(p) for p in pruebas], segundos, 1000 * semilla + vuelta)
@@ -164,24 +179,45 @@ def aprender_a_girar(semilla, vueltas=51):
         ancho = np.maximum(0.3 * ancho + 0.7 * mejores.std(axis=0), 1.5)
         historia.append((segundos, giro.mean(), aguanta.mean()))
         if vuelta % 5 == 4:
-            print(f"vuelta {vuelta + 1:>2}: {con_coma(segundos):>4} segundos. Giran {round(giro.mean()):>3} grados, y aguantan {round(100 * aguanta.mean()):>3} de cada 100")
+            print(f"   vuelta {vuelta + 1:>2}: {con_coma(segundos):>4} segundos. Giran {round(giro.mean()):>3} grados, y aguantan {round(100 * aguanta.mean()):>3} de cada 100")
         segundos = cuanto_pedir(segundos, giro.mean())
     return Baile(centro), np.array(historia)
 
-if listo_4:
-    empieza = time.time()
-    bailarina, historia = aprender_a_girar(1)
-    print(f"Ha tardado {round((time.time() - empieza) / 60)} minutos")
+def vueltas_enteras(baile, semilla=99):
+    """De cada 100 cubos nuevos, a cuántos les da la vuelta entera en 12 segundos."""
+    return round(100 * np.mean(bailar([baile] * 100, 12, semilla)[0][:, -1] >= 360))
+
+def ensenar(historia):
     fig, cuadros = plt.subplots(1, 3, figsize=(12, 2.8))
     for cuadro, columna, titulo, color in zip(cuadros, range(3), ["segundos que le pedimos", "grados por segundo", "de cada 100, aguantan"], [GRIS, VERDE, AZUL]):
         cuadro.plot(historia[:, 1] / historia[:, 0] if columna == 1 else historia[:, columna] * (100 if columna == 2 else 1), color=color, linewidth=2)
         cuadro.set_title(titulo, fontsize=10)
         cuadro.set_xlabel("vuelta")
-    plt.show()''', [
-    '''    return min(12, segundos * 1.25) if giro / segundos > 15 else segundos'''],
-    "`min(12, segundos * 1.25) if giro / segundos > 15 else segundos`.",
+    plt.show()
+
+if listo_4:
+    empieza = time.time()
+    print("Desde cero:")
+    novata, historia = aprender_a_girar(1, 30)
+    print(f"Ha tardado {con_coma((time.time() - empieza) / 60)} minutos. Da la vuelta entera a {vueltas_enteras(novata)} de cada 100 cubos")
+    ensenar(historia)''', [
+    '''    return min(12, segundos * 1.25) if giro / segundos > 10 else segundos'''],
+    "`min(12, segundos * 1.25) if giro / segundos > 10 else segundos`.",
     "@@APRENDE@@",
     titulo="Una cuarta parte más"), md('''
+### El hoyo
+
+@@HOYO@@
+'''), code('''if listo_4:
+    empieza = time.time()
+    print(f"El baile a medias da la vuelta entera a {vueltas_enteras(Baile(A_MEDIAS))} de cada 100")
+    bailarina, historia = aprender_a_girar(@@SEM@@, 20, A_MEDIAS, abre=8, segundos=12.0)
+    print(f"Tras abrir la nube una vez: {vueltas_enteras(bailarina)} de cada 100")
+    bailarina, mas_historia = aprender_a_girar(@@SEM@@ + 100, 20, bailarina.numeros, abre=6, segundos=12.0)
+    print(f"Tras abrirla otra vez: {vueltas_enteras(bailarina)} de cada 100. Ha tardado {round((time.time() - empieza) / 60)} minutos")
+    ensenar(np.concatenate([historia, mas_historia]))'''), md('''
+@@ABRIR@@
+
 Míralo. A la izquierda, desde fuera. A la derecha, lo que ve su ojo.
 '''), code('''if listo_4:
     pelicula = {"desde fuera": [], "su ojo": []}
@@ -316,9 +352,9 @@ Las líneas que pueden despistar:
 
 | Qué ves | Qué pasa y qué hacer |
 |---|---|
-| Se queda en 2 segundos | Repasa `cuanto_pedir`: tiene que crecer si giran a **más** de 15 grados por segundo |
+| Se queda en 2 segundos | Repasa `cuanto_pedir`: tiene que crecer si giran a **más** de 10 grados por segundo |
 | Aguanta, pero no gira | Repasa `nota`: ¿estás premiando `giro`? |
-| El hito se queda en 70 y pico | Aprender tiene su suerte. Entrena dos o tres con semillas distintas y elige la mejor con **otros** cubos: `bailar([bailarina] * 100, 12, 99)`. Elegirla con los cubos del hito sería hacer trampa (C5.8) |
+| El hito se queda en 70 y pico | Aprender tiene su suerte. Abre la nube una tercera vez: `aprender_a_girar(3, 20, bailarina.numeros, abre=6, segundos=12.0)`, y mira si mejora con **otros** cubos: `vueltas_enteras(bailarina)`. Elegir con los cubos del hito sería hacer trampa (C5.8) |
 
 ## 12. Palabras nuevas
 

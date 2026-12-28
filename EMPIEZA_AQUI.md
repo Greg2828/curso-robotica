@@ -199,7 +199,7 @@ Después de la etapa 6. La mano estrena **muñeca**: ya no espera a que las cosa
 
 ## La ruta de la etapa 8: tiene brazo
 
-Después de la etapa 7. La mano se atornilla a un brazo de fábrica, un UR5e. **Esta etapa está a medias:** por ahora están los dos primeros temas. La primera vez, la celda del taller descarga el brazo y tarda un poco más.
+Después de la etapa 7. La mano se atornilla a un brazo de fábrica, un UR5e. La primera vez, la celda del taller descarga el brazo y tarda un poco más.
 
 | | Cuaderno | Qué te llevas | Tiempo |
 |---|---|---|---|
@@ -211,6 +211,19 @@ Después de la etapa 7. La mano se atornilla a un brazo de fábrica, un UR5e. **
 | ☐ | **C8.3** A tientas | Por qué tantear al azar funciona tan bien, y cuándo se atasca | 2 h |
 | ☐ | **P8.4** Cuánto peso | Averigua lo que pesa su cuerpo y lleva tres kilos sin desviarse 5 milímetros | 2 h |
 | ☐ | **C8.4** Inercia y gravedad | Por qué quien se conoce puede permitirse ser blando | 2 h |
+| ☐ | **P8.5** El primer turno | Trabaja en cadena con un programa de reglas: veinte piezas seguidas, y alguien se las mueve | 2 h |
+| ☐ | **C8.5** Diez pasos buenos | Por qué diez cosas que casi siempre salen bien, juntas fallan 4 veces de cada 10 | 1 h 30 |
+| ☐ | **P8.6** Justo lo que falta | Una red corrige al programa de reglas, y solo aprende la diferencia | 2 h |
+| ☐ | **C8.6** Lo que queda | Por qué cuesta menos aprender lo que falta que aprenderlo todo | 1 h 30 |
+
+## La ruta de la etapa 9: usa mecanismos
+
+Después de la etapa 8. Ahora lo que coge la mano está sujeto a algo, y solo se mueve por su camino. **Esta etapa está a medias:** por ahora está el primer tema.
+
+| | Cuaderno | Qué te llevas | Tiempo |
+|---|---|---|---|
+| ☐ | **P9.1** Por dónde cede | Abre cajones que salen hacia donde menos te esperas, cediendo según lo que nota la muñeca | 2 h |
+| ☐ | **C9.1** Lo que deja hacer | Por qué ceder poco rompe el cajón, y ceder mucho hace temblar | 1 h 30 |
 
 ## Cinco consejos
 

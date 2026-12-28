@@ -73,6 +73,7 @@ python herramientas/ejecutar_cuaderno.py RUTA.ipynb   # ejecutar uno suelto en u
   - Por probar con respuestas malas: 6.3, 6.4, 6.5, 6.6, 6.7 y 6.8.
 - Etapa 7 **completa** (28-12-2026): P y C de los temas 7.1 a 7.8 (16 cuadernos). Los ocho hitos se superan. Pendiente de que gregori la recorra; sin probar en Colab. Piezas comunes en `etapa-7/comun7.py`.
   - Por hacer: probar los hitos con respuestas malas (lista en `malas67.txt`, en la carpeta de pruebas).
-- Etapa 8 **empezada** (28-12-2026): entregados los temas 8.1 a 8.4 (8 cuadernos). Sigue el 8.5. Por probar con respuestas malas. Piezas comunes en `etapa-8/comun8.py`.
+- Etapa 8 **completa** (28-12-2026): P y C de los temas 8.1 a 8.6 (12 cuadernos). Los seis hitos se superan. Pendiente de que gregori la recorra; sin probar en Colab. Por probar con respuestas malas. Piezas comunes en `etapa-8/comun8.py`.
+- Etapa 9 **empezada** (28-12-2026): entregado el tema 9.1 (2 cuadernos). Sigue el 9.2 (una puerta con manilla; las piezas ya están en `PUERTA`, dentro de `etapa-9/comun9.py`). Por probar con respuestas malas.
 - El brazo UR5e se descarga en `brazos/` (no va a GitHub, como `menagerie`). Herramientas de medida de las etapas 6 a 8 en `copias/banco_de_pruebas_etapas_6_a_8/`: `todo.py TEMA LETRA` ejecuta un cuaderno resuelto y lo enseña entero, y `malas.py` prueba respuestas malas. Llevan escrita la ruta de la carpeta temporal de su sesión.
 - Actualiza estas líneas al terminar cada tema.

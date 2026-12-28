@@ -1,6 +1,7 @@
 """Piezas comunes a todos los cuadernos: el taller, las celdas, los ejercicios con corrector y la comprobación.
 
 Lo usan los programas generar_*.py de cada tema. Si cambias aquí el taller, regenera todos los cuadernos."""
+import re
 import json
 import os
 import shutil
@@ -351,6 +352,11 @@ def terminar(cuadernos, argumentos):
             corto = nombre.split("_")[0]
             if modo == "--huecos":
                 mal += probar_sin_resolver(corto, celdas)
+                continue
+            pendientes = sorted({trozo for c in celdas for trozo in re.findall(r"@@\w+@@", c["source"] if isinstance(c["source"], str) else "".join(c["source"]))})
+            if pendientes:
+                print("Sin entregar:", nombre, "tiene textos por rellenar:", *pendientes)
+                mal += 1
                 continue
             fallos = probar(corto, celdas, hito)
             mal += fallos

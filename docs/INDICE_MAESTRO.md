@@ -28,8 +28,8 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 5. Mueve cosas | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-5` |
 | 6. Sujeta | 8 | A medias: falta P6.6 | En la Raspberry, carpeta `etapa-6` |
 | 7. Coge y deja | 8 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-7` |
-| 8. Tiene brazo | 6 | A medias: hechos 8.1 a 8.4 | En la Raspberry, carpeta `etapa-8` |
-| 9. Usa mecanismos | 5 | Sin empezar |  |
+| 8. Tiene brazo | 6 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-8` |
+| 9. Usa mecanismos | 5 | A medias: hecho 9.1 | En la Raspberry, carpeta `etapa-9` |
 | 10. Aprende mirando | 9 | Sin empezar |  |
 | 11. Desmonta y monta | 5 | Sin empezar |  |
 | 12. Tiene dos manos | 4 | Sin empezar |  |
@@ -309,8 +309,8 @@ Usamos el modelo del UR5e, un brazo de seis articulaciones de Universal Robots, 
 | 8.2 | Llevar la mano a cualquier postura sin sacudidas | Singularidades y cinemática inversa estable | Error menor de 2 mm y sin saltos en 100 recorridos, con motores y física; y a la primera elige un lado limpio 20 veces más que al azar, de cada 100 | 3.7, 8.1 |
 | 8.3 | Ir de un punto a otro esquivando obstáculos | Planificación de caminos por muestreo | 95 de 100 viajes entre cajas que no conocía: las mira, se las imagina y no toca ninguna; y de los difíciles, saca más de memoria que a tientas | 2.5, 7.1, 8.2 |
 | 8.4 | Mover el brazo con carga sin perder precisión | Dinámica: inercia y compensación de la gravedad | Nunca se desvía 5 mm, ni en marcha ni al llegar, en 30 viajes con 0, 1, 2 o 3 kilos que tiene que sopesar ella | 1.3, 3.7, 6.1, 7.3 |
-| 8.5 | Coger y colocar piezas en cadena, con reglas y sin red | Máquinas de estados, tiempo de ciclo y tasa de fallos | 20 piezas seguidas; se anotan tiempo y fallos | 7.2, 7.5, 7.6, 8.3, 8.4 |
-| 8.6 | Una red que aprende a corregir el programa de reglas | Política residual: aprender solo lo que falta | Supera a 8.5 en piezas mal colocadas | 5.7, 8.5 |
+| 8.5 | Coger y colocar piezas en cadena, con reglas y sin red | Máquinas de estados, tiempo de ciclo y tasa de fallos | 20 piezas seguidas sin un fallo, aunque a una de cada cuatro se la muevan mientras la coge; se anotan tiempo y fallos | 7.2, 7.5, 7.6, 8.3, 8.4 |
+| 8.6 | Una red que aprende a corregir el programa de reglas | Política residual: aprender solo lo que falta | Con la bandeja torcida, 90 de cada 100 y al menos 15 más que las reglas solas; y con la bandeja plana no estropea nada | 5.7, 8.5 |
 
 **Técnica profesional:** coger y colocar con planificación clásica, la referencia que toda red debe superar.
 
@@ -320,7 +320,7 @@ Cada mecanismo obliga a moverse por un camino concreto, y forzarlo lo rompe.
 
 | Tema | Práctica (P) | Ciencia (C) | Hito | Se apoya en |
 |---|---|---|---|---|
-| 9.1 | Abrir y cerrar un cajón | Restricciones: qué movimientos permite un mecanismo | 9 de cada 10, sin pasar de la fuerza límite | 4.5, 8.4, 8.5 |
+| 9.1 | Abrir y cerrar un cajón | Restricciones: qué movimientos permite un mecanismo | 9 de cada 10 cajones que salen hacia un lado que no se ve: abrir, cerrar y repetir de memoria, sin pasar de 30 newtons | 4.5, 8.4, 8.5 |
 | 9.2 | Accionar una palanca y abrir una puerta con manilla | Brazo de palanca, trabajo y energía | 9 de cada 10 con posiciones nuevas | 6.1, 7.3, 8.6, 9.1 |
 | 9.3 | Desenroscar y enroscar la tapa de un tarro | La hélice; soltar y volver a agarrar | Quita la tapa y la vuelve a poner, 8 de cada 10 veces | 4.4, 5.6, 7.2, 9.1 |
 | 9.4 | Una sola red para todos los mecanismos | Aprender con metas y varias tareas; por qué se olvida lo anterior | Iguala a las redes separadas, con 5 puntos de margen | 5.7, 5.8, 9.1, 9.3 |
@@ -594,3 +594,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 27-12-2026 | Etapas 6 y 7 a medias. Hechos todos los temas menos P6.5, P6.6, P6.7 y P7.7. Precisados los hitos de 6.2 y 6.4 | En 6.4, saber el peso apenas ayuda a elegir cuánto apretar; donde la memoria sí se nota es al buscar cajas vacías. Los hitos de la etapa 7 están sin repasar en este índice, y falta probarlos con respuestas malas |
 | 28-12-2026 | Hechos P6.5, P6.7, P7.7 y los temas 8.1 y 8.2; completa la etapa 7. Precisados los hitos de 6.5, 6.7, 8.1, 8.2 y toda la etapa 7. P6.5 y P6.7 se hacen en el procesador, sin tarjeta gráfica | En 6.5, mil manos no aprenden más que 64 si el examen es fácil, porque empatan. En 6.7, afinar 113 números a la vez empeoraba, y tres mandos bastan. En 7.7, la maestra pedía más precisión de la que la alumna puede ver |
 | 28-12-2026 | Hechos los temas 8.3 y 8.4. Precisados sus hitos: en 8.3, la mano ve las cajas con su ojo y se acuerda de los caminos; en 8.4 averigua lo que pesa su cuerpo y lo que lleva | En 8.3, los viajes que no salían nunca no eran por las cajas: la mano tenía que atravesar su propio antebrazo. En 8.4, quieta se cae 3 cm, pero en marcha va casi 40 cm tarde: hacía falta mirar el camino entero, no solo la llegada |
+| 28-12-2026 | Hechos los temas 8.5, 8.6 y 9.1; completa la etapa 8. Precisados sus hitos. En 9.1, el cajón sale hacia un lado que no se ve desde fuera, para que haya que notarlo con la muñeca | En 8.5, un fallo de cada mil piezas tenía un motivo: los dedos rozaban la zona al volver. En 8.6, imitar los mejores intentos propios es más fiable que buscar los pesos con la nube. En 9.1, si el cajón saliera siempre recto no haría falta sentir nada |

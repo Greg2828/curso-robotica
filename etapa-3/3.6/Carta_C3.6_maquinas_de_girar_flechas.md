@@ -8,9 +8,9 @@
 
 Querido nieto:
 
-De pequeño, tu padre tuvo una temporada en que quería vestirse solo. Una mañana apareció en la cocina con los zapatos puestos y, **encima**, los calcetines. Muy digno. Había hecho las dos cosas que le habíamos dicho. Las dos. No faltaba ninguna.
+De pequeña, tu madre tuvo una temporada en que quería vestirse sola. Una mañana apareció en la cocina con los zapatos puestos y, **encima**, los calcetines. Muy digna. Había hecho las dos cosas que le habíamos dicho. Las dos. No faltaba ninguna.
 
-Tu abuela se rio hasta que se le saltaron las lágrimas, y luego le dijo algo que yo he repetido mucho: «Está todo, hijo. Está en otro orden».
+Tu abuela se rio hasta que se le saltaron las lágrimas, y luego le dijo algo que yo he repetido mucho: «Está todo, hija. Está en otro orden».
 
 Para quitárselos, por cierto, primero los calcetines y luego los zapatos. **Lo último que te pones es lo primero que te quitas.**
 
@@ -403,7 +403,7 @@ De consulta. Los bloques anteriores son los de P3.6. Lo nuevo está en el bloque
 
 Hora y tres cuartos, y cinco «Tu turno». El final del apartado 4 es el sitio para partirlo.
 
-La imagen para llevarte: un niño muy serio en la puerta de la cocina, con los zapatos puestos y los calcetines encima. Está todo. Está en otro orden.
+La imagen para llevarte: una niña muy seria en la puerta de la cocina, con los zapatos puestos y los calcetines encima. Está todo. Está en otro orden.
 
 Despacio y sin miedo.
 

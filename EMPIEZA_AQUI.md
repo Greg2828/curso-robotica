@@ -218,12 +218,14 @@ Después de la etapa 7. La mano se atornilla a un brazo de fábrica, un UR5e. La
 
 ## La ruta de la etapa 9: usa mecanismos
 
-Después de la etapa 8. Ahora lo que coge la mano está sujeto a algo, y solo se mueve por su camino. **Esta etapa está a medias:** por ahora está el primer tema.
+Después de la etapa 8. Ahora lo que coge la mano está sujeto a algo, y solo se mueve por su camino. **Esta etapa está a medias:** por ahora están los dos primeros temas.
 
 | | Cuaderno | Qué te llevas | Tiempo |
 |---|---|---|---|
 | ☐ | **P9.1** Por dónde cede | Abre cajones que salen hacia donde menos te esperas, cediendo según lo que nota la muñeca | 2 h |
 | ☐ | **C9.1** Lo que deja hacer | Por qué ceder poco rompe el cajón, y ceder mucho hace temblar | 1 h 30 |
+| ☐ | **P9.2** La bisagra que no se ve | Gira manillas, abre puertas siguiendo el arco, y deduce dónde está la bisagra sin verla | 2 h |
+| ☐ | **C9.2** La palanca no regala nada | Por qué una llave larga cuesta menos, y qué pagas a cambio | 1 h 30 |
 
 ## Cinco consejos
 

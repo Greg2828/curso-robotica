@@ -130,6 +130,20 @@ def poner_puerta(x, y, mira=0.0, ancho=280.0, bisagra=1, manilla=1):
         datos.joint(cosa).qpos[0], datos.joint(cosa).qvel[0] = 0, 0
     mujoco.mj_forward(modelo, datos)
 
+DESDE_FUERA = [[0.05, -1.05, 0.95], [0.6, -0.1, 0.1]]         # dónde está la cámara de fuera, y a dónde mira (metros)
+
+def foto(desde="fuera"):
+    """Una foto desde fuera, del lado del robot para que la puerta no tape la mano, o desde el ojo de la mano."""
+    if desde == "fuera":
+        camara, (sitio, mira) = modelo.camera("fuera").id, np.array(DESDE_FUERA)
+        atras = (sitio - mira) / np.linalg.norm(sitio - mira)
+        derecha = np.cross([0, 0, 1], atras) / np.linalg.norm(np.cross([0, 0, 1], atras))
+        modelo.cam_pos[camara] = sitio
+        mujoco.mju_mat2Quat(modelo.cam_quat[camara], np.stack([derecha, np.cross(atras, derecha), atras], axis=1).flatten())
+    mujoco.mj_forward(modelo, datos)
+    fotografo.update_scene(datos, desde)
+    return fotografo.render().copy()
+
 def como_esta_la_puerta():
     """Cuántos grados está abierta la puerta, y cuántos está girada la manilla, de verdad. Es para corregir."""
     return np.degrees(datos.joint("puerta").qpos[0]), np.degrees(datos.joint("manilla").qpos[0])

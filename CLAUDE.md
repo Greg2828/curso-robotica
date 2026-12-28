@@ -39,6 +39,8 @@ Eres el ayudante de gregori en su Raspberry Pi: montas el taller, ejecutas simul
 
 La Raspberry no tiene GPU de NVIDIA: aquí no instales CUDA, MuJoCo Warp ni JAX. Todo cuaderno debe seguir funcionando en Colab sin cambios.
 
+**Entrenamientos con GPU** (gregori, 28-12-2026): si algo la necesita, dilo. Se prepara un cuaderno con todos los datos en `herramientas/colab/`, él lo ejecuta en Colab y devuelve el resultado. No hace falta que lo suba a mano: se abre desde GitHub con `https://colab.research.google.com/github/Greg2828/curso-robotica/blob/main/` y la ruta del cuaderno. El primero es `prueba_de_colab.ipynb`, que mide qué puede hacer Colab; al final imprime un recuadro para pegar aquí. Pendiente de que lo ejecute.
+
 ## Órdenes habituales
 
 Desde la carpeta del curso, con el entorno activado (`source .venv/bin/activate`):

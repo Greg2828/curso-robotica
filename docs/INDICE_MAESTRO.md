@@ -29,7 +29,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 6. Sujeta | 8 | Completa | En la Raspberry, carpeta `etapa-6` |
 | 7. Coge y deja | 8 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-7` |
 | 8. Tiene brazo | 6 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-8` |
-| 9. Usa mecanismos | 5 | A medias: hechos 9.1 a 9.4 | En la Raspberry, carpeta `etapa-9` |
+| 9. Usa mecanismos | 5 | Completa | En la Raspberry, carpeta `etapa-9` |
 | 10. Aprende mirando | 9 | Sin empezar |  |
 | 11. Desmonta y monta | 5 | Sin empezar |  |
 | 12. Tiene dos manos | 4 | Sin empezar |  |
@@ -324,7 +324,7 @@ Cada mecanismo obliga a moverse por un camino concreto, y forzarlo lo rompe.
 | 9.2 | Accionar una palanca y abrir una puerta con manilla | Brazo de palanca, trabajo y energía | 9 de cada 10 puertas en posiciones nuevas: 50 grados sin pasar de 30 newtons, acertando de qué lado está la bisagra, y de memoria la manilla a la primera | 6.1, 7.3, 8.6, 9.1 |
 | 9.3 | Desenroscar y enroscar la tapa de un tarro | La hélice; soltar y volver a agarrar | 8 de cada 10 tarros nuevos: quita la tapa, la deja de pie, la vuelve a poner y la aprieta, sin pasar de 50 newtons, y acierta cuántas vueltas tiene la rosca | 4.4, 5.6, 7.2, 9.1 |
 | 9.4 | Una sola red para todos los mecanismos | Aprender con metas y varias tareas; por qué se olvida lo anterior | Una sola red iguala a las cuatro separadas, con 5 puntos de margen en cada mecanismo, para abrir y para cerrar; repasando no olvida; y con la mano abre 16 de 20 | 5.7, 5.8, 9.1, 9.3 |
-| 9.5 | Aprender un mecanismo nuevo a partir de los que ya domina | Transferencia: qué parte de lo aprendido sirve y cuál estorba | Lo aprende con la mitad de intentos que empezando de cero | 4.6, 5.8, 9.4 |
+| 9.5 | Aprender un mecanismo nuevo a partir de los que ya domina | Transferencia: qué parte de lo aprendido sirve y cuál estorba | Aprende a abrir una compuerta de máquina con la mitad de intentos que empezando de cero; con la mano, sin golpes de más de 50 newtons; abre 8 de 10 nuevas, y no olvida lo anterior | 4.6, 5.8, 9.4 |
 
 **Técnica profesional:** redes que reciben la meta como dato, y pruebas para que lo nuevo no estropee lo anterior.
 
@@ -599,3 +599,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 28-12-2026 | Hecho el tema 9.3, y precisado su hito: también dejarla de pie, apretarla, no pasar de 50 newtons y decir cuántas vueltas tiene la rosca | La mano no nota si la tapa gira o si le resbalan los dedos: lo cuenta con el ojo, por dos pegatinas. Y aprende algo de su propio cuerpo: cuánto se le corre lo que coge |
 | 28-12-2026 | Hecho el tema 9.4, y precisado su hito: también cerrar, repasar sin olvidar y abrir con la mano | La red practica en un mundo imaginado muy sencillo, y el maestro es el propio mecanismo. Después funciona en la mano simulada, que no había visto |
 | 28-12-2026 | Entregado P6.6, el que faltaba de la etapa 6 | Se quedaba atascado porque la nube de pruebas se cerraba demasiado pronto. Volver a abrirla dos veces lo arregla |
+| 28-12-2026 | Hecho el tema 9.5 y completa la etapa 9. Precisado su hito: también con la mano, sin golpes y sin olvidar | Lo que más se gana no son intentos. Practicando con la mano, la que empieza de cero da golpes de miles de newtons, y la que ya sabe, ninguno |

@@ -218,7 +218,7 @@ Después de la etapa 7. La mano se atornilla a un brazo de fábrica, un UR5e. La
 
 ## La ruta de la etapa 9: usa mecanismos
 
-Después de la etapa 8. Ahora lo que coge la mano está sujeto a algo, y solo se mueve por su camino. **Esta etapa está a medias:** por ahora están los dos primeros temas.
+Después de la etapa 8. Ahora lo que coge la mano está sujeto a algo, y solo se mueve por su camino. Y al final, una sola red los maneja todos, y se atreve con uno que no ha visto nunca.
 
 | | Cuaderno | Qué te llevas | Tiempo |
 |---|---|---|---|
@@ -230,6 +230,8 @@ Después de la etapa 8. Ahora lo que coge la mano está sujeto a algo, y solo se
 | ☐ | **C9.3** La rampa enrollada | Por qué un tornillo levanta un coche, por qué no se afloja solo y cómo se miden centésimas | 1 h 30 |
 | ☐ | **P9.4** Una sola cabeza para todo | Una red para el cajón, la puerta, la manilla y la tapa; por qué se olvida, y cómo repasa | 2 h |
 | ☐ | **C9.4** Por qué se olvida | Una red de dos números que cabe en un papel, y cuántas lecciones le caben | 1 h 15 |
+| ☐ | **P9.5** Esto me suena | Abre una máquina que no ha visto nunca, y aprende sin romper nada | 2 h |
+| ☐ | **C9.5** Salir desde más cerca | Cuándo lo que ya sabes te ayuda, cuándo te estorba y qué conviene congelar | 1 h 15 |
 
 ## Cinco consejos
 

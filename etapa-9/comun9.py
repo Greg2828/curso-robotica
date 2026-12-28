@@ -523,3 +523,217 @@ def cuanto_va(donde):
         return abierto()
     return donde[4] if MONTADO == 3 else como_esta_la_puerta()[0] * np.pi / 180 * modelo.geom("puerta").size[1] * 1000 if MONTADO == 1 else como_esta_la_puerta()[1]
 '''
+
+# ------------------------------------------------------------------ La red de 9.4 ya hecha, para 9.5 en adelante. Detrás de MECANISMOS
+CABEZA = '''
+# --- La cabeza de P9.4: una sola red para todos los mecanismos, y todo lo que hace falta para que practique, estudie y repase ---
+try:
+    import torch
+except ModuleNotFoundError:
+    !{sys.executable} -m pip install -q --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
+    import torch
+from torch import nn
+torch.set_num_threads(1)
+
+def fuerza_que_nota(dureza, orden, esta):
+    return dureza * (orden - esta)
+
+def hacia_abrir(movimiento, se_aleja):
+    return np.where(se_aleja, movimiento, -movimiento)
+
+def ficha_de(cual):
+    return np.eye(4)[cual]
+
+def cuanto_avanza(fuerza):
+    return 5 * min(1, 12 / fuerza)
+
+def red_nueva(semilla):
+    torch.manual_seed(semilla)
+    return nn.Sequential(nn.Linear(14, 64), nn.Tanh(), nn.Linear(64, 64), nn.Tanh(), nn.Linear(64, 5))
+
+def lo_que_sabe(cuales, fuerza, ultimo, pide, lado):
+    """Lo que entra en la red, 14 números: qué mecanismo cree que es (4), qué fuerza nota (3), hacia dónde se movió la última vez (5), qué se le pide, y de qué lado va la manilla."""
+    return np.column_stack([ficha_de(cuales), fuerza / 10, ultimo, pide, np.where(cuales == 2, lado, 0)])
+
+def preguntar(red, sabe):
+    with torch.no_grad():
+        flecha = red(torch.tensor(sabe, dtype=torch.float32)).numpy()
+    return flecha / (np.linalg.norm(flecha, axis=1, keepdims=True) + 1e-9)
+
+def en_los_dos_sentidos(sabia, abrir):
+    """Cada situación, dos lecciones: si le piden abrir, hacia aquí; si le piden cerrar, al revés."""
+    pide = sabia[:, 12:13]
+    return np.concatenate([sabia, sabia * np.where(np.arange(14) == 12, -1, 1)]), np.concatenate([abrir * pide, -abrir * pide])
+
+def practicar(red, cuales, azar, tantea=0.0, pide=None, mundo=Imaginados, pasos=45):
+    """Muchos intentos imaginados a la vez. `cuales`: lo que la red cree que son. Devuelve lo que sabía, las lecciones que le dieron, y cuáles han salido bien."""
+    n = len(cuales)
+    pide = azar.choice([1.0, -1.0], n) if pide is None else np.full(n, float(pide))
+    varios, fuerza, ultimo = mundo(cuales, azar), np.zeros((n, 3)), np.zeros((n, 5))
+    hasta = HASTA[varios.cuales]
+    varios.va = np.where(pide > 0, 0, hasta)
+    esta, sabia, lecciones = varios.camino(varios.va), [], []
+    for paso in range(pasos):
+        sabia.append(lo_que_sabe(cuales, fuerza, ultimo, pide, varios.lado))
+        flecha = preguntar(red, sabia[-1])
+        flecha = flecha + tantea * azar.normal(size=(n, 5)) * (azar.random((n, 1)) < 0.5)
+        flecha = np.where(azar.random((n, 1)) < 0.4 * tantea, -flecha, flecha)
+        fuerza = varios.mover(esta + 12 * flecha / np.linalg.norm(flecha, axis=1, keepdims=True))
+        antes, esta = esta, varios.camino(varios.va)
+        largo = np.linalg.norm(esta - antes, axis=1, keepdims=True)
+        ultimo = np.where(largo > 0.8, (esta - antes) / (largo + 1e-9), 0)
+        lecciones.append(hacia_abrir(ultimo, np.linalg.norm(esta, axis=1, keepdims=True) > np.linalg.norm(antes, axis=1, keepdims=True)))
+    for paso in range(pasos - 2, -1, -1):                    # si en ese paso no se movió, la lección es la del siguiente que sí
+        lecciones[paso] = np.where(np.any(lecciones[paso] != 0, axis=1, keepdims=True), lecciones[paso], lecciones[paso + 1])
+    sabia, lecciones = np.concatenate(sabia), np.concatenate(lecciones)
+    vale = np.any(lecciones != 0, axis=1)
+    bien = np.where(pide > 0, varios.va >= hasta, varios.va <= 0.04 * hasta) & (varios.mayor < 30)
+    return *en_los_dos_sentidos(sabia[vale], lecciones[vale]), bien
+
+def estudiar(red, motor, nuevas, azar, viejas=None, veces=60):
+    """La red aprende a contestar lo que dicen las lecciones. Con `viejas`, mitad y mitad."""
+    for vez in range(veces):
+        juntas = []
+        for sabia, lecciones in [nuevas] + ([viejas] if viejas is not None else []):
+            unas = azar.integers(len(sabia), size=256)
+            juntas.append((sabia[unas], lecciones[unas]))
+        sabia, lecciones = map(np.concatenate, zip(*juntas))
+        falla = ((red(torch.tensor(sabia, dtype=torch.float32)) - torch.tensor(lecciones, dtype=torch.float32)) ** 2).sum(dim=1).mean()
+        motor.zero_grad()
+        falla.backward()
+        motor.step()
+
+def nota(red, cual, pide=1, mundo=Imaginados, cuantos=200, semilla=900):
+    """De cada 100, cuántos abre (o cierra). Siempre los mismos, y ninguno de los que practica."""
+    return round(100 * practicar(red, np.full(cuantos, cual), np.random.default_rng(semilla + cual), pide=pide, mundo=mundo)[2].mean())
+
+def la_de_antes():
+    """Repite P9.4: una red que domina los cuatro mecanismos, y su libreta, con mil lecciones de cada uno."""
+    azar, red, junta = np.random.default_rng(1), red_nueva(9), []
+    motor = torch.optim.Adam(red.parameters(), 2e-3)
+    for vuelta in range(8):
+        junta = (junta + [practicar(red, azar.choice(4, 1600), azar, 0.6 * (1 - vuelta / 8) + 0.1)[:2]])[-6:]
+        estudiar(red, motor, tuple(map(np.concatenate, zip(*junta))), azar, veces=120)
+    libreta = []
+    for cual in range(4):
+        sabia, lecciones, _ = practicar(red, np.full(100, cual), azar, 0.2)
+        guarda = azar.integers(len(sabia), size=1000)
+        libreta.append((sabia[guarda], lecciones[guarda]))
+    return red, tuple(map(np.concatenate, zip(*libreta)))
+'''
+
+# ------------------------------------------------------------------ Un mecanismo que no ha visto nunca (desde 9.5). Detrás de CABEZA
+COMPUERTA = '''
+# --- La compuerta de una máquina. Cuelga de dos brazos iguales, así que se abre en arco: sale y sube, siempre de pie ---
+ALTO_COMPUERTA, ENTERA, EMPIEZA = 150.0, 180.0, (-10, 45)    # milímetros, milímetros, y grados: 0 es salir de frente
+
+class Compuertas(Imaginados):
+    """Muchas compuertas de mentira a la vez."""
+    def __init__(self, cuales, azar):
+        super().__init__(np.zeros(len(cuales), int), azar)   # para que se abran 180 milímetros, como un cajón
+        n = len(cuales)
+        self.empieza, self.roce, self.sale = azar.uniform(*EMPIEZA, n), azar.uniform(3, 6, n), np.radians(azar.uniform(-60, 60, n))
+        self.dureza[:, :3] = azar.uniform(1.2, 2.5, (n, 1))  # con un brazo más blando que esto no da tiempo a abrirla, ni tirando perfecto
+
+    def camino(self, va):
+        ahora, nada = np.radians(self.empieza) + va / self.radio, np.zeros(len(va))
+        sale, sube = arco(self.radio, np.radians(self.empieza), ahora)                                            # el que escribes tú
+        return np.column_stack([sale * np.cos(self.sale), sale * np.sin(self.sale), sube, nada, nada])
+
+def con_compuerta(plano):
+    con_piezas(plano)
+    caja, barra, bisagra = mujoco.mjtGeom.mjGEOM_BOX, mujoco.mjtGeom.mjGEOM_CYLINDER, mujoco.mjtJoint.mjJNT_HINGE
+    maquina = plano.worldbody.add_body(name="máquina", pos=[3, 0, 0])
+    maquina.add_geom(type=caja, pos=[0.24, 0, 0.14], size=[0.145, 0.15, 0.14], rgba=[0.35, 0.42, 0.5, 1])
+    for n, lado in enumerate([0.165, -0.165]):
+        poste = plano.worldbody.add_body(name=f"poste {n}", pos=[3, lado, 0])
+        poste.add_geom(name=f"poste {n}", type=barra, size=[0.008, 0.2, 0], contype=0, conaffinity=0, rgba=[0.35, 0.42, 0.5, 1])
+        brazo = plano.worldbody.add_body(name=f"brazo {n}", pos=[3, lado, 0.5])
+        brazo.add_joint(name=f"brazo {n}", type=bisagra, axis=[0, 1, 0], range=[-0.02, 0.9], limited=1, frictionloss=0.01, damping=0.3)
+        brazo.add_geom(name=f"brazo {n}", type=barra, size=[0.007, 0.1, 0], mass=0.1, contype=0, conaffinity=0, rgba=[0.95, 0.6, 0.1, 1])
+        brazo.gravcomp = 1
+        if n == 0:
+            compuerta = brazo.add_body(name="compuerta", pos=[0, 0, -0.3], gravcomp=1)                             # lleva un muelle de gas que aguanta su peso
+            compuerta.add_joint(name="compuerta", type=bisagra, axis=[0, 1, 0], damping=0.01)
+            compuerta.add_geom(type=caja, pos=[0, -lado, -0.1], size=[0.005, 0.16, 0.12], mass=1.5, rgba=[0.75, 0.85, 0.9, 0.55])
+            compuerta.add_geom(name="tirador", type=barra, pos=[-0.085, -lado, -0.1], size=[GORDO_TIRADOR / 2000, 0.095, 0], mass=0.2, priority=1, condim=4,
+                               friction=[0.8, 0.005, 0.0001], solref=[0.01, 1], solimp=[0.9, 0.95, 0.001, 0.5, 2], rgba=[0.8, 0.8, 0.85, 1])
+            for alto in [-0.193, -0.007]:
+                compuerta.add_geom(type=caja, pos=[-0.045, -lado, alto], size=[0.045, 0.012, 0.006], mass=0.05, rgba=[0.8, 0.8, 0.85, 1])
+            for alto in [-0.182, -0.032]:                    # dos topes, como los de una bobina: sin ellos, al subir, la mano resbala por la barra y se sale
+                compuerta.add_geom(type=barra, pos=[-0.085, -lado, alto], size=[0.03, 0.003, 0], mass=0.02, rgba=[0.95, 0.6, 0.1, 1])
+    plano.add_equality(type=mujoco.mjtEq.mjEQ_JOINT, objtype=mujoco.mjtObj.mjOBJ_JOINT, name1="compuerta", name2="brazo 0", data=[0, -1, *[0] * 10], solref=[0.005, 1])
+    plano.add_equality(type=mujoco.mjtEq.mjEQ_JOINT, objtype=mujoco.mjtObj.mjOBJ_JOINT, name1="brazo 1", name2="brazo 0", data=[0, 1, *[0] * 10], solref=[0.005, 1])
+    con_muneca(plano)
+
+def poner_compuerta(x, y, mira=0.0, sale=0.0, radio=290.0, empieza=0.0):
+    """Pone la máquina en (x, y), cerrada. `radio`: lo que miden los brazos. `empieza`: 0, sale de frente; cuanto más, más sube desde el principio."""
+    global COMPUERTA
+    poner_pieza(None, 0, 0)
+    gira, q = np.array([[np.cos(np.radians(mira)), -np.sin(np.radians(mira)), 0], [np.sin(np.radians(mira)), np.cos(np.radians(mira)), 0], [0, 0, 1]]), np.zeros(4)
+    mujoco.mju_axisAngle2Quat(q, np.array([0, 0, 1.0]), np.radians(mira))
+    fuera, e, largo = np.array([-np.cos(np.radians(sale)), -np.sin(np.radians(sale)), 0]), np.radians(empieza), radio / 1000
+    cuelga = largo * (np.sin(e) * fuera - np.cos(e) * np.array([0, 0, 1]))                                         # de su bisagra a la compuerta, cerrada
+    maquina = modelo.body("máquina").id
+    modelo.body_pos[maquina], modelo.body_quat[maquina] = [x / 1000, y / 1000, 0], q
+    for n, lado in enumerate([0.165, -0.165]):
+        gozne = np.array([x / 1000, y / 1000, 0]) + gira @ (np.array([0, lado, ALTO_COMPUERTA / 1000 + 0.1]) - cuelga)
+        modelo.body_pos[modelo.body(f"brazo {n}").id], modelo.body_quat[modelo.body(f"brazo {n}").id] = gozne, q
+        modelo.jnt_axis[modelo.joint(f"brazo {n}").id] = [fuera[1], -fuera[0], 0]
+        modelo.body_pos[modelo.body(f"poste {n}").id], modelo.body_quat[modelo.body(f"poste {n}").id] = [*gozne[:2], gozne[2] / 2], q
+        modelo.geom(f"poste {n}").size[1] = gozne[2] / 2
+        vara, tumba = modelo.geom(f"brazo {n}"), np.zeros(4)
+        mujoco.mju_quatZ2Vec(tumba, cuelga / largo)
+        vara.pos, vara.quat, vara.size[1] = cuelga / 2, tumba, largo / 2
+        modelo.geom_sameframe[vara.id] = 0                                                                         # si no, MuJoCo la dibuja en el centro de la bisagra
+        modelo.geom_rbound[vara.id], modelo.geom_rbound[modelo.geom(f"poste {n}").id] = largo, gozne[2]
+    modelo.body_pos[modelo.body("compuerta").id] = cuelga
+    modelo.jnt_axis[modelo.joint("compuerta").id] = [fuera[1], -fuera[0], 0]
+    modelo.dof_frictionloss[modelo.joint("brazo 0").dofadr[0]] = 5 * largo                                          # 5 newtons, medidos en el tirador
+    for nombre in ["brazo 0", "brazo 1", "compuerta"]:
+        datos.joint(nombre).qpos[0], datos.joint(nombre).qvel[0] = 0, 0
+    COMPUERTA = radio
+    mujoco.mj_forward(modelo, datos)
+
+def cuanto_abre():
+    """Cuánto se ha movido la compuerta de verdad, en milímetros, a lo largo de su arco. Es para corregir."""
+    return COMPUERTA * datos.joint("brazo 0").qpos[0]
+
+def montar_compuerta():
+    """Monta el puesto con la máquina."""
+    global MIRADOR, MONTADO, DESDE_CERCA
+    pantalla, nada = os.dup(2), os.open(os.devnull, os.O_WRONLY)                # MuJoCo avisa, en inglés, de cosas que no importan
+    os.dup2(nada, 2)
+    try:
+        montar_puesto(con_compuerta)
+    finally:
+        os.dup2(pantalla, 2)
+        os.close(pantalla)
+        os.close(nada)
+    poner_compuerta(3000, 0)
+    MIRADOR, MONTADO = posturas_para([330, -250, 200, -20])[0], 4
+    DESDE_CERCA = [[1.2, -1.0, 0.85], [0.66, -0.1, 0.2]]
+
+def una_compuerta(azar):
+    """Una compuerta cualquiera."""
+    x, y = azar.uniform([740, -250], [840, 0])
+    return x, y, np.degrees(np.arctan2(y, x - 150)) + azar.uniform(-10, 10), azar.uniform(-60, 60), azar.uniform(240, 340), azar.uniform(*EMPIEZA)
+
+def agarrar_compuerta(cual, azar, vistas=None):
+    """La cierra, va al tirador y lo agarra. Deja apuntado desde dónde se cuenta (BASE) y el cero de la muñeca (CERO)."""
+    global BASE, CERO
+    poner_compuerta(*cual)
+    x, y, mira = cual[:3]
+    barra = np.array([x, y]) - 85 * np.array([np.cos(np.radians(mira)), np.sin(np.radians(mira))])
+    empezar_en(MIRADOR)
+    lejos, cerca = posturas_por([lugar_de_coger(*barra, GORDO_TIRADOR, falta, ALTO_COMPUERTA, mira) for falta in (120, 0)])
+    ir(lejos, ABIERTA, 1.2, vistas)
+    ir(segundos=0.2)
+    CERO = np.mean([lo_que_siente(azar) for vez in range(20)], axis=0)
+    ir(cerca, segundos=0.8, vistas=vistas)
+    ir(dedos=postura_para(GORDO_TIRADOR)[:16], segundos=0.5, vistas=vistas)
+    ir(segundos=0.2)
+    (x, y, alto), hacia = la_mano()[0], la_mirada_real()
+    corre = lugar_de_coger(0, 0, GORDO_TIRADOR, 0, 0, hacia)
+    BASE = x - corre[0], y - corre[1], alto, hacia, GORDO_TIRADOR
+'''

@@ -142,7 +142,7 @@ prueba = np.array([1.0, 0.0]), np.array([0.0, 1.0])
 comprueba(numeros(respuesta_de(torcer_la_flecha, *prueba)) if hecho(torcer_la_flecha, *prueba) else Ellipsis, [0.919, 0.394])
 listo_4 = listo_3 and hecho(torcer_la_flecha, *prueba)
 
-def abrir_puerta(puerta, azar, lado=1, paso=3, hasta=50, sigue=True, vistas=None):
+def abrir_puerta(puerta, azar, lado=1, paso=5, hasta=60, sigue=True, vistas=None):
     """Lo hace todo: agarrar, girar la manilla, entreabrir, devolver la manilla a su sitio y seguir el arco. Devuelve una libreta con lo que ha pasado."""
     poner_puerta(*puerta)
     cero = agarrar_manilla(puerta, azar, vistas=vistas)
@@ -156,14 +156,13 @@ def abrir_puerta(puerta, azar, lado=1, paso=3, hasta=50, sigue=True, vistas=None
     sitio = sitio + 40 * tira                                # el pestillo ya está fuera: la manilla, a su sitio
     mayor = max(mayor, girar_manilla(puerta, cero, azar, 30 * lado, 0, sitio, radio, vistas=vistas)[1].max())
     camino = [la_mano()[0][:2].copy()]
-    for n in range(round(480 / paso)):                                     # y ahora, el arco
+    for n in range(round(700 / paso)):                       # y ahora, el arco
         fuerza = (lo_que_siente(azar) - cero)[:2]
         mayor = max(mayor, np.linalg.norm(fuerza))
         if sigue and len(camino) > 5 and np.linalg.norm(camino[-1] - camino[-5]) > 1.2 * paso:
             tira = torcer_la_flecha(tira, (camino[-1] - camino[-5]) / np.linalg.norm(camino[-1] - camino[-5]))
-        de_lado = np.array([-tira[1], tira[0]])
-        avanza = paso if np.linalg.norm(fuerza) < 15 else 0.3 * paso                                       # si pesa, más despacio
-        sitio = sitio + avanza * tira - 0.4 * (fuerza @ de_lado) * de_lado                                # ceder, como en P9.1
+        avanza = paso * min(1, 12 / max(1, np.linalg.norm(fuerza)))                                       # si pesa, más despacio
+        sitio = la_mano()[0][:2] + avanza * tira             # se cuenta desde donde está la mano DE VERDAD: así la puerta manda
         if np.linalg.norm(fuerza) > 60 or not pasito(*sitio, EJE_MANILLA + radio, puerta[2], 0.0, vistas):
             break
         camino.append(la_mano()[0][:2].copy())
@@ -175,23 +174,23 @@ if listo_4:
     vistas = []
     for sigue, nombre in [(False, "con la flecha fija"), (True, "torciendo la flecha")]:
         azar = np.random.default_rng(31)
-        salen = [abrir_puerta(una_puerta(azar), azar, sigue=sigue) for vez in range(8)]
-        bien = sum(sale["abierta"] > 49 and sale["mayor"] < LIMITE for sale in salen)
-        print(f"{nombre:<20} abre bien {bien} de 8 puertas. Fuerzas:", *[round(sale["mayor"]) for sale in salen])
+        salen = [abrir_puerta(una_puerta(azar), azar, sigue=sigue) for vez in range(12)]
+        bien = sum(sale["abierta"] > 59 and sale["mayor"] < LIMITE for sale in salen)
+        print(f"{nombre:<20} abre bien {bien} de 12 puertas. Fuerzas:", *[round(sale["mayor"]) for sale in salen])
     abrir_puerta((690, -150, -15, 260, 1, -1), azar, vistas=vistas)
     mediapy.show_video(vistas, fps=15, width=420)''', [
     '''    nueva = 0.7 * tira + 0.3 * ultima''',
     '''    return nueva / np.linalg.norm(nueva)'''],
     "Dos líneas: `nueva = 0.7 * tira + 0.3 * ultima` y `return nueva / np.linalg.norm(nueva)`.",
-    """Con la flecha fija, tres de las ocho puertas piden más de 30 newtons: la mano tira hacia un lado y la puerta va hacia otro. Torciéndola, falla una.
+    """Con la flecha fija, cuatro de las doce puertas piden más de 30 newtons, y una llega a 278: la mano tira hacia un lado y la puerta va hacia otro. Torciéndola, salen **las doce**, y ninguna pasa de 22.
 
-¿Y por qué no hacer caso solo a lo último? Porque la mano tiembla un poco, y se iría detrás de cada temblor. ¿Y solo a lo de antes? Entonces la flecha no se tuerce nunca. Siete y tres es un término medio.
+¿Y solo a lo de antes? Entonces la flecha no se tuerce nunca: es la primera línea. ¿Y solo a lo último? Lo hemos medido con 56 puertas, y **da lo mismo**: 53 bien de las dos maneras (con la flecha fija, 43). Tiene su motivo: «lo último» son ya cuatro pasos juntos, así que un temblor suelto casi no se nota. La mezcla es una prudencia, y aquí no se gana nada con ella.
 
-Fíjate en la línea de «si pesa, más despacio». Es un reflejo sencillo: si nota más de 15 newtons, da el paso más corto y deja que la mano se coloque.""",
+Fíjate en una línea de `abrir_puerta`: `sitio = la_mano()[0][:2] + avanza * tira`. Cada paso se cuenta **desde donde está la mano de verdad**, no desde donde le mandamos estar. Parece un detalle. En la primera versión de este cuaderno lo hacíamos al revés: si la puerta se retrasaba, las órdenes se iban sumando, y una de cada ocho puertas acababa a 50 newtons. Además, la flecha no parecía servir de nada. El fallo no estaba en la idea, sino en esa línea.""",
     titulo="Siete partes y tres"), md('''
 **Buen sitio para parar.**
 '''), *turno('''
-¿Y cómo de deprisa? Que lo pruebe: pasos de 2, 3, 4, 6 y 8 milímetros, con ocho puertas cada uno. `bien` guarda, para cada paso, cuántas ha abierto sin pasarse de fuerza.
+¿Y cómo de deprisa? Que lo pruebe: pasos de 3, 5, 7 y 10 milímetros, con ocho puertas cada uno. `bien` guarda, para cada paso, cuántas ha abierto sin pasarse de fuerza.
 Quédate con **el paso que más puertas abre bien**: `max(bien, key=bien.get)`. Si dos empatan, se queda con el primero de la lista, que es el más lento.
 ''', '''def el_mejor_paso(bien):
     return ...
@@ -201,19 +200,19 @@ listo_5 = listo_4 and hecho(el_mejor_paso, {1: 3, 2: 7})
 if listo_5:
     bien = {}
     print("paso      bien abiertas     fuerza más grande, de media     la peor")
-    for paso in [2, 3, 4, 6, 8]:
+    for paso in [3, 5, 7, 10]:
         azar = np.random.default_rng(40)
         salen = [abrir_puerta(una_puerta(azar), azar, paso=paso) for vez in range(8)]
         mayores = [sale["mayor"] for sale in salen]
-        bien[paso] = sum(sale["abierta"] > 49 and sale["mayor"] < LIMITE for sale in salen)
+        bien[paso] = sum(sale["abierta"] > 59 and sale["mayor"] < LIMITE for sale in salen)
         print(f"{paso} mm {bien[paso]:>12} de 8 {round(np.mean(mayores)):>22} N {round(max(mayores)):>17} N")
     PASO = el_mejor_paso(bien)
     print(f"Se queda con pasos de {PASO} mm")''', [
     '''    return max(bien, key=bien.get)'''],
     "`max(bien, key=bien.get)`.",
-    """Con 2 y con 3 milímetros abre bien las ocho. Con 8, solo tres, y llega a tirar con 77 newtons. Al ir deprisa, la flecha se queda vieja antes de que le dé tiempo a torcerla.
+    """Con 3 y con 5 milímetros abre bien las ocho. Con 7, cuatro. Con 10, solo una, y llega a tirar con 120 newtons. Al ir deprisa, la flecha se queda vieja antes de que le dé tiempo a torcerla.
 
-Dos pasos han empatado, y se ha quedado con el más lento. Con 3 iría igual de bien y tardaría menos. Tú también abres con cuidado una puerta que no conoces, y de un tirón la de tu casa.""",
+Dos pasos han empatado, y se ha quedado con el más lento. Con 5 iría igual de bien y tardaría menos. Tú también abres con cuidado una puerta que no conoces, y de un tirón la de tu casa.""",
     titulo="La prisa que se puede permitir"), md('''
 ## 6. La mente del robot: la bisagra que no ha visto
 
@@ -257,9 +256,9 @@ if listo:
     plt.show()''', [
     '''    return np.degrees(recorrido / radio)'''],
     "`np.degrees(recorrido / radio)`.",
-    """Acierta el lado las cuatro veces, y la distancia, con dos centímetros de error como mucho. **Nunca ha visto la bisagra.** La ha sacado de por dónde la dejaba ir la puerta.
+    """Acierta el lado las cuatro veces, y la distancia, con un centímetro de error como mucho. **Nunca ha visto la bisagra.** La ha sacado de por dónde la dejaba ir la puerta.
 
-El ángulo le sale unos grados corto casi siempre. Es normal: empieza a contar con la puerta ya entreabierta 4 centímetros.""",
+El ángulo le sale unos 8 grados corto siempre. Tiene su explicación: empieza a contar con la puerta ya entreabierta 4 centímetros, y con esa anchura, 4 centímetros son justo unos 8 grados.""",
     titulo="Recorrido entre radio"), md('''
 ## 7. Dónde está el aprendizaje
 
@@ -279,7 +278,7 @@ En lo que se lleva de cada puerta: **hacia dónde gira su manilla y dónde tiene
 '''), md('''
 ## 8. Hito 9.2
 
-**Diez puertas nuevas, en sitios nuevos.** Cada una, abierta 50 grados sin pasar nunca de 30 newtons, y acertando de qué lado está la bisagra. Hacen falta 9 de 10. Y al final, las que ha abierto, otra vez de memoria: con la manilla **a la primera**.
+**Diez puertas nuevas, en sitios nuevos.** Cada una, abierta 60 grados sin pasar nunca de 30 newtons, y diciendo, sin mirarla, de qué lado está la bisagra y cuánto se ha abierto, con 15 grados de margen. Hacen falta 9 de 10. Y al final, las que ha abierto, otra vez de memoria: con la manilla **a la primera**.
 '''), code('''fallos = 0
 if not listo:
     print("Faltan ejercicios por hacer: repasa los apartados 3 a 6")
@@ -289,18 +288,21 @@ else:
     for vez in range(10):
         puerta = una_puerta(azar)
         sale = abrir_puerta(puerta, azar, paso=PASO)
-        lado = lo_que_deduce(puerta, sale["camino"])[0] if len(sale["camino"]) > 10 else 0
-        bien = sale["abierta"] > 49 and sale["mayor"] < LIMITE and lado == puerta[4]
+        lado, _, _, grados = lo_que_deduce(puerta, sale["camino"]) if len(sale["camino"]) > 10 else (0, 0, 0, 0)
+        bien = sale["abierta"] > 59 and sale["mayor"] < LIMITE and lado == puerta[4] and abs(grados - sale["abierta"]) < 15
         bien_todo += bien
         if bien:
             recordadas.append((puerta, sale["lado"]))
-        print(f"puerta {vez + 1:>2}: {round(sale['abierta']):>3} grados, {round(sale['mayor']):>3} N, bisagra {'bien' if lado == puerta[4] else 'mal'}", "" if bien else "  ← mal")
+        print(f"puerta {vez + 1:>2}: {round(sale['abierta']):>3} grados, {round(sale['mayor']):>3} N, bisagra {'bien' if lado == puerta[4] else 'mal'}, cree que ha abierto {round(grados)}", "" if bien else "  ← mal")
     for puerta, recuerdo in recordadas:
         poner_puerta(*puerta)
         lado = abrir_manilla(puerta, agarrar_manilla(puerta, azar), azar, lado=recuerdo)[0]
         a_la_primera += lado == recuerdo and como_esta_la_puerta()[1] > 25
     print(f"Bien: {bien_todo} de 10 (hacen falta 9). De memoria, la manilla a la primera en {a_la_primera} de {len(recordadas)}")
     fallos = int(bien_todo < 9) + int(a_la_primera < len(recordadas))
+    entornada = limpio(cuanto_ha_girado(100, 400))
+    print(f"Y una puerta ancha, de 400 mm, que ha andado 100 por el arco: dice {round(entornada)} grados (son 14)")
+    fallos += int(abs(entornada - 14.3) > 1)
 
 if fallos == 0:
     print("HITO 9.2 SUPERADO")
@@ -333,6 +335,7 @@ Las líneas que pueden despistar:
 | La manilla gira, pero la puerta no se abre | El pestillo sigue echado: la manilla no ha llegado a 25 grados. Repasa `sitio_en_el_arco` |
 | Cambia de lado siempre, o nunca | Repasa `que_lado` |
 | Se atasca a medio abrir | La flecha no se tuerce, o no mide 1. Repasa `torcer_la_flecha` |
+| Con la puerta ancha no dice 14 grados | La división está al revés. Repasa `cuanto_ha_girado` |
 
 ## 11. Palabras nuevas
 

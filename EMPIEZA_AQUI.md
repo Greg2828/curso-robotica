@@ -241,8 +241,10 @@ Después de la etapa 9. Hasta ahora la mano lo aprendía todo probando. Desde aq
 |---|---|---|---|
 | ☐ | **P10.1** Mira cómo lo hago | Llevas el brazo con tu ratón, guardas 50 demostraciones y ves hasta dónde llega un robot que solo repite | 2 h |
 | ☐ | **C10.1** Tu mano no es la suya | Por qué copiar tus ángulos no sirve para coger una moneda, y qué hay que copiar | 1 h |
+| ☐ | **P10.2** Copiar, sin más | Una red estudia tus 50 demostraciones, saca buena nota en papel y se pierde en la mesa. Mides cuánto cae al alargar la tarea | 2 h |
+| ☐ | **C10.2** El error que se multiplica | Por qué un fallo de dos milímetros acaba en desastre, y por qué un maestro perfecto enseña mal | 1 h |
 
-La etapa se está escribiendo: el siguiente es el 10.2.
+La etapa se está escribiendo: el siguiente es el 10.3.
 
 ## Cinco consejos
 

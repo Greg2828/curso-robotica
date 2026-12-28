@@ -63,13 +63,15 @@ def girando(x, y):
     """El mismo sitio, dicho de otra forma: a cuánto del centro (150, 0) y hacia dónde. Así la mano viaja en arco y no se choca con el brazo."""
     return np.hypot(x - 150, y), np.arctan2(y, x - 150)
 
-def experto(x, y, prisa=1.0, alto=125):
-    """Todas las órdenes para coger la pieza que está en (x, y) y dejarla en la marca."""
+def experto(x, y, prisa=1.0, alto=125, vuelve=False, espera=1.0):
+    """Todas las órdenes para coger la pieza que está en (x, y) y dejarla en la marca. Con `vuelve`, acaba donde empezó, y espera ahí."""
     (lejos, giro), (lejos_marca, giro_marca) = girando(x, y), girando(*DEJAR)
     coge, deja = lejos + AVANZA, lejos_marca + AVANZA
     camino = [(*girando(*INICIO[:2]), INICIO[2], 0, 0),      # lejos, giro, alto, cierra y segundos para llegar ahí
               (coge - 120, giro, 85, 0, 1.0), (coge, giro, 85, 0, 0.8), (coge, giro, 85, 1, 0.6), (coge, giro, 85, 1, 0.2), (coge, giro, alto, 1, 0.4),
               (deja, giro_marca, alto, 1, 1.8), (deja, giro_marca, 86, 1, 0.5), (deja, giro_marca, 86, 0, 0.5), (deja - 120, giro_marca, 86, 0, 0.8)]
+    if vuelve:
+        camino += [(*girando(*INICIO[:2]), INICIO[2], 0, 1.4), (*girando(*INICIO[:2]), INICIO[2], 0, espera)]
     ordenes = []
     for antes, luego in zip(np.array(camino), np.array(camino)[1:]):
         cuantas = max(1, round(luego[4] / prisa * HZ))
@@ -242,3 +244,53 @@ GESTOS = np.array([[-17.1, 30.0, 66.1, 42.2, -20.0, 25.4, 74.6, 47.9, -20.0, 24.
                    [-6.1, 36.9, 37.7, 21.1, -8.9, 27.7, 51.7, 32.3, -8.4, 30.5, 45.1, 24.0, 86.8, -40.0, 72.9, 78.3],
                    [-5.2, 41.8, 28.1, 14.0, -7.7, 29.9, 45.8, 27.8, -7.4, 34.0, 37.6, 18.6, 86.0, -40.0, 77.2, 80.0]])
 '''
+
+# ------------------------------------------------------------------ El archivo de P10.1: abrirlo, o rehacerlo si no está (desde 10.2). Detrás de EXPERTO, LIENZO y EJEMPLO
+DEMOS = '''
+# --- Lo que escribiste en P10.1: grabar demostraciones, elegir las buenas y guardarlas ---
+from pathlib import Path
+
+def carpeta_de_datos():
+    """La carpeta datos/ del curso. Si el cuaderno está suelto, como en Colab, una a su lado."""
+    for sitio in [Path.cwd(), *Path.cwd().parents]:
+        if (sitio / "herramientas" / "cuaderno.py").exists():
+            return sitio / "datos"
+    return Path("datos")
+
+def vale(lejos, inclinada):
+    return lejos < BIEN_DEJADA and inclinada < 5
+
+def grabar(ordenes, x, y):
+    """Hace una demostración y la apunta: foto y sentidos de ANTES de obedecer, y la orden. Y dice si ha salido bien."""
+    empezar_demo(x, y)
+    ordenes, fotos, siente = np.asarray(ordenes, np.float32), [], []
+    for orden in ordenes:
+        fotos.append(lo_que_ve())
+        siente.append(lo_que_siente())
+        obedecer(orden)
+    return {"foto": np.array(fotos), "siente": np.array(siente, np.float32), "orden": ordenes}, vale(*como_ha_quedado())
+
+def muchas_demos(cuantas, semilla, ve_mal=0.0, prisa=(1.0, 1.0), vuelve=False, ya=()):
+    """El programa hace demostraciones hasta juntar tantas buenas. `ve_mal`: cuántos milímetros se equivoca al ver la pieza. Devuelve cuatro tablas: foto, siente, orden y demo."""
+    azar, buenas = np.random.default_rng(semilla), list(ya)
+    while len(buenas) < cuantas:
+        sitio = ZONA + azar.uniform([-80, -100], [80, 100])
+        cree = sitio + azar.normal(0, ve_mal, 2)
+        demo, bien = grabar(experto(*cree, prisa=azar.uniform(*prisa), vuelve=vuelve), *sitio)
+        buenas += [demo] if bien else []
+    return *(np.concatenate([demo[nombre] for demo in buenas]) for nombre in ["foto", "siente", "orden"]), np.repeat(np.arange(len(buenas)), [len(demo["orden"]) for demo in buenas])
+
+def leer_demos():
+    """Las tablas de P10.1: foto, siente, orden y demo. Si no encuentra el archivo, las rehace con los trazos de ejemplo."""
+    archivo = carpeta_de_datos() / "demostraciones.npz"
+    if archivo.exists():
+        abierto = np.load(archivo)
+        print("Abiertas las", abierto["demo"].max() + 1, "demostraciones de P10.1")
+        return abierto["foto"], abierto["siente"], abierto["orden"], abierto["demo"]
+    print("No encuentro el archivo de P10.1. Lo rehago con los trazos de ejemplo: un minuto...")
+    sitios, trazos = ZONA + np.random.default_rng(101).uniform([-80, -100], [80, 100], (5, 2)), leer_trazos(EJEMPLO)
+    ya = [grabar(con_alto_y_cierre(np.column_stack([ARRIBA - trazo[:, 1] / ESCALA, IZQUIERDA - trazo[:, 0] / ESCALA]), trazo[:, 2]), *sitio) for trazo, sitio in zip(trazos, sitios)]
+    return muchas_demos(50, 10, ve_mal=8, prisa=(0.9, 1.3), ya=[demo for demo, bien in ya if bien])
+'''
+
+# ------------------------------------------------------------------ La copia de P10.2, resuelta: resumir la foto, la red, estudiar y examinar (desde 10.3). Detrás de DEMOS

@@ -28,7 +28,7 @@ Cada bloque se apoya en lo que la mano aprendió en el anterior. La tabla dice p
 | 5. Mueve cosas | 11 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-5` |
 | 6. Sujeta | 8 | A medias: falta P6.6 | En la Raspberry, carpeta `etapa-6` |
 | 7. Coge y deja | 8 | Cuadernos hechos; falta recorrerla | En la Raspberry, carpeta `etapa-7` |
-| 8. Tiene brazo | 6 | A medias: hechos 8.1 y 8.2 | En la Raspberry, carpeta `etapa-8` |
+| 8. Tiene brazo | 6 | A medias: hechos 8.1 a 8.4 | En la Raspberry, carpeta `etapa-8` |
 | 9. Usa mecanismos | 5 | Sin empezar |  |
 | 10. Aprende mirando | 9 | Sin empezar |  |
 | 11. Desmonta y monta | 5 | Sin empezar |  |
@@ -307,8 +307,8 @@ Usamos el modelo del UR5e, un brazo de seis articulaciones de Universal Robots, 
 |---|---|---|---|---|
 | 8.1 | Montar la mano en el brazo y explorar hasta dónde llega | Espacio de trabajo; varias posturas para un mismo punto | Un mapa aprendido que acierta en 95 de cada 100 sitios; y va bien a todas las fichas a las que dice que llega | 3.6, 7.1 |
 | 8.2 | Llevar la mano a cualquier postura sin sacudidas | Singularidades y cinemática inversa estable | Error menor de 2 mm y sin saltos en 100 recorridos, con motores y física; y a la primera elige un lado limpio 20 veces más que al azar, de cada 100 | 3.7, 8.1 |
-| 8.3 | Ir de un punto a otro esquivando obstáculos | Planificación de caminos por muestreo | 95 de 100 recorridos sin choques | 2.5, 7.1, 8.2 |
-| 8.4 | Mover el brazo con carga sin perder precisión | Dinámica: inercia y compensación de la gravedad | Error menor de 5 mm con y sin carga | 1.3, 3.7, 6.1, 7.3 |
+| 8.3 | Ir de un punto a otro esquivando obstáculos | Planificación de caminos por muestreo | 95 de 100 viajes entre cajas que no conocía: las mira, se las imagina y no toca ninguna; y de los difíciles, saca más de memoria que a tientas | 2.5, 7.1, 8.2 |
+| 8.4 | Mover el brazo con carga sin perder precisión | Dinámica: inercia y compensación de la gravedad | Nunca se desvía 5 mm, ni en marcha ni al llegar, en 30 viajes con 0, 1, 2 o 3 kilos que tiene que sopesar ella | 1.3, 3.7, 6.1, 7.3 |
 | 8.5 | Coger y colocar piezas en cadena, con reglas y sin red | Máquinas de estados, tiempo de ciclo y tasa de fallos | 20 piezas seguidas; se anotan tiempo y fallos | 7.2, 7.5, 7.6, 8.3, 8.4 |
 | 8.6 | Una red que aprende a corregir el programa de reglas | Política residual: aprender solo lo que falta | Supera a 8.5 en piezas mal colocadas | 5.7, 8.5 |
 
@@ -593,3 +593,4 @@ Este documento es la referencia única del curso. Al entregar un tema se añade 
 | 27-12-2026 | Hecha la etapa 5, con P y C en cada uno de sus once temas. Hitos precisados: 5.1, tres timbres nuevos; 5.2 y 5.6, dos manos y no una; 5.5, superar a la mejor mano que no mira; 5.7, la sexta parte de intentos; 5.8, repetirlo desde una copia; 5.9, la peor curiosa contra el mejor azar; 5.10, un médico que acierta con pacientes que no conoce; 5.11, saber además cuándo no fiarse | Una sola mano puede tener suerte: con las mismas piezas y otra semilla, una acierta 13 veces y otra 183. Medido por el camino: la curiosidad rescata a las manos que se rinden, pero solo si se va apagando (170 aciertos de 200, frente a 127 sin ella y 137 si es fija), y al ensayar en la cabeza casi todo el beneficio viene de cambiar la meta de los recuerdos, no de imaginar acciones |
 | 27-12-2026 | Etapas 6 y 7 a medias. Hechos todos los temas menos P6.5, P6.6, P6.7 y P7.7. Precisados los hitos de 6.2 y 6.4 | En 6.4, saber el peso apenas ayuda a elegir cuánto apretar; donde la memoria sí se nota es al buscar cajas vacías. Los hitos de la etapa 7 están sin repasar en este índice, y falta probarlos con respuestas malas |
 | 28-12-2026 | Hechos P6.5, P6.7, P7.7 y los temas 8.1 y 8.2; completa la etapa 7. Precisados los hitos de 6.5, 6.7, 8.1, 8.2 y toda la etapa 7. P6.5 y P6.7 se hacen en el procesador, sin tarjeta gráfica | En 6.5, mil manos no aprenden más que 64 si el examen es fácil, porque empatan. En 6.7, afinar 113 números a la vez empeoraba, y tres mandos bastan. En 7.7, la maestra pedía más precisión de la que la alumna puede ver |
+| 28-12-2026 | Hechos los temas 8.3 y 8.4. Precisados sus hitos: en 8.3, la mano ve las cajas con su ojo y se acuerda de los caminos; en 8.4 averigua lo que pesa su cuerpo y lo que lleva | En 8.3, los viajes que no salían nunca no eran por las cajas: la mano tenía que atravesar su propio antebrazo. En 8.4, quieta se cae 3 cm, pero en marcha va casi 40 cm tarde: hacía falta mirar el camino entero, no solo la llegada |

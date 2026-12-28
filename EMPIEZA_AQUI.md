@@ -207,6 +207,10 @@ Después de la etapa 7. La mano se atornilla a un brazo de fábrica, un UR5e. **
 | ☐ | **C8.1** Dos barras y un codo | Por qué hay ocho maneras de llegar al mismo sitio | 2 h |
 | ☐ | **P8.2** Sin latigazos | Va de un sitio a otro sin dar un tirón, y presiente cuándo va a salir mal | 2 h |
 | ☐ | **C8.2** Los sitios malos | Por qué la maleta se lleva con el brazo estirado | 2 h |
+| ☐ | **P8.3** Rodear la caja | Ve las cajas, se las imagina, busca un camino a tientas y se acuerda de él | 2 h 30 |
+| ☐ | **C8.3** A tientas | Por qué tantear al azar funciona tan bien, y cuándo se atasca | 2 h |
+| ☐ | **P8.4** Cuánto peso | Averigua lo que pesa su cuerpo y lleva tres kilos sin desviarse 5 milímetros | 2 h |
+| ☐ | **C8.4** Inercia y gravedad | Por qué quien se conoce puede permitirse ser blando | 2 h |
 
 ## Cinco consejos
 

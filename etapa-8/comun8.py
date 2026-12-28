@@ -194,3 +194,160 @@ def mirar_alrededor():
                         vistos[nombre].append(sitio)
     return {nombre: np.median(sitios, axis=0) for nombre, sitios in vistos.items() if sitios}
 '''
+
+# ------------------------------------------------------------------ Moverse, como en P8.2, resuelto (desde 8.3)
+VIAJAR = '''
+# --- Moverse con motores y física, como en P8.2 ---
+CADA, TOPE = 0.04, 180                                       # segundos entre órdenes, y lo más deprisa que gira un motor, en grados por segundo
+
+def partes(segundos):
+    """Cuánto camino lleva hecho en cada instante: de 0 a 1, arrancando y frenando suave."""
+    return suave(np.linspace(0, 1, round(segundos / CADA) + 1))
+
+def cerca_de(postura, final):
+    """La postura final, contada desde la de ahora. Cada motor va por el camino corto, menos dos: el codo, que tiene tope, y la segunda muñeca, que por el otro lado metería la mano en el antebrazo."""
+    giro = vuelta_corta(final - postura)
+    giro[[2, 4]] = (final - postura)[[2, 4]]
+    return postura + giro
+
+def mover(camino, vistas=None, espera=1.0):
+    """Lo hace de verdad. Devuelve lo más deprisa que ha ido un motor, y si ha tocado algo."""
+    colocar(camino[0])
+    datos.qvel[:], deprisa, toca = 0, 0, False
+    datos.ctrl[6:22] = np.radians(ABIERTA)
+    for n, postura in enumerate([*camino, *[camino[-1]] * round(espera / CADA)]):
+        datos.ctrl[:6] = np.radians(postura)
+        for paso in range(round(CADA / modelo.opt.timestep)):
+            mujoco.mj_step(modelo, datos)
+        deprisa = max(deprisa, np.degrees(np.abs(datos.qvel[:6]).max()))
+        toca = toca or any(datos.contact[k].dist < 0 for k in range(datos.ncon))
+        if vistas is not None and n % 2 == 0:
+            vistas.append(foto())
+    mujoco.mj_kinematics(modelo, datos)
+    return deprisa, toca
+
+def al_azar(azar, bajo=85, alto=400):
+    """Un lugar cualquiera, ni pegado a la base ni demasiado lejos."""
+    while True:
+        lugar = azar.uniform([-300, -1000, bajo, -180], [1150, 1000, alto, 180])
+        if 250 < np.linalg.norm(lugar[:2]) < 1000:
+            return lugar
+'''
+
+# ------------------------------------------------------------------ Cajas en la mesa: las de verdad y las que la mano se imagina (desde 8.3)
+CAJAS = '''
+# --- Cajas: cuatro de verdad (marrones) y ocho imaginadas (azules). Las que no se usan esperan debajo del suelo ---
+DE_VERDAD, IMAGINADAS = 4, 8
+
+def con_cajas(plano):
+    for n in range(DE_VERDAD + IMAGINADAS):
+        caja = plano.worldbody.add_body(name=f"caja {n}", mocap=True, pos=[n, 3, -5])
+        caja.add_geom(name=f"caja {n}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.05, 0.05, 0.05], rgba=[0.72, 0.52, 0.32, 1] if n < DE_VERDAD else [0.25, 0.5, 0.95, 0.35])
+
+def poner_caja(n, x, y, ancho, largo, alto, girada=0):
+    """Pone la caja n de pie en la mesa. Todo en milímetros; el giro, en grados."""
+    forma, medio = modelo.geom(f"caja {n}").id, np.array([ancho, largo, alto]) / 2000
+    modelo.geom_size[forma], modelo.geom_rbound[forma], modelo.geom_aabb[forma, 3:] = medio, np.linalg.norm(medio), medio
+    datos.mocap_pos[n], datos.mocap_quat[n] = [x / 1000, y / 1000, medio[2]], [np.cos(np.radians(girada) / 2), 0, 0, np.sin(np.radians(girada) / 2)]
+
+def quitar_cajas(cuales):
+    for n in cuales:
+        datos.mocap_pos[n] = [n, 3, -5]
+
+def repartir_cajas(semilla, cuantas=3):
+    """Cajas de tamaños distintos, en sitios al azar y torcidas. La mano no lo mira. Devuelve lo que ha puesto."""
+    azar, puestas = np.random.default_rng(semilla), []
+    quitar_cajas(range(DE_VERDAD + IMAGINADAS))
+    while len(puestas) < cuantas:
+        x, y = azar.uniform([-300, -900], [950, 900])
+        if 330 < np.hypot(x, y) < 900 and all(np.hypot(x - otra[0], y - otra[1]) > 300 for otra in puestas):
+            puestas.append([x, y, *azar.uniform([100, 100, 120], [180, 180, 400]), azar.uniform(-45, 45)])
+            poner_caja(len(puestas) - 1, *puestas[-1])
+    return np.array(puestas)
+'''
+
+# ------------------------------------------------------------------ El brazo sin ayuda contra la gravedad, y con una pesa en la mano (desde 8.4)
+PESO = '''
+# --- El brazo sin ayudas: la gravedad tira de él, y puede llevar una pesa atada a la palma ---
+TIRON = np.array([2000, 2000, 2000, 500, 500, 500], float)   # con cuánta fuerza tira cada motor por cada radián que le falta para llegar a su orden
+PUNTOS = ["codo", "muñeca", "mano"]                          # los tres sitios donde se imagina que está todo su peso
+
+def con_pesa(plano):
+    for cuerpo in plano.bodies:
+        cuerpo.gravcomp = 0
+    pesa = plano.body("palm").add_body(name="pesa", pos=HUECO_EN_LA_PALMA)
+    pesa.add_geom(name="pesa", type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[0.03, 0, 0], mass=0.001, contype=0, conaffinity=0, rgba=[0.85, 0.2, 0.2, 1])
+
+def poner_pesa(kilos):
+    """Cambia lo que pesa la bola roja que lleva atada a la palma. Con 0, no se ve."""
+    pesa = modelo.body("pesa").id
+    modelo.body_mass[pesa], modelo.body_inertia[pesa] = max(kilos, 0.001), max(kilos, 0.001) * 4e-4
+    modelo.geom("pesa").rgba[3], modelo.geom("pesa").size[0] = float(kilos > 0), 0.02 + 0.008 * kilos
+
+def puntos_y_tabla():
+    """De cada punto (codo, muñeca, mano): dónde está, y la tabla de cambios de C8.1: cuántos metros se mueve en x, y, z por cada radián de cada motor."""
+    sitios, tablas = [], []
+    for punto in ["forearm_link", "wrist_2_link", None]:
+        tabla = np.zeros((3, modelo.nv))
+        if punto is None:
+            mujoco.mj_jacSite(modelo, datos, tabla, None, HUECO_ID)
+            sitios.append(datos.site_xpos[HUECO_ID].copy())
+        else:
+            mujoco.mj_jacBody(modelo, datos, tabla, None, modelo.body(punto).id)
+            sitios.append(datos.body(punto).xpos.copy())
+        tablas.append(tabla[:, :6].copy())
+    return np.array(sitios), np.array(tablas)
+
+def cuanto_suben(postura):
+    """Una tabla de 6 motores por 3 puntos: cuántos metros sube cada punto por cada radián que gira cada motor."""
+    colocar(postura)
+    return puntos_y_tabla()[1][:, 2, :].T
+
+def quieta(postura, orden=None, segundos=1.0):
+    """Le da una orden (si no dices otra, la propia postura) y espera a que se pare. Devuelve dónde acaba la mano, en milímetros."""
+    colocar(postura)
+    datos.qvel[:], datos.ctrl[:6], datos.ctrl[6:22] = 0, np.radians(postura if orden is None else orden), np.radians(ABIERTA)
+    for paso in range(round(segundos / modelo.opt.timestep)):
+        mujoco.mj_step(modelo, datos)
+    mujoco.mj_kinematics(modelo, datos)
+    mujoco.mj_comPos(modelo, datos)
+    return la_mano()[0].copy()
+
+def lo_que_empuja(azar):
+    """Lo que siente que empuja cada motor, en newtons por metro. Con ruido, como en uno de verdad."""
+    return datos.actuator_force[:6] + azar.normal(size=6) * [0.5, 0.5, 0.5, 0.1, 0.1, 0.1]
+
+def seguir(camino, ordenes, vistas=None, espera=0.6):
+    """Hace el camino con esas órdenes. Devuelve, en cada instante, a cuántos milímetros está la mano de donde debería."""
+    quieta(camino[0], ordenes[0], 1.5)
+    quieto, desvios, pasos = round(espera / CADA), [], round(CADA / modelo.opt.timestep)
+    camino, ordenes = np.concatenate([camino, [camino[-1]] * quieto]), np.concatenate([ordenes, [ordenes[-1]] * quieto])
+    for n in range(1, len(camino)):
+        for paso in range(1, pasos + 1):
+            datos.ctrl[:6] = np.radians(ordenes[n - 1] + (ordenes[n] - ordenes[n - 1]) * paso / pasos)
+            mujoco.mj_step(modelo, datos)
+        if vistas is not None and n % 2 == 0:
+            vistas.append(foto())
+        mujoco.mj_kinematics(modelo, datos)
+        esta, guarda = la_mano()[0].copy(), datos.qpos.copy()
+        colocar(camino[n])
+        desvios.append(np.linalg.norm(esta - la_mano()[0]))
+        datos.qpos[:] = guarda
+    return np.array(desvios)
+'''
+
+# ------------------------------------------------------------------ El ojo de profundidad del brazo (desde 8.4; P8.3 lleva el suyo)
+HONDO = '''
+# --- El ojo de profundidad: por cada píxel, a cuántos milímetros está lo que se ve (P7.6) ---
+hondo = mujoco.Renderer(modelo, height=90, width=120)
+hondo.enable_depth_rendering()
+columna, fila = np.meshgrid(np.arange(120) + 0.5, np.arange(90) + 0.5)
+FOCO = 45 / np.tan(np.radians(30))
+RAYOS = np.stack([(columna - 60) / FOCO, -(fila - 45) / FOCO, -np.ones((90, 120))], axis=2)
+
+def hondura():
+    """Lo que ve ahora el ojo de profundidad, en milímetros."""
+    mujoco.mj_forward(modelo, datos)
+    hondo.update_scene(datos, "ojo")
+    return 1000 * hondo.render()
+'''

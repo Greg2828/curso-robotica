@@ -13,8 +13,11 @@ Mi prima Encarna se casó un sábado de mayo. Su madre lo tenía todo pensado.
 El cura. Los anillos. El vestido. El coche. Las flores. El cordero. El vino. La banda. El fotógrafo. Y que no lloviera. Diez cosas. Fue preguntando, una por una.
 
 —¿Vendrá la banda?
+
 —Mujer, casi seguro.
+
 —¿Y el cordero?
+
 —Casi seguro.
 
 Diez veces casi seguro. Se fue a dormir tranquila.

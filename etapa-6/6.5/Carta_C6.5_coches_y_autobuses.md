@@ -195,7 +195,7 @@ Tú esto ya lo has visto. ¿Te acuerdas de que mi mano de P6.1 encontró otro ag
 
 ¿Está mal una de las dos? No. Las dos son creíbles. No esperes el **mismo resultado**. Espera el **mismo porcentaje** de aciertos.
 
-(Un aviso pequeño. El cuaderno dice que «por eso el hito de P6.5 compara porcentajes». No es así. El hito pide que salga igual **número a número**, y puede pedirlo, porque las dos veces lo hace el mismo procesador con las mismas cifras. Lo que compara porcentajes es el apartado 6, el de la tarjeta.)
+Por eso, en el apartado 6 de P6.5, lo que se compara entre la tarjeta y el procesador son porcentajes. El hito, en cambio, pide que salga igual **número a número**. Y puede pedirlo, porque las dos veces lo hace el mismo procesador, con las mismas cifras.
 
 ---
 

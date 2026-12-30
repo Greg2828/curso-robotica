@@ -222,7 +222,11 @@ if listo:
     titulo="Antes de cortar"), md('''
 ## 9. Dónde está el aprendizaje
 
-Las diez manos tienen la misma forma y han visto los mismos cubos. Por fuera, con los sentidos perfectos, contestan parecido. Por dentro, no: cada una se apoya en lo que le funcionó de pequeña, aunque ahora tenga algo mejor. Lo que se aprende depende de **con qué** se aprende, y eso no se ve mirando cómo le va.
+Las diez manos tienen la misma forma y han visto los mismos cubos. Y ahora, las diez tienen los sentidos perfectos. Por dentro no son iguales: cada una se apoya en lo que le funcionó de pequeña, aunque ahora tenga algo mejor.
+
+¿Y se nota por fuera? Depende de lo que les preguntes. Al decir el **roce**, se parecen bastante. Al decir el **peso**, no. Las que tuvieron los motores holgados se equivocan entre 1,8 y 1,9 veces, como quien no sabe nada (1,87), y las otras, menos de 1,5. (Medido aparte, con treinta manos.) El peso está ahí, en los motores que les hemos devuelto, y no saben leerlo.
+
+Lo que se aprende depende de **con qué** se aprende. Y arreglar un sentido no te da lo que no aprendiste con él.
 
 **Con una persona.** En 1861, Paul Broca atendió a un hombre que entendía todo y solo sabía decir «tan». Al morir, le encontró una lesión en un sitio muy concreto del lado izquierdo del cerebro. Así empezó a saberse qué hace cada parte: por lo que falta cuando se rompe. Y también se sabe lo de las infancias. En las personas ciegas desde niñas, la zona del cerebro que en los demás ve se dedica a otras cosas, como leer con los dedos.
 

@@ -86,7 +86,7 @@ El cuaderno calcula la mano **perfecta** para tres migas distintas, y te dibuja 
 
 ![Tres habitaciones con flechas. Sin miga, el camino va de la esquina a la salida en 8 pasos. Con una miga de 0,1, el camino acaba en la miga, y la flecha de la miga apunta hacia arriba, contra la pared. Con 0,2, lo mismo](imagenes/C5.10_la_miga_de_pan.png)
 
-Y debajo pone esto: con una miga de 0,1, dar vueltas vale 0,47, y salir, 0,73. Así que con 0,1 «no pasa nada», y con 0,2 no sale nunca.
+Con una miga de 0,1, dar vueltas vale 0,47, y salir, 0,73. Así que la primera versión del cuaderno ponía debajo: con 0,1 «no pasa nada», y con 0,2 no sale nunca. (Ya está corregido. Pero te cuento cómo se descubrió, que es lo bueno.)
 
 Lee la cuenta. Está bien. Y ahora **mira el dibujo del centro**.
 

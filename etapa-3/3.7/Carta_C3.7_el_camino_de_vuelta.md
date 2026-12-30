@@ -245,7 +245,7 @@ La tabla además corrige que unos motores manden más que otros. Es *normalizar*
 
 *(El «Tu turno 5» es el paso cuesta abajo: los ángulos, más `paso` por la traspuesta por lo que falta. Con un **más**, y no con el menos de P3.3. Aquí «lo que falta» ya apunta hacia donde hay que ir.)*
 
-**¿Y por qué no se entrenan así las redes?** Porque $A^T A$ tiene una fila y una columna por cada mando. Con 4 motores, dieciséis números. Con los 515 de tu red, 265 225. ¿Y con mil millones? Un uno con dieciocho ceros. A cuatro bytes cada uno, harían falta **cuatro millones de discos** de un tera. Para guardar una sola tabla. Que hay que volver a hacer en cada paso. (El cuaderno dice que no cabe en todos los ordenadores del mundo. Caber, cabría. Pero ya me entiendes.)
+**¿Y por qué no se entrenan así las redes?** Porque $A^T A$ tiene una fila y una columna por cada mando. Con 4 motores, dieciséis números. Con los 515 de tu red, 265 225. ¿Y con mil millones? Un uno con dieciocho ceros. A cuatro bytes cada uno, harían falta **cuatro millones de discos** de un tera. Para guardar una sola tabla. Que hay que volver a hacer en cada paso.
 
 > **Pocos mandos: mínimos cuadrados. Muchos: cuesta abajo.**
 

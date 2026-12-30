@@ -109,7 +109,11 @@ Vamos a verlo. La ecuación de Bellman calcula las flechas **perfectas** para ca
         dibujar(cuadro, flechas, f"miga de {con_coma(miga)}")
         print(f"Miga de {con_coma(miga)}: dar vueltas vale {con_coma(vale_dar_vueltas(miga), 2)}; salir, {con_coma(0.9 ** 3, 2)}")
     plt.show()'''), md('''
-Con 0,1 no pasa nada, y con 0,2 no sale nunca. Entre una cosa y otra hay un número mágico, y si te pasas por poco no te avisa nadie. En una habitación de cinco por cinco se calcula. En un robot con seis premios de ayuda, no.
+Con 0,2 no sale nunca, como decía la cuenta. Pero mira el dibujo de en medio. Con 0,1, dar vueltas vale 0,47 y salir vale 0,73. Compensa salir. Y **tampoco sale**.
+
+Fíjate en la flecha de la miga: apunta hacia arriba, y arriba hay una pared. En esta habitación, si andas contra una pared te quedas donde estás. O sea, encima de la miga. Y cobras otra vez. No le hace falta irse y volver: cobra en **cada** paso, y no en uno de cada dos. Con el descuento, eso vale $0{,}1 / (1 - 0{,}9) = 1$. Más que salir.
+
+La cuenta estaba bien. Lo que pasa es que era la cuenta de **una** trampa, y la mano ha encontrado otra. Con dar vueltas, la raya estaría en una miga de 0,154. Con la pared, está en 0,073. Y si te pasas por poco, no te avisa nadie. En una habitación de cinco por cinco se puede calcular. En un robot con seis premios de ayuda, no.
 
 > **Para recordar:** un premio que se puede cobrar **dos veces** es una trampa en potencia.
 '''), md(r'''

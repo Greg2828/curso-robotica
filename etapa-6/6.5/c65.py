@@ -146,7 +146,7 @@ if listo:
     "`np.float32(0.004)`.",
     "Al cabo de diez horas, el reloj de cifras cortas se ha **retrasado 13 minutos**. No es que sume mal: es que no le caben. Cuando ya marca 30.000 segundos, de las 7 cifras le quedan dos para los decimales, y las 4 milésimas entran redondeadas. Cada suma pierde una miga, y son nueve millones de sumas. Moraleja: con cifras cortas, no se acumula una cosa diminuta sobre una enorme. Se cuentan los **pasos**, y se multiplica al final.",
     titulo="Un reloj con siete cifras"), md('''
-En una mano que sujeta un cubo pasa algo parecido, y más deprisa. Dos simulaciones **idénticas**, una con cifras largas y otra con cortas, se separan enseguida, porque un contacto que llega una millonésima antes empuja distinto. ¿Está mal una de las dos? No. Las dos son creíbles. Pero no esperes el **mismo** resultado, sino el mismo **porcentaje** de aciertos. Por eso el hito de P6.5 compara porcentajes.
+En una mano que sujeta un cubo pasa algo parecido, y más deprisa. Dos simulaciones **idénticas**, una con cifras largas y otra con cortas, se separan enseguida, porque un contacto que llega una millonésima antes empuja distinto. ¿Está mal una de las dos? No. Las dos son creíbles. Pero no esperes el **mismo** resultado, sino el mismo **porcentaje** de aciertos. Por eso, en el apartado 6 de P6.5, lo que se compara entre la tarjeta y el procesador son porcentajes. (El hito de P6.5 sí pide el mismo resultado **número a número**. Puede pedirlo porque las dos veces lo calcula el mismo procesador, con las mismas cifras.)
 '''), md('''
 ## 6. Errores típicos
 

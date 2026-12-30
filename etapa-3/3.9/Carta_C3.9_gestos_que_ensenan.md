@@ -236,7 +236,7 @@ La diferencia de esa tabla es pequeña: 1,33 y 1,38. ¿Será casualidad? Lo repe
 
 Dejar libres a los tres es repartir la culpa entre inocentes.
 
-Esa regla tiene casi setecientos años. (El cuaderno dice seiscientos.) La usaba tanto un fraile inglés, Guillermo de Ockham, que se quedó con su nombre: **la navaja de Ockham**. Entre dos explicaciones que cuadran igual, quédate con la más sencilla. Y ahora sabes algo que el fraile no sabía: **por qué**. Porque la complicada se ha gastado parte de sus mandos en aprenderse el ruido.
+Esa regla tiene casi setecientos años. La usaba tanto un fraile inglés, Guillermo de Ockham, que se quedó con su nombre: **la navaja de Ockham**. Entre dos explicaciones que cuadran igual, quédate con la más sencilla. Y ahora sabes algo que el fraile no sabía: **por qué**. Porque la complicada se ha gastado parte de sus mandos en aprenderse el ruido.
 
 ---
 

@@ -223,9 +223,9 @@ Y hacia la mirada 12 pasa algo raro. **Empeora**. Es que los dedos empiezan a ce
 
 Al final vuelve a acertar. Con el cilindro **tapado**. ¿Cómo?
 
-El cuaderno tiene una sospecha: que lo lee en la postura de sus propios **dedos**. Cuanto más gordo es lo que agarras, más abiertos se quedan. Y dice: «es una sospecha, no lo hemos comprobado. ¿Se te ocurre cómo?».
+La primera versión del cuaderno tenía una sospecha: que lo lee en la postura de sus propios **dedos**. Cuanto más gordo es lo que agarras, más abiertos se quedan. Y decía: «es una sospecha, no lo hemos comprobado. ¿Se te ocurre cómo?».
 
-Se me ocurrió una manera. Le hice **desaparecer** el cilindro de la mano, con los dedos quietos, tal como estaban. Y le volví a preguntar cuánto mide.
+Se me ocurrió una manera. (Lo que salió ya lo cuenta el cuaderno, en corto. Aquí va despacio.) Le hice **desaparecer** el cilindro de la mano, con los dedos quietos, tal como estaban. Y le volví a preguntar cuánto mide.
 
 ![Tres gráficas de lo que cree la alumna según lo que mide el cilindro. Como siempre, los puntos van por la diagonal. Con los dedos de otra mano, siguen casi en la diagonal. Sin cilindro, y con sus dedos quietos, se quedan todos hacia treinta](imagenes/P7.7_la_sospecha.png)
 
@@ -237,7 +237,7 @@ Al **cilindro**. Falla 3,5 milímetros respecto a lo que tiene, y 12 respecto a 
 
 Así que la sospecha no se cumple. Al menos, en mi alumna. Con la mano cerrada sigue mirando el cilindro, por las **rendijas**. Asoma un trozo por arriba. A mí tampoco se me habría ocurrido.
 
-Y fíjate en que la idea del cuaderno era buena. Tan buena que cualquiera la habría dado por cierta. Por eso escribieron «no lo hemos comprobado». Es la frase más honrada de todo el cuaderno.
+Y fíjate en que la idea era buena. Tan buena que cualquiera la habría dado por cierta. Menos mal que al lado ponía «no lo hemos comprobado». Es de las frases más honradas que se pueden escribir. Y mira para qué sirvió: para que alguien fuera a mirar.
 
 ### 7.3 · Las cinco preguntas
 

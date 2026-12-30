@@ -276,7 +276,14 @@ La maestra tenía un número que decía «mide 45 mm». La alumna, no: tiene una
     plt.show()'''), md('''
 Lo sabe, y nadie se lo ha dado como dato: lo saca de la foto. En la primera mirada, con el cilindro lejos, falla 2,3 milímetros. En la sexta, menos de 1.
 
-Y luego pasa algo raro: hacia la mirada 12 **empeora**. Vuelve a las fotos del apartado 3. En la mirada 10 los dedos empiezan a cerrarse, y le tapan el cilindro. No le hace daño, porque el tamaño ya lo decidió antes, con la mano abierta. Al final vuelve a acertar. Sospechamos que lo lee en la postura de sus propios dedos, que quedan más abiertos cuanto más gordo es lo que agarran. Es una sospecha: no lo hemos comprobado. ¿Se te ocurre cómo?
+Y luego pasa algo raro: hacia la mirada 12 **empeora**. Vuelve a las fotos del apartado 3. En la mirada 10 los dedos empiezan a cerrarse, y le tapan el cilindro. No le hace daño, porque el tamaño ya lo decidió antes, con la mano abierta. Al final vuelve a acertar, con el cilindro medio tapado. ¿Cómo?
+
+Lo primero que se sospecha es que lo lee en la postura de sus propios dedos, que quedan más abiertos cuanto más gordo es lo que agarran. Suena bien. Lo hemos comprobado aparte, con otra alumna educada igual que esta, y **no es eso**:
+
+- Con su cilindro puesto, pero los dedos en la postura de otra mano que agarraba uno de otro tamaño, sigue diciendo el tamaño del **cilindro**. Falla 3,5 milímetros. De lo que dicen los dedos se aparta 12.
+- Si el cilindro desaparece y los dedos se quedan como estaban, dice unos 30 milímetros, sea cual sea.
+
+Así que lo sigue mirando, por las **rendijas** que dejan los dedos. Una explicación que suena bien también hay que comprobarla.
 '''), md('''
 ## 8. Dónde está el aprendizaje
 

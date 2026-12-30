@@ -232,7 +232,7 @@ Una última trampa. En P3.9 la mano suponía que había cambiado **un** hueso. �
     montar_ojo()'''), md('''
 Con los tres libres, en sus cuatro gestos explica **más**. Siempre pasa: cada mando de más ayuda a acomodarse al temblor. Y en los demás gestos no le sirve. Es el **sobreajuste** de P3.5, con tres mandos en vez de quinientos.
 
-La regla tiene seiscientos años y se llama **navaja de Ockham**: entre dos explicaciones que cuadran igual, quédate con la más sencilla.
+La regla tiene casi setecientos años y se llama **navaja de Ockham**: entre dos explicaciones que cuadran igual, quédate con la más sencilla.
 '''), md('''
 ## 8. Errores típicos
 

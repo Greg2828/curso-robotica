@@ -242,7 +242,7 @@ Ahora tienen los tres sentidos nuevos. Da igual. Siguen leyendo los labios.
 
 ### 7.2 · Lo que se ve desde fuera, y lo que no
 
-El cuaderno dice que con los sentidos perfectos contestan parecido, y que la diferencia está dentro, esperando a que se vaya la luz. Con el **roce** es más o menos así: van de 1,23 a 1,71. Pero yo les pregunté también por el **peso**. Todas con los tres sentidos nuevos y sanos:
+Uno pensaría que con los sentidos perfectos contestan parecido, y que la diferencia está dentro, esperando a que se vaya la luz. Con el **roce** es más o menos así: van de 1,23 a 1,71. Pero les pregunté también por el **peso**. Todas con los tres sentidos nuevos y sanos:
 
 | De pequeña tuvo… | Se equivoca en el peso |
 |---|---|

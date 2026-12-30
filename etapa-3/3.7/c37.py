@@ -243,7 +243,7 @@ if hecho(bajar_la_cuesta, np.ones(2), np.eye(2), np.ones(2), 0.1) and hecho(con_
     "`angulos + paso * tabla.T @ falta`.",
     "La cuesta solo dice **hacia dónde**. La tabla dice también **cuánto**, y corrige que un motor mande más que otro: es normalizar, como en C3.3, pero perfecto y en cada paso.",
     titulo="Cuesta abajo"), md('''
-¿Por qué no se entrenan así las redes? Porque `tabla.T @ tabla` tiene tantas filas y columnas como mandos. Con 4, dieciséis números. Con los 515 de tu red, 265.000. Con mil millones, no cabe en todos los ordenadores del mundo. **Pocos mandos: mínimos cuadrados. Muchos: cuesta abajo.**
+¿Por qué no se entrenan así las redes? Porque `tabla.T @ tabla` tiene tantas filas y columnas como mandos. Con 4, dieciséis números. Con los 515 de tu red, 265.000. Con mil millones, harían falta cuatro millones de discos de un terabyte para guardar una sola tabla, y hay que rehacerla en cada paso. **Pocos mandos: mínimos cuadrados. Muchos: cuesta abajo.**
 '''), md('''
 ## 7. Lo que ve la mano
 

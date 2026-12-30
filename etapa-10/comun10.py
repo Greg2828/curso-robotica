@@ -294,3 +294,107 @@ def leer_demos():
 '''
 
 # ------------------------------------------------------------------ La copia de P10.2, resuelta: resumir la foto, la red, estudiar y examinar (desde 10.3). Detrás de DEMOS
+COPIA = '''
+# --- Lo que escribiste en P10.2: resumir la foto en tres números, la red que copia, y los tramos de la tarea ---
+def lo_azul(foto):
+    """Dónde está lo azul en la foto, y cuánto ocupa: columna, fila y número de píxeles."""
+    rojo, verde, azul = (foto[:, :, color].astype(int) for color in range(3))
+    filas, columnas = np.nonzero((azul > 90) & (rojo * 2 < azul) & (verde * 2 < azul))
+    return [columnas.mean(), filas.mean(), len(filas)] if len(filas) else [32, 0, 0]
+
+def lo_que_sabe():
+    """Los siete números que entran en la red: tres de ver y cuatro de sentir."""
+    return np.concatenate([lo_azul(lo_que_ve()), lo_que_siente()])
+
+CENTRO, ANCHO = np.array([32, 16, 60, 500, 0, 105, 0.4]), np.array([12, 10, 25, 150, 300, 40, 0.4])       # para que todos los números anden cerca del 0 y del 1
+
+def red_nueva(semilla):
+    torch.manual_seed(semilla)
+    return nn.Sequential(nn.Linear(7, 96), nn.ReLU(), nn.Linear(96, 96), nn.ReLU(), nn.Linear(96, 4))
+
+def estudiar(red, sabe, orden, semilla, vueltas=200, lote=64, tiembla=0.0):
+    """Repasa todas las preguntas `vueltas` veces, de 64 en 64. `tiembla`: el truco de C10.2, mover un poco lo que entra."""
+    entra = torch.tensor((sabe - CENTRO) / ANCHO, dtype=torch.float32)
+    quiere = torch.tensor((orden - CENTRO[3:]) / ANCHO[3:], dtype=torch.float32)
+    baraja, lotes = torch.Generator().manual_seed(semilla), len(entra) // lote
+    ajusta = torch.optim.Adam(red.parameters(), lr=0.002)
+    calma = torch.optim.lr_scheduler.CosineAnnealingLR(ajusta, vueltas * lotes)
+    for vuelta in range(vueltas):
+        for cuales in torch.randperm(len(entra), generator=baraja)[:lotes * lote].reshape(lotes, lote):
+            temblor = tiembla * torch.randn(lote, 7, generator=baraja) if tiembla else 0
+            fallo = ((red(entra[cuales] + temblor) - quiere[cuales]) ** 2).mean()
+            ajusta.zero_grad()
+            fallo.backward()
+            ajusta.step()
+            calma.step()
+    return red
+
+def decidir(red, sabe):
+    """La orden que da la red, sabiendo eso."""
+    with torch.no_grad():
+        orden = red(torch.tensor((sabe - CENTRO) / ANCHO, dtype=torch.float32)).numpy() * ANCHO[3:] + CENTRO[3:]
+    return np.clip(orden, [0, -700, 80, 0], [900, 700, 220, 1])
+
+TRAMOS = ["coger", "llevar", "dejar", "volver"]
+
+def siguiente_tramo(tramo):
+    """¿Ha acabado ya el tramo que tocaba? Devuelve cuántos lleva hechos: 1 coger, 2 llevar, 3 dejar, 4 volver."""
+    (x, y, alto), inclinada = la_pieza(0)
+    siento, a_la_marca = lo_que_siente(), np.hypot(x - DEJAR[0], y - DEJAR[1])
+    if tramo == 0 and alto > 75 and inclinada < 30:
+        return 1
+    if tramo == 1 and alto > 75 and a_la_marca < 40:
+        return 2
+    if tramo == 2 and alto < 62 and a_la_marca < BIEN_DEJADA and inclinada < 5 and siento[3] < 0.2:
+        return 3
+    if tramo == 3 and np.linalg.norm(siento[:3] - INICIO[:3]) < 25:
+        return 4
+    return tramo
+
+def sitios_nuevos(cuantos, semilla):
+    return ZONA + np.random.default_rng(semilla).uniform([-80, -100], [80, 100], (cuantos, 2))
+'''
+
+# ------------------------------------------------------------------ PyTorch, para la red (desde 10.2). Va el último, porque acaba con «Taller listo»
+ANTORCHA = '''
+# --- PyTorch, para la red ---
+try:
+    import torch
+except ModuleNotFoundError:
+    !{sys.executable} -m pip install -q --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
+    import torch
+from torch import nn
+torch.set_num_threads(1)
+print("Taller listo.")
+'''
+
+# ------------------------------------------------------------------ El arranque de los cuadernos de ciencia sin mano (desde C10.2). Va el primero, sin TALLER
+ARRANQUE = '''
+#@title 1. Preparar el taller  { display-mode: "form" }
+import matplotlib.pyplot as plt
+import numpy as np
+
+AZUL, ROJO, GRIS, VERDE = "#2a78d6", "#d32020", "#87929c", "#2e8b57"
+
+def con_coma(numero, decimales=1):
+    texto = f"{numero:.{decimales}f}"
+    if float(texto) == 0:
+        texto = f"{0:.{decimales}f}"
+    return texto.replace(".", ",")
+'''
+
+# ------------------------------------------------------------------ El coche que copia, para los cuadernos de ciencia (desde C10.2). COCHE va el último
+COCHE = '''
+# --- La carretera: en cada instante gira un poco, a un lado o al otro ---
+def carretera(pasos, semilla):
+    """Cuánto gira la carretera en cada instante. Curvas suaves, a los dos lados."""
+    donde = np.arange(pasos) / 12
+    corre = np.random.default_rng(semilla).uniform(0, 6)
+    return 0.3 * np.sin(donde + corre) + 0.2 * np.sin(2.3 * donde + 2 * corre)
+
+def aprende(curva, desvio, volante):
+    """Los dos números que mejor copian al maestro: cuánto caso hacer a la curva, y cuánto al desvío (mínimos cuadrados, P3.3)."""
+    return np.linalg.lstsq(np.column_stack([curva, desvio]), volante, rcond=None)[0]
+
+print("Taller listo.")
+'''

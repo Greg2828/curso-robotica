@@ -3,20 +3,8 @@ from comun import MUNDOS
 from comun3 import HECHO, RECTAS
 from comun7 import COGIDAS
 from comun8 import BRAZO, LLEGAR, PIEZAS, VIAJAR
-from comun10 import DEMOS, EJEMPLO, EXPERTO, LIENZO, MANDO
+from comun10 import ANTORCHA, DEMOS, EJEMPLO, EXPERTO, LIENZO, MANDO
 from cuaderno import CORRECTOR, DIECISEIS, TALLER, code, md, recuerda, turno
-
-ANTORCHA = '''
-# --- PyTorch, para la red ---
-try:
-    import torch
-except ModuleNotFoundError:
-    !{sys.executable} -m pip install -q --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
-    import torch
-from torch import nn
-torch.set_num_threads(1)
-print("Taller listo.")
-'''
 
 P = [md(r'''
 # P10.2 · Copiar, sin más

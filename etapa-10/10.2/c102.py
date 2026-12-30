@@ -1,35 +1,7 @@
 """El cuaderno C10.2: por qué los errores se acumulan al copiar: perderse o volver, cuánto queda del error, el coche y el maestro perfecto, y el temblor. Lo monta generar_cuadernos.py."""
 from comun3 import HECHO
+from comun10 import ARRANQUE, COCHE
 from cuaderno import CORRECTOR, code, md, recuerda, turno
-
-ARRANQUE = '''
-#@title 1. Preparar el taller  { display-mode: "form" }
-import matplotlib.pyplot as plt
-import numpy as np
-
-AZUL, ROJO, GRIS, VERDE = "#2a78d6", "#d32020", "#87929c", "#2e8b57"
-
-def con_coma(numero, decimales=1):
-    texto = f"{numero:.{decimales}f}"
-    if float(texto) == 0:
-        texto = f"{0:.{decimales}f}"
-    return texto.replace(".", ",")
-'''
-
-COCHE = '''
-# --- La carretera: en cada instante gira un poco, a un lado o al otro ---
-def carretera(pasos, semilla):
-    """Cuánto gira la carretera en cada instante. Curvas suaves, a los dos lados."""
-    donde = np.arange(pasos) / 12
-    corre = np.random.default_rng(semilla).uniform(0, 6)
-    return 0.3 * np.sin(donde + corre) + 0.2 * np.sin(2.3 * donde + 2 * corre)
-
-def aprende(curva, desvio, volante):
-    """Los dos números que mejor copian al maestro: cuánto caso hacer a la curva, y cuánto al desvío (mínimos cuadrados, P3.3)."""
-    return np.linalg.lstsq(np.column_stack([curva, desvio]), volante, rcond=None)[0]
-
-print("Taller listo.")
-'''
 
 C = [md(r'''
 # C10.2 · El error que se multiplica

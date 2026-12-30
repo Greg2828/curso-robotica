@@ -243,8 +243,10 @@ Después de la etapa 9. Hasta ahora la mano lo aprendía todo probando. Desde aq
 | ☐ | **C10.1** Tu mano no es la suya | Por qué copiar tus ángulos no sirve para coger una moneda, y qué hay que copiar | 1 h |
 | ☐ | **P10.2** Copiar, sin más | Una red estudia tus 50 demostraciones, saca buena nota en papel y se pierde en la mesa. Mides cuánto cae al alargar la tarea | 2 h |
 | ☐ | **C10.2** El error que se multiplica | Por qué un fallo de dos milímetros acaba en desastre, y por qué un maestro perfecto enseña mal | 1 h |
+| ☐ | **P10.3** Pregunta cuando te pierdas | La red lleva la mano y el maestro, al lado, dice qué haría él. Con los mismos minutos, pasa de no acabar ninguna pieza a acabarlas casi todas | 2 h |
+| ☐ | **C10.3** Aprender a volver | Por qué preguntar funciona, cuándo no sirve de nada, y cuánto cuesta de verdad el tiempo de quien enseña | 1 h |
 
-La etapa se está escribiendo: el siguiente es el 10.3.
+La etapa se está escribiendo: el siguiente es el 10.4.
 
 ## Cinco consejos
 
